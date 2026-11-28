@@ -29,7 +29,7 @@ class AsymptoteTask(CliTask):
 
     @override
     def get_build_command(self) -> str:
-        return f'asy -outname={self.get_aux_path().with_suffix('')} {self.trigger.path}'
+        return f'asy -outname {self.get_aux_path().with_suffix('')} {self.trigger.path}'
 
     @override
     async def build_pre_process(self, runner: TaskRunner) -> None:

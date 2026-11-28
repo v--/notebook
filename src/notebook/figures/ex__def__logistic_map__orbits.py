@@ -91,7 +91,7 @@ pathlib.Path(code_path).write_text(
 )
 
 try:
-    subprocess.run(f'asy -dir={ROOT_PATH} -outname={output_path} {code_path}', shell=True, check=True)
+    subprocess.run(f'asy -dir={ROOT_PATH} -outname {output_path} {code_path}', shell=True, check=True)
 except subprocess.CalledProcessError as err:
     raise SystemExit(1) from err
 finally:
