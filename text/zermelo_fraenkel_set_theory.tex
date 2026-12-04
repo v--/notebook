@@ -78,7 +78,7 @@
       \qforall \syna (\synneg (\syna \syneq \synnothing) \synimplies \qexists {\synm \synin \syna} (\synm \syncap \syna \syneq \synnothing)).
     \end{equation}
 
-    Both forms are listed in \cite[245]{Mimram2020ProgramEqualsProof} and \cite[187]{Герасимов2014Вычислимость}. They are alternatively referred to as the \term[ru=аксиома регулярности, en=axiom of regularity (\cite[\S I.6]{Jech2006SetTheory})]{axiom of regularity} in \cite[\S I.6]{Jech2006SetTheory}, \cite[159]{КолмогоровДрагалин2006ЛогикаДополнительныеГлавы} and \cite[187]{Герасимов2014Вычислимость}, because they are equivalent to \fullref{thm:axiom_of_regularity}.
+    Both forms are listed in \cite[245]{Mimram2020ProgramEqualsProof} and \cite[187]{Герасимов2014Вычислимость}. As discussed in \cref{rem:axiom_of_regularity_literature_usage}, the axiom of foundation is often conflated with \fullref{thm:axiom_of_regularity} because, in the presence of the rest of \logic{ZF}, they are equivalent.
 
     \thmitem{def:zfc/choice}\mimprovised The \term[ru=аксиома выбора (\cite[\S 3.4.5]{Герасимов2014Вычислимость}), en=axiom of choice (\cite[190]{Kleene2002Logic})]{axiom of choice} states that a \hyperref[def:choice_function]{choice function} exists for any collection of nonempty sets:
     \begin{multline}\label{eq:def:zfc/choice}
@@ -766,7 +766,7 @@
 
   \item In the special case where \( \synp \) is membership in the set \( \BbbN \) of \hyperref[def:natural_numbers]{natural numbers}, we obtain \fullref{thm:strong_induction_on_natural_numbers}. Another useful special case is \fullref{thm:induction_on_rooted_trees}.
 
-  We discuss induction more generally in \cref{con:induction}.
+  We do not use this principle directly, but instead us it to prove \fullref{thm:epsilon_induction} and, in turn, \fullref{thm:transfinite_induction} and \fullref{thm:bounded_transfinite_induction}. See \cref{con:induction} for a broader discussion of induction and recursion.
 \end{comments}
 \begin{proof}
   We will assume the antecedent of \eqref{eq:thm:well_founded_induction}:
@@ -855,4 +855,171 @@
 \end{comments}
 \begin{proof}
   Special case of \fullref{thm:well_founded_induction} with set membership as a well-founded relation.
+\end{proof}
+
+\paragraph{Well-founded recursion}
+
+\begin{definition}\label{def:set_like_predicate}\mcite[def. I.9.2]{Kunen2013SetTheory}
+  In a given \hyperref[def:axiomatic_set_theory]{axiomatic set theory}, we say that the binary \hyperref[def:fol_signature/predicate]{predicate symbol} \( p \) is \term[en=set-like relation]{set-like} if, for every set \( A \), the \hyperref[def:order_interval/unbounded]{initial segment} of \( A \) is also a set.
+
+  Formally, in accordance with \cref{def:set_theory_definition}, we can use set-builder notation to introduce a \hyperref[def:fol_signature/function]{function symbol}:
+  \begin{equation*}
+    {\downarrow} \syna \coloneqq \set{ \synx \given p(\synx, \syna) }
+  \end{equation*}
+  is also a set.
+\end{definition}
+
+\begin{example}\label{ex:def:set_like_predicate}
+  We list examples of \hyperref[def:set_like_predicate]{set-like predicates}:
+  \begin{thmenum}
+    \thmitem{ex:def:set_like_predicate/membership} The obvious example is set membership, where
+    \begin{equation*}
+      {\downarrow} A = \set{ x \given x \in A } = A.
+    \end{equation*}
+
+    \thmitem{ex:def:set_like_predicate/subset} A slightly less obvious example is the subset relation, where
+    \begin{equation*}
+      {\downarrow} A = \set{ x \given x \subseteq A } = \pow(A).
+    \end{equation*}
+
+    \thmitem{ex:def:set_like_predicate/restriction} For a unary function symbol \( f \), consider the binary predicate \( p(x, A) \) that holds if and only if there exists some \( a \) in \( A \) such that \( x = (a, f(a)) \).
+
+    Then the initial segment
+    \begin{equation*}
+      {\downarrow} A = \set{ (a, f(a)) \given a \in A }
+    \end{equation*}
+    is the graph of the restriction of \( f \) to \( A \). It is a set by the \hyperref[def:zfc/replacement]{axiom (schema) of replacement}, so \( p \) is a set-like predicate.
+  \end{thmenum}
+\end{example}
+
+\begin{remark}\label{rem:well_founded_recursion_formalization}
+  We can generalize \fullref{thm:omega_recursion} to arbitrary sets, however it needs to be stated as a metatheorem of \hyperref[def:zfc]{\logic{ZFC}} as to avoid \fullref{thm:cantors_theorem} (or, when dealing with \hyperref[def:ordinal]{ordinals}, to avoid \fullref{thm:burali_forti_paradox}). We base our formalisms on those of \textcite[thm. I.9.11]{Kunen2013SetTheory}.
+
+  We will walk over the formulation and the constructions in the proof of \fullref{thm:omega_recursion} to highlight the adaptations we need.
+
+  The intermediate reformulation will immediately lead to \fullref{thm:bounded_transfinite_recursion}, while the final abstract variant will lead to \fullref{thm:well_founded_recursion} and \fullref{thm:transfinite_recursion}. We will give concrete usage examples in \cref{ex:thm:bounded_transfinite_recursion}.
+
+  \begin{thmenum}
+    \thmitem{rem:well_founded_recursion_formalization/operator} For recursion on \( \omega \), we start with some element \( a_0 \) of \( A \) and iterate an endofunction \( T: A \to A \) to obtain the sequence
+    \begin{equation*}
+      a_0, T(a_0), T(T(a_0)), T(T(T(a_0))), \ldots
+    \end{equation*}
+
+    This is a simple enough schema, but it fails to capture the generality of well-founded relations. For example, in \fullref{thm:transfinite_recursion}, it cannot describe the action of \hyperref[def:successor_and_limit_ordinal]{limit ordinals}.
+
+    The solution we use is to instead consider a function \( G: \pow(\omega \times A) \to A \) that sends the graph of a set-valued function \( g: \omega \multto A \) to a member of \( A \). If \( n \) is the smallest member of \( \omega \) for which \( g(n) \) is undefined (i.e. the minimum of \( \omega \setminus \dom g \)), we extend \( g \) at \( n \) with \( G(\gr g) \). Of course, such a minimum does not exist if \( \dom g = \omega \), in which case \( G \) should not do anything.
+
+    The result of the recursion is then a single-valued function \( f \) such that, for every \( n \) in \( \omega \), we have
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/operator/invariant}
+      f(n) = G(\gr f\restr_n).
+    \end{equation}
+
+    Thus, at each point \( n \) of \( \omega \), \( f(n) \) is defined by the action of \( G \) on the restriction \( {f\restr_n: n \to A} \) of \( f \) to \( n = \set{ 0, 1, \ldots, n - 1 } \).
+
+    The proof of \fullref{thm:omega_recursion} adapts straightforwardly.
+
+    \thmitem{rem:well_founded_recursion_formalization/well_founded} The first generalization we will do is to replace \( \omega \) with a more general well-founded set \( W \).
+
+    For \( W = \omega \), we relied on the fact that \( n \) coincides with the initial segment \( \omega_{<n} \). Here we need to distinguish an element \( x \) of \( W \) from \( W_{<x} \).
+
+    As before, we have \( G: \pow(W \times A) \to A \), however \eqref{eq:rem:well_founded_recursion_formalization/operator/invariant} becomes
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/well_founded/invariant}
+      f(x) = G(\gr f\restr_{W_{<x}}).
+    \end{equation}
+
+    When actually defining \( G \) for a concrete application of recursion, we can mostly proceed as above. Given any set-valued function \( g: W \to A \), we can determine the smallest value for which \( g \) is undefined by simply taking the minimum of \( W \setminus \dom g \). As long as this set is nonempty, its minimum exists because \( W \) is well-founded.
+
+    Again, the proof of \fullref{thm:omega_recursion} adapts straightforwardly.
+
+    \thmitem{rem:well_founded_recursion_formalization/semantic} The principle can be stated for an arbitrary \hyperref[def:fol_semantics/model]{model} \( (V, \prec) \) of \hyperref[def:zfc]{\logic{ZFC}}, or possibly another \hyperref[def:axiomatic_set_theory]{axiomatic set theory} with the \hyperref[def:zfc/foundation]{axiom of foundation}.
+
+    In this case, \( {\prec} \) is an abstract relation on \( V \), not necessarily having anything to do with membership in the metatheory. The axiom of foundation ensures that \( {\prec} \) is well-founded, so we can use transfinite recursion on \( W = V \) to build, given a metatheoretic operator \( G: \pow(V \times V) \to V \), a metatheoretic function \( f: V \to V \).
+
+    This allows us to introduce a function symbol interpreted as \( f \).
+
+    \thmitem{rem:well_founded_recursion_formalization/syntactic} The above approach forces us to work in a fixed metatheory. We reuse these ideas, but we proceed syntactically instead. We start with a binary predicate symbol \( {\prec} \), and require it to be well-founded and, for reasons soon to become apparent, \hyperref[def:set_like_predicate]{set-like}.
+
+    Rather than requiring \( G \) as a prerequisite for applying recursion, we consider some \hyperref[def:fol_formula]{first-order formula} \( \varphi \) for which we can derive
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition}
+      \qforall g (\underbrace{\qforall {p \in g} \qexists x \qexists y (p \syneq \synK(x, y))}_{g \T*{is a set of \hyperref[def:kuratowski_pair]{Kuratowski pairs}}} \synimplies \qExists b \varphi).
+    \end{equation}
+
+    We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} is meant to express that, for every set-valued function\fnote{As per \cref{rem:function_definition}, when dealing with explicit formulas, we conflate functions and \hyperref[def:indexed_family]{indexed families}, and hence set-valued functions and sets of Kuratowski pairs.} \( g \), there exists a unique value \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \hyperref[con:description_operator/iota/error]{\enquote{error value}} like \( \varnothing \) whenever \( g \) cannot be extended further, or if it is not a function to begin with. Anyhow, \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
+
+    The result of the recursion will be another formula \( \psi \) that also defines a function. Hence, we must be able to derive
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/psi_precondition}
+      \qforall a \qExists b \psi.
+    \end{equation}
+
+    Again, we only allow \( \psi \) to have two free variables, which we denote by \( a \) and \( b \). We introduce \( F \) as a function symbol based on \( \psi \). In order to state the generalized recursion theorem invariant \eqref{eq:rem:well_founded_recursion_formalization/well_founded/invariant}, we need to formalize \hyperref[def:relation/restriction]{restrictions} of \( F \). For this, we introduce another unary function symbol \( F\restr \) defined by
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/meta_restriction}
+      \qforall a \qExists f \qforall x \qforall y (\synK(x, y) \synin f \syniff (x \synin a \synwedge F(x) \syneq y)).
+    \end{equation}
+
+    Here \( \synK \) is the Kuratowski pair function symbol from \cref{def:kuratowski_pair}. The existence of \( f \) follows from the \hyperref[def:zfc/replacement]{axiom of replacement}, while uniqueness follows from the \hyperref[def:axiomatic_set_theory/extensionality]{axiom of extensionality}.
+
+    The conclusion of the recursion theorem states that \( F \) satisfies
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/invariant}
+      \qforall a (F(a) \syneq G(F\restr_{{\downarrow} a})).
+    \end{equation}
+
+    Here \( {\downarrow} \) is the initial segment function symbol for \( {\prec} \) from \cref{def:set_like_predicate}. The importance of \( {\prec} \) being set-like was our ability to use \( {\downarrow} \) and hence state \eqref{eq:rem:well_founded_recursion_formalization/syntactic/invariant}.
+
+    We will also need restriction on the level of the object theory, for which we introduce the binary function symbol \( R \) based on
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/object_restriction}
+      \qforall g \qforall a \qExists h \qforall x \qforall y (\synK(x, y) \synin h \syniff (x \synin a \synwedge \synK(x, y) \synin g)).
+    \end{equation}
+
+    It remains to construct \( \psi \). For this, we need the following auxiliary predicate symbol:
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/approx}
+      \begin{aligned}
+        \synop{approx}(g, b) \coloneqq \synpred{family}(g) &\synwedge \syndom(g) \syneq b
+        \synwedge \\ &\synwedge
+        \qforall {x \in b} ({\downarrow} x \synsubseteq b)
+        \synwedge \\ &\synwedge
+        \qforall {x \in b} \parens[\big]{ \synK(x, G(R(g, {\downarrow} x))) \synin g }.
+      \end{aligned}
+    \end{equation}
+
+    The \( \synpred{family} \) and \( \syndom \) symbols are taken from \cref{def:indexed_family}.
+
+    The formula \( \synop{approx}(g, b) \) expresses that \( g \) is an \enquote{approximation} of \( F \) on the level of the object theory. More concretely, the domain \( b \) of \( g \) must contain the initial segments to which \( g \) might be restricted, and any such initial segment must satisfy a version of the invariant \eqref{eq:rem:well_founded_recursion_formalization/syntactic/invariant}. The goal is for \( g \) and \( F\restr b \) to coincide.
+
+    With all this, we can now define \( \psi \) (with \( x \) and \( y \) as free variables):
+    \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/psi}
+      \qexists b \qexists g (\synop{approx}(g, b) \synwedge x \synin b \synwedge \synK(x, y) \in h).
+    \end{equation}
+
+    The correctness of \eqref{eq:rem:well_founded_recursion_formalization/syntactic/psi}, as well as the invariant \eqref{eq:rem:well_founded_recursion_formalization/syntactic/invariant} for \( F \), can be proved by adapting the corresponding arguments from \fullref{thm:omega_recursion}.
+  \end{thmenum}
+\end{remark}
+
+\begin{theorem}[Well-founded recursion]\label{thm:well_founded_recursion}\mcite[thm. I.9.11]{Kunen2013SetTheory}
+  Based on \cref{rem:well_founded_recursion_formalization}, we generalize \fullref{thm:omega_recursion} to arbitrary sets in \hyperref[def:zfc]{\logic{ZFC}} (or possibly another sufficiently compatible \hyperref[def:axiomatic_set_theory]{axiomatic set theory}).
+
+  Fix a \hyperref[def:set_like_predicate]{set-like} \hyperref[def:well_founded_relation]{well-founded} \hyperref[def:fol_signature/predicate]{predicate} \( {\prec} \). Additionally, suppose that, for some \hyperref[def:fol_formula]{formula} \( \varphi \), the following is \hyperref[def:fol_natural_deduction_consequence]{formally derivable}:
+  \begin{equation}\label{eq:thm:well_founded_recursion/phi_precondition}
+    \qforall g (\underbrace{\qforall {p \in g} \qexists x \qexists y (p \syneq \synK(x, y))}_{g \T*{is a set of \hyperref[def:kuratowski_pair]{Kuratowski pairs}}} \synimplies \qExists b \varphi).
+  \end{equation}
+
+  We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:thm:well_founded_recursion_formalization/phi_precondition} is meant to express that, for every set-valued function\fnote{As per \cref{rem:function_definition}, when dealing with explicit formulas, we conflate functions and \hyperref[def:indexed_family]{indexed families}, and hence set-valued functions and sets of Kuratowski pairs.} \( g \), there exists a unique value \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \hyperref[con:description_operator/iota/error]{\enquote{error value}} like \( \varnothing \) whenever \( g \) cannot be extended further, or if it is not a function to begin with. Anyhow, \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
+
+  Based on \( G \), we can construct another formula, \( \psi \), subject to the invariant we will now present. First, \( \psi \) will have two free variables --- \( a \) and \( b \) --- and satisfy the simpler condition
+  \begin{equation}\label{eq:thm:well_founded_recursion/psi_precondition}
+    \qforall a \qExists b \psi.
+  \end{equation}
+
+  Based on this, we can introduce a unary function symbol \( F \), as well as the helper \( F\restr \), defined by \eqref{eq:rem:well_founded_recursion_formalization/syntactic/meta_restriction}, whose value \( F\restr_a \) is the \hyperref[def:relation/restriction]{restriction} of \( F \) to \( a \) as a set in the object theory.
+
+  We claim the our construction will satisfy the invariant
+  \begin{equation}\label{eq:thm:well_founded_recursion/invariant}
+    \qforall a (F(a) \syneq G(F\restr_{{\downarrow} a})),
+  \end{equation}
+  where \( {\downarrow} \) is the initial segment of \( a \) with respect to \( {\prec} \).
+\end{theorem}
+\begin{comments}
+  \item We do not use this principle directly, but instead us it to prove \fullref{thm:transfinite_recursion} and \fullref{thm:bounded_transfinite_recursion}. See \cref{con:induction} for a broader discussion of induction and recursion.
+\end{comments}
+\begin{proof}
+  We have discussed the technical details of generalizing \fullref{thm:omega_recursion} in \cref{rem:well_founded_recursion_formalization}.
 \end{proof}
