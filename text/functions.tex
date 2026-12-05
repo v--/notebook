@@ -1263,73 +1263,71 @@
 \paragraph{\( \omega \) recursion}
 
 \begin{theorem}[Recursion theorem]\label{thm:omega_recursion}\mcite[73]{Enderton1977SetTheory}
-  Let \( A \) be a nonempty set. Suppose that we are given some member \( a_0 \) of \( A \) and some transformation \( T: A \to A \). Then there exists a \emph{unique} \hyperref[def:sequence]{sequence} \( f: \omega \to A \) such that the following hold:
-
-  \begin{thmenum}
-    \thmitem{thm:omega_recursion/base} \( f(\varnothing) = a_0 \).
-
-    \thmitem{thm:omega_recursion/step} \( f(Sn) = T(f(n)) \) for every \( n \) in \( \omega \).
-  \end{thmenum}
+  Let \( A \) be a nonempty set. Suppose that we are given some member \( a_0 \) of \( A \) and some transformation \( T: A \to A \). Then there exists a (unique) \hyperref[def:sequence]{sequence} \( \seq{ x_n }_{n \in \omega} \) that is completely determined by the invariant
+  \begin{equation}\label{eq:thm:omega_recursion/invariant}
+    x_n = \begin{cases}
+      a_0,    &n = \varnothing, \\
+      T(x_m), &n = S(m).
+    \end{cases}
+  \end{equation}
 \end{theorem}
 \begin{comments}
+  \item The invariant \eqref{eq:thm:omega_recursion/invariant} exhausts all \( n \) in \( \omega \). Indeed, by \cref{thm:omega_is_model_of_pa_without_operations}, \( \omega \) is a model of \logic{PA} without addition and multiplication, so \cref{thm:peano_arithmetic_predecessor_existence} implies that every member of \( \omega \) is either \( \varnothing \) or a successor.
+
+  \item When generalizing this theorem to \fullref{thm:well_founded_recursion}, we will need to formalize the argumentation in accordance with \cref{rem:well_founded_recursion_formalization}. To keep our exposition easily formalizable, in accordance with \cref{rem:function_definition}, we will work with  \hyperref[def:indexed_family]{indexed families}, i.e. sets of \hyperref[def:kuratowski_pair]{Kuratowski pairs}. Using \hyperref[def:set_valued_function]{multi-valued functions} might be slightly more convenient, but is also more difficult to formalize with little to gain.
+
+  In particular, this will also make it easier to justify the constructions used in this theorem using concrete axioms of \hyperref[def:zfc]{\logic{ZFC}}.
+
   \item Note that we do not yet use the notation \( n + 1 \) because we use this theorem to define addition.
-  \item All constructions used in this theorem will be justified in \cref{thm:zfc_existence_theorems}.
 \end{comments}
 \begin{proof}
-  Let \( G \subseteq \pow(\omega \times A) \) be the set of all \hyperref[def:partial_function]{partial single-valued functions} \( g: \omega \to A \) such that
-  \begin{itemize}
-    \item If \( g \) is defined at \( \varnothing \), then \( g(\varnothing) = a_0 \).
+  \SubProof{Construction of the sequence} Instead of defining the \hyperref[def:sequence]{infinite sequence} \( f = \seq{ x_n }_{n \in \omega} \) directly, we consider the set \( \mscrF \) of its \enquote{approximations} --- \hyperref[def:ordered_tuple]{finite sequences} of members of \( A \) satisfying \eqref{eq:thm:omega_recursion/invariant}.
 
-    \item For every \( n \) in \( \omega \), if \( g \) is defined at \( Sn \), then \( g \) is also defined at \( n \) and
+  At least one approximation exists --- namely, the family \( \set{ \braket{ \varnothing, a_0 } } \) indexed by \( 1 = S(\varnothing) \). for constructing it, we need the \hyperref[def:zfc/empty_set]{axiom of the empty set} and the \hyperref[def:zfc/pairing]{axiom of pairing} --- see \cref{thm:zfc_existence_theorems/empty_set}, \cref{thm:zfc_existence_theorems/singleton} and \cref{thm:zfc_existence_theorems/kuratowski_pair}.
+
+  Let \( f \) be \hyperref[def:set_union/unary]{union} of \( \mscrF \). To make sure that \( f \) is well-defined, we need the \hyperref[def:zfc/union]{axiom of union} --- see \cref{thm:zfc_existence_theorems/unary_union}.
+
+  \SubProof{Proof that \( f \) is an indexed family} At this point, \( f \) is a set of Kuratowski pairs. To show that it is an indexed family, we must prove that, if \( \braket{ n, x } \) and \( \braket{ n, y } \) both belong to \( f \), then \( x = y \).
+
+  If \( \braket{ n, x } \) belongs to \( f \), then there exists some approximation \( g = \seq{ y_i }_{i \in m} \) in \( \mscrF \) such that \( x_n = x \). Obviously \( n \in m \). Similarly, if \( \braket{ k, y } \) belongs to \( f \), there exists an approximation \( h = \seq{ z_j }_{z \in k} \) in \( \mscrF \) such that \( y_n = y \).
+
+  Using \fullref{thm:omega_induction} on \( n \), we can show that \( x = x_n \) equals \( y = y_n \).
+  \begin{itemize}
+    \item If \( n = \varnothing \), then \( x = y = a_0 \) since both sequences \( g \) and \( h \) must satisfy the invariant \eqref{eq:thm:omega_recursion/invariant}.
+
+    \item If \( n = S(l) \) and if the inductive hypothesis holds for \( l \), then
     \begin{equation*}
-      g(Sn) = T(f(n)).
+      x
+      =
+      x_n
+      \reloset {\eqref{eq:thm:omega_recursion/invariant}} =
+      T(x_l)
+      \reloset {\T{ind.}} =
+      T(y_l)
+      \reloset {\eqref{eq:thm:omega_recursion/invariant}} =
+      y_n
+      =
+      y.
     \end{equation*}
   \end{itemize}
 
-  Clearly \( G \) is nonempty because the function \( \set{ (\varnothing, a_0) } \) belongs to \( G \).
+  \SubProof{Proof that \( \dom f = \omega \)} At this point, we know that \( f \) is an indexed family. Denoting its domain by \( D \), we can write \( f = \seq{ x_n }_{n \in D} \).
 
-  The conditions imposed on the functions in \( G \) ensure that each of them is defined in some \hyperref[def:order_interval/unbounded]{initial segment} of the natural numbers. A more obvious approach is to require \( g \) to be defined at \( Sn \) if it is defined at \( n \), however that would hinder our induction schema.
-
-  Define \( f \coloneqq \bigcup G \). At this point \( f \) is simply some \hyperref[def:function]{set-valued function}. We must now show that \( f \) has all the properties that we want.
-
-  \SubProof{Proof that \( \dom f = \omega \)} First, we will use \fullref{thm:omega_induction} to show that the \hyperref[def:set_valued_function/domain]{domain} of \( f \) is the entirety of \( \omega \).
-
-  Clearly \( \varnothing \) belongs to \( \dom f \). Now fix \( n \) from \( \dom f \). Then there exists a function \( g \) in \( G \) defined at \( n \).
-
+  We will use \fullref{thm:omega_induction} to show that \( D = \omega \), i.e. that \( f \) is defined for every member of \( \omega \).
   \begin{itemize}
-    \item If \( g \) is also defined at \( Sn \), this directly proves that \( Sn \) belongs to \( \dom f \).
+    \item As discussed in the beginning, the collection \( \mscrF \) of approximations contains \( \set{ \braket{ \varnothing, a_0 } } \), so \( f \) is defined at \( \varnothing \).
 
-    \item If \( g \) is not defined at \( Sn \), let \( \widehat g \) be the extension of \( g \) with
+    \item If \( n \in D \), then there exists some approximation \( g = \seq{ y_i }_{i \in m} \) in \( \mscrF \) such that \( x_n = y_n \). Consider\fnote{for this to be well-defined, we need the axiom of pairing and the axiom of union, both of which we have already assumed previously.}
     \begin{equation*}
-      \widehat g(Sn) \coloneqq T(g(n)).
+      g' \coloneqq g \cup \set{ \braket{ S(n), T(y_n) } }.
     \end{equation*}
 
-    The function \( \widehat g \) is again a single-valued partial function, and thus it belongs to \( G \), hence \( Sn \) belongs to \( \dom f \).
+    If \( g \) is already defined at \( S(n) \), the invariant \eqref{eq:thm:omega_recursion/invariant} ensures that \( g \) coincides with \( g' \) at \( S(n) \), and so \( g = g' \).
+
+    In any case, \( g' \) belongs to \( \mscrF \), and the union \( f \) of \( \mscrF \) is defined at \( S(n) \).
   \end{itemize}
 
-  This completes the induction.
-
-  \SubProofOf[def:function]{single-valuedness} Now that we know that \( f(n) \) is nonempty for any \( n \) in \( \omega \), we must show that \( f(n) \) is a singleton set.
-
-  We will again use induction. We have \( f(\varnothing) = a_0 \) by definition. Now suppose that \( f(n) \) is a singleton set. Then there exists at least one partial function in \( G \) that is defined at \( Sn \), from which it follows that it is also defined at \( n \). Let \( g \) and \( h \) both be such (single-valued partial) functions.
-
-  Then
-  \begin{equation*}
-    g(Sn) = T(g(n)) = T(f(n)) = T(h(n)) = h(Sn),
-  \end{equation*}
-  hence \( g \) and \( h \) coincide at \( Sn \), which in turn implies that \( f(Sn) \) is a singleton set.
-
-  Therefore, \( \omega \)-induction allows us to conclude that \( f \) is a single-valued total function.
-
-  \SubProofOf[def:function]{uniqueness} It remains to verify that \( f \) is unique.
-
-  Suppose that \( f_1 \) and \( f_2 \) are total single-valued functions satisfying \cref{thm:omega_recursion/base} and \cref{thm:omega_recursion/step}.
-
-  We will again use induction on \( n \) to show that \( f_1(n) = f_2(n) \). We have \( f_1(\varnothing) = f_2(\varnothing) \) by definition, and \( f_1(n) = f_2(n) \) implies that
-  \begin{equation*}
-    f_2(Sn) = T(f_1(n)) = T(f_2(n)) = f_2(Sn),
-  \end{equation*}
-  hence \( \gr f_1 \) and \( \gr f_2 \) coincide as sets.
+  \SubProof{Proof that \( f \) is unique} finally, if \( f' \) is a sequence satisfying \eqref{eq:thm:omega_recursion/invariant}, a straightforward application of \fullref{thm:omega_induction} shows that \( F = F' \).
 \end{proof}
 
 \begin{definition}\label{def:omega_operations}\mimprovised
@@ -1395,7 +1393,7 @@
     \underbrace{n \oplus Sm}_{\oplus_n(Sm)} = S(\underbrace{n \oplus m}_{\oplus_n(m)}).
   \end{equation*}
 
-  We have defined \( T_n(k) \) as \( Sk \), so the above follows directly from \cref{thm:omega_recursion/step} because \( \oplus_n(Sm) = T_n(\oplus_n(m)) = S {\oplus_n(m)} \).
+  We have defined \( T_n(k) \) as \( Sk \), so the above follows directly from \cref{eq:thm:omega_recursion/invariant} because \( \oplus_n(Sm) = T_n(\oplus_n(m)) = S {\oplus_n(m)} \).
 
   \SubProofOf{eq:def:peano_arithmetic/theory/PA6} We must show that, for each \( n \) in \( \omega \),
   \begin{equation*}
@@ -1409,7 +1407,7 @@
     \underbrace{n \odot Sm}_{\odot_n(Sm)} = \underbrace{(n \odot m)}_{\odot_n(m)} \oplus n.
   \end{equation*}
 
-  We have defined \( T_n(k) \) as \( k \oplus n \), so the above follows directly from \cref{thm:omega_recursion/step} because \( \odot_n(Sm) = T_n(\odot_n(m)) = \odot_n(m) \oplus n \).
+  We have defined \( T_n(k) \) as \( k \oplus n \), so the above follows directly from \cref{eq:thm:omega_recursion/invariant} because \( \odot_n(Sm) = T_n(\odot_n(m)) = \odot_n(m) \oplus n \).
 \end{proof}
 
 \begin{proposition}\label{thm:omega_natural_numbers_order}

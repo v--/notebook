@@ -327,7 +327,7 @@
   \begin{thmenum}
     \thmitem{thm:zfc_existence_theorems/empty_set} The \hyperref[def:empty_set]{empty set} \( \varnothing \) is well-defined.
 
-    \thmitem{thm:zfc_existence_theorems/singleton} For any set \( A \), there is a well-defined a \hyperref[def:singleton_set]{singleton set} \( \set{ A } \) that contains only \( A \).
+    \thmitem{thm:zfc_existence_theorems/singleton} For any set \( A \), there is a well-defined \hyperref[def:singleton_set]{singleton set} \( \set{ A } \) that contains only \( A \).
 
     \thmitem{thm:zfc_existence_theorems/unordered_pair} For any two sets sets \( A \) and \( B \), their \hyperref[def:unordered_pair]{unordered pair} \( \set{ A, B } \) is well-defined.
 
@@ -893,58 +893,62 @@
 \end{example}
 
 \begin{remark}\label{rem:well_founded_recursion_formalization}
-  We can generalize \fullref{thm:omega_recursion} to arbitrary sets, however it needs to be stated as a metatheorem of \hyperref[def:zfc]{\logic{ZFC}} as to avoid \fullref{thm:cantors_theorem} (or, when dealing with \hyperref[def:ordinal]{ordinals}, to avoid \fullref{thm:burali_forti_paradox}). We base our formalisms on those of \textcite[thm. I.9.11]{Kunen2013SetTheory}.
+  We can generalize \fullref{thm:omega_recursion} to arbitrary sets, however it needs to be stated as a metatheorem of \hyperref[def:zfc]{\logic{ZFC}} as to avoid \fullref{thm:cantors_paradox} (or, when dealing with \hyperref[def:ordinal]{ordinals}, to avoid \fullref{thm:burali_forti_paradox}). We base our formalisms on those of \textcite[thm. I.9.11]{Kunen2013SetTheory}.
 
-  We will walk over the formulation and the constructions in the proof of \fullref{thm:omega_recursion} to highlight the adaptations we need.
+  We will walk over the formulation and the constructions in the proof of \fullref{thm:omega_recursion} to highlight the adaptations we need. Note that, as per \cref{rem:function_definition}, to simplify the formal details, we will work with  \hyperref[def:indexed_family]{indexed families}, i.e. sets of \hyperref[def:kuratowski_pair]{Kuratowski pairs}. Using \hyperref[def:set_valued_function]{multi-valued functions} might be slightly more convenient, but is also more difficult to formalize with little to gain.
 
   The intermediate reformulation will immediately lead to \fullref{thm:bounded_transfinite_recursion}, while the final abstract variant will lead to \fullref{thm:well_founded_recursion} and \fullref{thm:transfinite_recursion}. We will give concrete usage examples in \cref{ex:thm:bounded_transfinite_recursion}.
 
   \begin{thmenum}
     \thmitem{rem:well_founded_recursion_formalization/operator} For recursion on \( \omega \), we start with some element \( a_0 \) of \( A \) and iterate an endofunction \( T: A \to A \) to obtain the sequence
     \begin{equation*}
-      a_0, T(a_0), T(T(a_0)), T(T(T(a_0))), \ldots
+      \underbrace{a_0}_{x_0}, \underbrace{T(a_0)}_{x_1}, \underbrace{T(T(a_0))}_{x_2}, \underbrace{T(T(T(a_0)))}_{x_3}, \ldots
     \end{equation*}
 
     This is a simple enough schema, but it fails to capture the generality of well-founded relations. For example, in \fullref{thm:transfinite_recursion}, it cannot describe the action of \hyperref[def:successor_and_limit_ordinal]{limit ordinals}.
 
-    The solution we use is to instead consider a function \( G: \pow(\omega \times A) \to A \) that sends the graph of a set-valued function \( g: \omega \multto A \) to a member of \( A \). If \( n \) is the smallest member of \( \omega \) for which \( g(n) \) is undefined (i.e. the minimum of \( \omega \setminus \dom g \)), we extend \( g \) at \( n \) with \( G(\gr g) \). Of course, such a minimum does not exist if \( \dom g = \omega \), in which case \( G \) should not do anything.
+    In the proof of \fullref{thm:omega_recursion}, we have defined the \hyperref[def:sequence]{infinite sequence} \( f = \seq{ x_n }_{n \in \omega} \) as a union of the set \( \mscrF \) of its \enquote{approximations} --- \hyperref[def:ordered_tuple]{finite sequences} of members of \( A \) satisfying \eqref{eq:thm:omega_recursion/invariant}.
 
-    The result of the recursion is then a single-valued function \( f \) such that, for every \( n \) in \( \omega \), we have
+    When generalizing beyond \( \omega \), we will work with \( \mscrF \) directly. Instead of \( T \), we work with a function \( G: \mscrF \to A \) that sends a finite sequence \( g = \seq{ y_i }_{i \in m} \) to a member of \( A \). The purpose of \( G \) is to suggest the value with which to extend \( g \) at \( m \).
+
+    The result of the recursion is then an infinite sequence \( f = \seq{ x_n }_{n \in \omega} \) such that, for every index \( n \) in \( \omega \), we have
     \begin{equation}\label{eq:rem:well_founded_recursion_formalization/operator/invariant}
-      f(n) = G(\gr f\restr_n).
+      x_n = G(\set{ x_k }_{k \in n}).
     \end{equation}
 
-    Thus, at each point \( n \) of \( \omega \), \( f(n) \) is defined by the action of \( G \) on the restriction \( {f\restr_n: n \to A} \) of \( f \) to \( n = \set{ 0, 1, \ldots, n - 1 } \).
+    Thus, at each point \( n \) of \( \omega \), \( x_n \) is defined by the action of \( G \) on the \hyperref[def:order_interval/unbounded]{initial segment} \( \set{ x_k }_{k \in n} \) of \( f \) determined by \( n = \set{ 0, 1, \ldots, n - 1 } \).
 
     The proof of \fullref{thm:omega_recursion} adapts straightforwardly.
 
-    \thmitem{rem:well_founded_recursion_formalization/well_founded} The first generalization we will do is to replace \( \omega \) with a more general well-founded set \( W \).
+    \thmitem{rem:well_founded_recursion_formalization/well_founded} For the first generalization, we will replace \( \omega \) with a more general well-founded set \( W \).
 
-    For \( W = \omega \), we relied on the fact that \( n \) coincides with the initial segment \( \omega_{<n} \). Here we need to distinguish an element \( x \) of \( W \) from \( W_{<x} \).
+    For \( W = \omega \), we relied on the fact that \( n \) coincides with the initial segment \( \omega_{<n} \). Here we need to distinguish an element \( \alpha \) of \( W \) from its initial segment \( W_{<\alpha} \). This is fortunately trivial in practice.
 
-    As before, we have \( G: \pow(W \times A) \to A \), however \eqref{eq:rem:well_founded_recursion_formalization/operator/invariant} becomes
+    Letting \( \mscrF \) be the set of families indexed by initial segments of \( W \), as before, we have \( G: \mscrF \to A \), however \eqref{eq:rem:well_founded_recursion_formalization/operator/invariant} becomes
     \begin{equation}\label{eq:rem:well_founded_recursion_formalization/well_founded/invariant}
-      f(x) = G(\gr f\restr_{W_{<x}}).
+      x_\alpha = G(\seq{ x_\beta }_{\beta < \alpha}).
     \end{equation}
 
-    When actually defining \( G \) for a concrete application of recursion, we can mostly proceed as above. Given any set-valued function \( g: W \to A \), we can determine the smallest value for which \( g \) is undefined by simply taking the minimum of \( W \setminus \dom g \). As long as this set is nonempty, its minimum exists because \( W \) is well-founded.
+    When actually defining \( G \) for a concrete application of recursion, we can mostly proceed as above. A concrete approximation \( g = \seq{ y_\beta }_{\beta < \alpha} \) in \( \mscrF \) is defined at the initial segment \( W_{<\alpha} \). This allows determining \( \alpha \) as the minimum of \( W \setminus W_{<\alpha} \), and to extend \( g \) at \( \alpha \) according to \( G(g) \).
 
-    Again, the proof of \fullref{thm:omega_recursion} adapts straightforwardly.
+    To adapt our proof of \fullref{thm:omega_recursion}, we need to swap \fullref{thm:omega_induction} with \fullref{thm:well_founded_induction}.
 
     \thmitem{rem:well_founded_recursion_formalization/semantic} The principle can be stated for an arbitrary \hyperref[def:fol_semantics/model]{model} \( (V, \prec) \) of \hyperref[def:zfc]{\logic{ZFC}}, or possibly another \hyperref[def:axiomatic_set_theory]{axiomatic set theory} with the \hyperref[def:zfc/foundation]{axiom of foundation}.
 
-    In this case, \( {\prec} \) is an abstract relation on \( V \), not necessarily having anything to do with membership in the metatheory. The axiom of foundation ensures that \( {\prec} \) is well-founded, so we can use transfinite recursion on \( W = V \) to build, given a metatheoretic operator \( G: \pow(V \times V) \to V \), a metatheoretic function \( f: V \to V \).
+    In this case, \( {\prec} \) is an abstract relation on \( V \), not necessarily having anything to do with membership in the metatheory. The axiom of foundation ensures that \( {\prec} \) is well-founded, so we can extend recursion on \( W = V \).
 
-    This allows us to introduce a function symbol interpreted as \( f \).
+    We start with a metatheoretic operator \( G: V \to V \). Since \( G \) now acts on all sets, only has a meaningful action on indexed families, we must assume that \( G \) assigns an \enquote{\hyperref[con:description_operator/iota/error]{error value}} like \( \varnothing \) whenever its argument cannot be extended further, if its domain contains infeasible members, or if it is not an indexed family to begin with.
+
+    Using \( G \) and generalized recursion, we can build a metatheoretic sequence \( F = \seq{ x_a }_{a \in V} \), which we can then introduce a function symbol in the object theory.
 
     \thmitem{rem:well_founded_recursion_formalization/syntactic} The above approach forces us to work in a fixed metatheory. We reuse these ideas, but we proceed syntactically instead. We start with a binary predicate symbol \( {\prec} \), and require it to be well-founded and, for reasons soon to become apparent, \hyperref[def:set_like_predicate]{set-like}.
 
     Rather than requiring \( G \) as a prerequisite for applying recursion, we consider some \hyperref[def:fol_formula]{first-order formula} \( \varphi \) for which we can derive
     \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition}
-      \qforall g (\underbrace{\qforall {p \in g} \qexists x \qexists y (p \syneq \synK(x, y))}_{g \T*{is a set of \hyperref[def:kuratowski_pair]{Kuratowski pairs}}} \synimplies \qExists b \varphi).
+      \qforall g (\synpred{family}(g) \synimplies \qExists b \varphi).
     \end{equation}
 
-    We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} is meant to express that, for every set-valued function\fnote{As per \cref{rem:function_definition}, when dealing with explicit formulas, we conflate functions and \hyperref[def:indexed_family]{indexed families}, and hence set-valued functions and sets of Kuratowski pairs.} \( g \), there exists a unique value \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \hyperref[con:description_operator/iota/error]{\enquote{error value}} like \( \varnothing \) whenever \( g \) cannot be extended further, or if it is not a function to begin with. Anyhow, \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
+    We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} is meant to express that, for any indexed family \( g \), there exists a set \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \enquote{error value} like \( \varnothing \) whenever \( g \) cannot be extended further, if its domain contains infeasible members, or if it is not an indexed family to begin with. Anyhow, \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
 
     The result of the recursion will be another formula \( \psi \) that also defines a function. Hence, we must be able to derive
     \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/psi_precondition}
@@ -983,7 +987,7 @@
 
     The \( \synpred{family} \) and \( \syndom \) symbols are taken from \cref{def:indexed_family}.
 
-    The formula \( \synop{approx}(g, b) \) expresses that \( g \) is an \enquote{approximation} of \( F \) on the level of the object theory. More concretely, the domain \( b \) of \( g \) must contain the initial segments to which \( g \) might be restricted, and any such initial segment must satisfy a version of the invariant \eqref{eq:rem:well_founded_recursion_formalization/syntactic/invariant}. The goal is for \( g \) and \( F\restr b \) to coincide.
+    The formula \( \synop{approx}(g, b) \) expresses that \( g \) is an \enquote{approximation} of \( F \) on the level of the object theory. More concretely, the domain \( b \) of \( g \) must contain the initial segments to which \( g \) might be restricted, and any such initial segment must satisfy a version of the invariant \eqref{eq:rem:well_founded_recursion_formalization/syntactic/invariant}. The goal is for \( g \) and \( F_\restr b \) to coincide.
 
     With all this, we can now define \( \psi \) (with \( x \) and \( y \) as free variables):
     \begin{equation}\label{eq:rem:well_founded_recursion_formalization/syntactic/psi}
@@ -999,17 +1003,17 @@
 
   Fix a \hyperref[def:set_like_predicate]{set-like} \hyperref[def:well_founded_relation]{well-founded} \hyperref[def:fol_signature/predicate]{predicate} \( {\prec} \). Additionally, suppose that, for some \hyperref[def:fol_formula]{formula} \( \varphi \), the following is \hyperref[def:fol_natural_deduction_consequence]{formally derivable}:
   \begin{equation}\label{eq:thm:well_founded_recursion/phi_precondition}
-    \qforall g (\underbrace{\qforall {p \in g} \qexists x \qexists y (p \syneq \synK(x, y))}_{g \T*{is a set of \hyperref[def:kuratowski_pair]{Kuratowski pairs}}} \synimplies \qExists b \varphi).
+    \qforall g (\synpred{family}(g) \synimplies \qExists b \varphi).
   \end{equation}
 
-  We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:thm:well_founded_recursion_formalization/phi_precondition} is meant to express that, for every set-valued function\fnote{As per \cref{rem:function_definition}, when dealing with explicit formulas, we conflate functions and \hyperref[def:indexed_family]{indexed families}, and hence set-valued functions and sets of Kuratowski pairs.} \( g \), there exists a unique value \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \hyperref[con:description_operator/iota/error]{\enquote{error value}} like \( \varnothing \) whenever \( g \) cannot be extended further, or if it is not a function to begin with. Anyhow, \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
+  We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:thm:well_founded_recursion/phi_precondition} is meant to express that, for any indexed family \( g \), there exists a set \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \enquote{\hyperref[con:description_operator/iota/error]{error value}} like \( \varnothing \) whenever \( g \) cannot be extended further, if its domain contains infeasible members, or if it is not an indexed family to begin with. Anyhow, \eqref{eq:thm:well_founded_recursion/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
 
   Based on \( G \), we can construct another formula, \( \psi \), subject to the invariant we will now present. First, \( \psi \) will have two free variables --- \( a \) and \( b \) --- and satisfy the simpler condition
   \begin{equation}\label{eq:thm:well_founded_recursion/psi_precondition}
     \qforall a \qExists b \psi.
   \end{equation}
 
-  Based on this, we can introduce a unary function symbol \( F \), as well as the helper \( F\restr \), defined by \eqref{eq:rem:well_founded_recursion_formalization/syntactic/meta_restriction}, whose value \( F\restr_a \) is the \hyperref[def:relation/restriction]{restriction} of \( F \) to \( a \) as a set in the object theory.
+  Based on this, we can introduce a unary function symbol \( F \), as well as the helper \( F\restr \), defined by \eqref{eq:rem:well_founded_recursion_formalization/syntactic/meta_restriction}, whose value \( F\restr_a \) is the \enquote{\hyperref[def:set_valued_function/restriction]{restriction}} of \( F \) to \( a \) as a set in the object theory.
 
   We claim the our construction will satisfy the invariant
   \begin{equation}\label{eq:thm:well_founded_recursion/invariant}

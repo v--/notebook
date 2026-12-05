@@ -698,9 +698,13 @@
 \end{definition}
 
 \begin{theorem}[Bounded transfinite recursion]\label{thm:bounded_transfinite_recursion}
-  Fix an \hyperref[def:ordinal]{ordinal} \( \alpha \) and a nonempty set \( A \). Suppose that we are given some transformation \( T: \pow(\alpha \times A) \to A \), which sends the graph of a \hyperref[def:set_valued_function]{set-valued function} from \( \alpha \) to \( A \) into \( A \). Then there exists a unique \( \alpha \)-indexed \hyperref[def:transfinite_sequence]{transfinite sequence} \( f: \alpha \to A \) such that, for every \( \beta \) in \( \alpha \), the following invariant holds:
-  \begin{equation}\label{eq:thm:transfinite_recursion/invariant}
-    f(\beta) = T(\gr f\restr_\beta).
+  We will now generalize \fullref{thm:omega_recursion} to \hyperref[def:transfinite_sequence]{transfinite sequences} based on our discussion in \cref{rem:well_founded_recursion_formalization}.
+
+  We start with an \hyperref[def:ordinal]{ordinal} \( \alpha \), a nonempty set \( A \) and a set \( \mscrF \) of transfinite sequences of members of \( A \) whose domain belongs to \( \alpha \). Suppose that we are given some transformation \( T: \mscrF \to A \), that sends a sequence \( \seq{ y_\gamma }_{\gamma < \beta} \) to a member of \( A \), thus suggesting how to extend it at \( \beta \).
+
+  Then there exists a unique transfinite sequence \( \seq{ x_\beta }_{\beta < \alpha} \) such that, for every \( \beta \) in \( \alpha \), the following invariant holds:
+  \begin{equation}\label{eq:thm:bounded_transfinite_recursion/invariant}
+    x_\beta = T(\seq{ x_\gamma }_{\gamma < \beta}).
   \end{equation}
 \end{theorem}
 \begin{comments}
@@ -725,7 +729,7 @@
 \begin{comments}
   \item We only require a unique set \( b \) to exist if \( a \) is a ordinal. If \eqref{eq:def:unbounded_transfinite_sequence} holds for every set \( a \), not necessarily an ordinal, we will be able to use it is as a \hyperref[def:fol_definition/function]{first-order function definition}.
 
-  We may still introduce it as a definition if we assign a unique \hyperref[con:description_operator/iota/error]{\enquote{error value}} for every non-ordinal.
+  We may still introduce it as a definition if we assign a unique \enquote{\hyperref[con:description_operator/iota/error]{error value}} for every non-ordinal.
 
   \item Unlike ordinary (bounded) transfinite sequences, which we define in \cref{def:transfinite_sequence} as \hyperref[def:indexed_family]{families} indexed by an \hyperref[def:ordinal]{ordinal}, here we need a formal property to describe the sequence.
 
@@ -737,23 +741,22 @@
 
   Suppose that, for some \hyperref[def:fol_formula]{formula} \( \varphi \), the following is \hyperref[def:fol_natural_deduction_consequence]{formally derivable} in \logic{ZFC}:
   \begin{equation}\label{eq:thm:transfinite_recursion/phi_precondition}
-    \qforall g (\underbrace{\qforall {p \in g} \qexists x \qexists y (\synpred{ordinal}(x) \synwedge p \syneq \synK(x, y))}_{\mathclap{g \T*{is a set of \hyperref[def:kuratowski_pair]{Kuratowski pairs} whose first coordinate is an \hyperref[def:ordinal]{ordinal}}}} \synimplies \qExists b \varphi).
+  \qforall g (\underbrace{\synpred{family}(g) \synwedge \synpred{ordinal}(\syndom(g))}_{g \T*{is a transfinite sequence}} \synimplies \qExists b \varphi).
   \end{equation}
 
-  We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:thm:transfinite_recursion/phi_precondition} is meant to express that, for every set-valued function\fnote{As per \cref{rem:function_definition}, when dealing with explicit formulas, we conflate functions and \hyperref[def:indexed_family]{indexed families}, and hence set-valued functions and sets of Kuratowski pairs.} \( g \) whose arguments are ordinals, there exists a unique value \( b \) which can be used to extend \( g \) at the smallest ordinal where it is undefined. We assume that \( \varphi \) assigns an \hyperref[con:description_operator/iota/error]{\enquote{error value}} like \( \varnothing \) whenever \( g \) cannot be extended further, or if it is not an admissible function to begin with. Anyhow, \eqref{eq:rem:well_founded_recursion_formalization/syntactic/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
+  We allow \( \varphi \) to have at most two free variables, which we denote by \( g \) and \( b \). The condition \eqref{eq:thm:transfinite_recursion/phi_precondition} is meant to express that, for any transfinite sequence \( g \), there exists a set \( b \) which can be used to extend \( g \) at the smallest value where it is undefined. We assume that \( \varphi \) assigns an \enquote{\hyperref[con:description_operator/iota/error]{error value}} like \( \varnothing \) whenever \( g \) is not a transfinite sequence to begin with. Anyhow, \eqref{eq:thm:transfinite_recursion/phi_precondition} allows us to introduce \( G \) as a \hyperref[def:fol_definition/function]{first-order function definition}.
 
   Based on \( G \), we can construct another formula, \( \psi \), subject to the invariant we will now present. First, \( \psi \) will have two free variables --- \( a \) and \( b \) --- and satisfy the simpler condition
-  \begin{equation}\label{eq:thm:well_founded_recursion/psi_precondition}
+  \begin{equation}\label{eq:thm:transfinite_recursion/psi_precondition}
     \qforall a (\synpred{ordinal}(a) \synimplies \qExists b \psi).
   \end{equation}
 
-  By again assigning an error value in the cases where \( a \) is not an ordinal, we can introduce a unary function symbol \( F \), as well as the helper \( F\restr \), defined by \eqref{eq:rem:well_founded_recursion_formalization/syntactic/meta_restriction}, whose value \( F\restr_a \) is the \hyperref[def:relation/restriction]{restriction} of \( F \) to \( a \) as a set in the object theory.
+  By assigning an error value in the cases where \( a \) is not an ordinal, we can introduce a unary function symbol \( F \), as well as the helper \( F\restr \), defined by \eqref{eq:rem:well_founded_recursion_formalization/syntactic/meta_restriction}, whose value \( F\restr_a \) is the \hyperref[def:transfinite_sequence]{transfinite sequence} of \( F \) to \( a \) as a set in the object theory.
 
   We claim the our construction will satisfy the invariant
-  \begin{equation}\label{eq:thm:well_founded_recursion/invariant}
+  \begin{equation}\label{eq:thm:transfinite_recursion/invariant}
     \qforall a (\synpred{ordinal}(a) \synimplies F(a) \syneq G(F\restr_a)).
   \end{equation}
-  where \( {\downarrow} \) is the initial segment of \( a \) with respect to \( {\prec} \).
 \end{theorem}
 \begin{comments}
   \item We give some more concrete usage examples in \cref{ex:thm:bounded_transfinite_recursion}.
@@ -770,67 +773,47 @@
     Fix a set \( A \), an element \( a_0 \) and an endofunction \( T: A \to A \). Based on \cref{rem:well_founded_recursion_formalization/operator}, we define an operator for bounded transfinite recursion as follows:
     \begin{equation*}
       \begin{aligned}
-        &G: \pow(\omega \times A) \to A, \\
-        &G(g) \coloneqq \begin{cases}
-          \varnothing, &\dom g = \omega, \\
-          a_0,         &n = \min(\omega \setminus \dom g) \T{and} n = \varnothing, \\
-          T(m),        &n = \min(\omega \setminus \dom g) \T{and} n = S(m).
+        &G: \mscrF \to A, \\
+        &G(\seq{ y_i }_{i \in m}) \coloneqq \begin{cases}
+          a_0,         &m = \varnothing, \\
+          T(k),        &m = S(k).
         \end{cases}
       \end{aligned}
     \end{equation*}
 
-    If \( g \) is the graph of a set-valued function from \( \omega \) to \( A \), we have several possibilities:
-    \begin{itemize}
-      \item If \( g \) is defined for every \( n \) in \( \omega \), we use the error value \( \varnothing \). This case is not used by the recursion theorem, so how we handle it is immaterial.
-
-      \item At the other extreme, if \( g \) is undefined at \( \varnothing \), then \( G(g) \) suggests assigning \( a_0 \) for \( n = \varnothing \).
-
-      This takes care of the invariant \eqref{eq:thm:transfinite_recursion/invariant} at \( n = \varnothing \).
-
-      \item Otherwise, \( g \) is defined for only a subset of \( \omega \). In this case \( G(g) \) suggests assigning \( T(m) \) for \( n = S(m) \), where \( n \) is the smallest ordinal for which \( g \) is empty-valued. By \cref{thm:omega_is_limit_ordinal}, it is necessarily a successor ordinal because it is nonzero and it belongs to \( \omega \).
-
-      This takes care of the invariant at a nonzero \( n \).
-    \end{itemize}
-
     Applying bounded transfinite recursion to \( G \) and applying \( \omega \) recursion to \( T \) gives us the same sequence:
     \begin{equation*}
-      a_0, f(a_0), f^2(f_0), f^3(f_0), \ldots
+      a_0, T(a_0), T^2(f_0), T^3(f_0), \ldots
     \end{equation*}
 
     \thmitem{ex:thm:bounded_transfinite_recursion/addition} In \cref{def:omega_operations/addition}, we used \eqref{eq:def:peano_arithmetic/theory/PA4} and \eqref{eq:def:peano_arithmetic/theory/PA5} to guide us how to define addition of members of \( \omega \).
 
     We will extend this to all ordinals in \cref{def:ordinal_addition}, but to do so we need the tricks from \cref{rem:well_founded_recursion_formalization/syntactic} that we used to formulate \fullref{thm:transfinite_recursion}.
 
-    For a fixed ordinal \( \alpha \), we will define \( \alpha + \beta \) by induction on \( \beta \). As a guide, in accordance with \cref{rem:well_founded_recursion_formalization/semantic}, in the metatheory, consider the operator
-    \small
+    For a fixed ordinal \( \alpha \), we will define \( \alpha + \beta \) by recursing on \( \beta \). As a guide, in accordance with \cref{rem:well_founded_recursion_formalization/semantic}, in the metatheory, consider the operator
     \begin{equation*}
       \begin{aligned}
-        &G: \pow(\synop*{On} \times V) \to V \\
-        &G(g) \coloneqq \begin{cases}
-          \varnothing,                                              &\dom g = \synop*{On}, \\
-          \alpha,                                                   &\beta = \min(\synop*{On} \setminus \dom g) \T{and} \beta = \varnothing, \\
-          S(\bigcup g(\gamma)),                                     &\beta = \min(\synop*{On} \setminus \dom g) \T{and} \beta = S(\gamma), \\
-          \bigcup\set{ \bigcup g(\gamma) \given \gamma \in \beta }, &\beta = \min(\synop*{On} \setminus \dom g) \T{and} \beta \T{is a nonzero limit ordinal.}
+        &G: \mscrF \to V, \\
+        &G(\seq{ y_\gamma }_{\gamma \in \beta}) \coloneqq \begin{cases}
+          \alpha,                                          &\beta = \varnothing, \\
+          S(y_\gamma),                                     &\beta = S(\gamma), \\
+          \bigcup\set{ y_\gamma \given \gamma \in \beta }, &\beta \T{is a nonzero limit ordinal.}
         \end{cases}
       \end{aligned}
     \end{equation*}
-    \normalsize
 
     \begin{itemize}
-      \item If \( g \) has already been defined for all ordinals, then \( G(g) \) is an error value. This case will not be used by the recursion theorem.
+      \item If \( \beta = \varnothing \), \( G \) suggests assigning \( \alpha \) as to satisfy \eqref{eq:def:peano_arithmetic/theory/PA4}.
 
-      \item If \( g \) is undefined at \( \beta = \varnothing \), \( G \) suggests assigning \( \alpha \) as to satisfy \eqref{eq:def:peano_arithmetic/theory/PA4}.
-
-      \item If \( \beta \) is the smallest argument for which \( g \) is undefined, and if \( \beta = S(\gamma) \) is a successor ordinal, \( G \) suggests assigning the successor of \( g(\gamma) \) as to satisfy \eqref{eq:def:peano_arithmetic/theory/PA5}.
-
-      We take the union \( \bigcup g(\gamma) \) since \( g \) is possibly multi-valued at \( \gamma \). During the recursion itself, \( g \) will be either empty-valued or single-valued at \( \gamma \), so this should not concern us.
+      \item If \( \beta = S(\gamma) \), \( G \) suggests assigning the successor of \( g(\gamma) \) as to satisfy \eqref{eq:def:peano_arithmetic/theory/PA5}.
 
       \item Finally, if \( \beta \) is a nonzero limit ordinal, \( G \) suggests assigning the supremum of \( \alpha + \gamma \) over \( \gamma \in \alpha \).
-
-      We again take the union \( \bigcup g(\gamma) \).
     \end{itemize}
 
-    It remains to encode \( G \) as a formula, however this is fortunately a direct translation of its informal definition.
+    It remains to encode \( G \) as a formula, however this is fortunately a direct translation of its informal definition. For brevity, we only encode the first subcase:
+    \begin{equation*}
+      \qforall g \parens*{ \synpred{family}(g) \synimplies \parens*{ \parens*{ \synbigcup \syndom g \syneq \synnothing \synimplies b \syneq \synnothing } \synwedge \cdots } }
+    \end{equation*}
   \end{thmenum}
 \end{example}
 
