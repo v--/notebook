@@ -239,3 +239,24 @@ def test_parse_9780444818164_other_titles(isbn: str = '978-0-444-81816-4') -> No
       date='1995',
       isbn=isbn,
     )
+
+
+def test_parse_9780444818164_is_box_and_wikidata(isbn: str = '978-0-06-012563-9') -> None:
+    with get_isbn_fixture_path(stdnum.isbn.compact(isbn)).open() as file:
+        book_json = json.load(file)
+
+    book = parse_isbn_json(book_json)
+    entry = isbn_book_to_bib(book, isbn)
+    assert entry == BibEntry(
+      entry_type='book',
+      entry_name='LeGuin1999AmbiguousUtopia',
+      title='The Dispossessed',
+      subtitle='An Ambiguous Utopia',
+      authors=[
+          BibAuthor(full_name='Ursula K. Le Guin', short_name=None),
+      ],
+      languages=['english'],
+      publishers=['Gollancz'],
+      date='1999',
+      isbn=isbn,
+    )

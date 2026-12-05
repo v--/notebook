@@ -44,6 +44,7 @@ class OLBookDescription(OLBaseModel):
 class OLBookIdentifiers(OLBaseModel):
     goodreads: Sequence[str] | None = None
     librarything: Sequence[str] | None = None
+    wikidata: Sequence[str] | None = None
 
 
 class OLBookToCEntryType(OLBaseModel):
@@ -117,6 +118,7 @@ class OLBookDetails(OLBaseModel):
     work_title: Sequence[str] | None = None
     work_titles: Sequence[str] | None = None
     other_titles: Sequence[str] | None = None
+    ia_box_id: Sequence[str] | None = None
 
 
 class OLBook(OLBaseModel):
