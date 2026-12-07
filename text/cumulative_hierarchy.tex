@@ -1,192 +1,260 @@
 \section{Cumulative hierarchy}\label{sec:cumulative_hierarchy}
 
-We will now investigate how we can use set theory itself to build models of set theory. \Fullref{thm:cumulative_hierarchy_model_of_zfc} contains the important results.
+We will now investigate how we can use set theory itself to build models of set theory. An important result is \fullref{thm:cumulative_hierarchy_model_of_zfc}.
 
-\begin{definition}\label{def:cumulative_hierarchy}\mcite[def. 6.1.16]{Hinman2005Logic}
-  For every ordinal \( \alpha \) we use \cref{rem:unbounded_transfinite_recursion} to define
-  \begin{equation}\label{eq:def:cumulative_hierarchy}
+We are no longer interested in the intrinsic properties of ordinals, so there will be no need to use successors and membership instead of addition and inequalities (like we did in the previous sections).
+
+\paragraph{Cumulative hierarchy}
+
+\begin{definition}\label{def:cumulative_hierarchy}\mcite[64]{Jech2006SetTheory}
+  Using \fullref{thm:transfinite_recursion}, we define an \hyperref[def:unbounded_transfinite_sequence]{unbounded transfinite sequence} of sets:
+  \begin{equation*}
     V_\alpha \coloneqq \begin{cases}
-      \varnothing,                                  &\alpha = 0 \\
-      \pow(V_\beta),                                &\alpha = \beta + 1 \\
-      \bigcup\set{ V_\beta \given \beta < \alpha }, &\alpha \T{is a limit ordinal.}
+      \varnothing,                                  &\alpha = 0, \\
+      \pow(V_\beta),                                &\alpha = \beta + 1, \\
+      \bigcup\set{ V_\beta \given \beta < \alpha }, &\alpha \T{is a nonzero limit ordinal.}
     \end{cases}
-  \end{equation}
+  \end{equation*}
 
-  Each \( V_\alpha \) is called a \term{stage} and the index \( \alpha \) of a stage is called its \term{rank}. The entire proper class of stages is called the \term{cumulative hierarchy}.
-
-  If some set \( A \) is a subset of \( V_\alpha \), but not of \( V_\beta \) for any \( \beta < \alpha \), we say that \( \alpha \) is the \term{rank} of the set \( A \) and denote it by \( \rank(A) \). We will see in \fullref{thm:axiom_of_regularity} that every set has a rank.
+  We call this the \term[ru=кумулятивная иерархия (\cite[\S 1.6.1]{КусраевКутателадзе2005БулевозначныйАнализ})]{cumulative hierarchy}. For each \( \alpha \), we refer to the set \( V_\alpha \) as a \term[en=stages (of cumulative hierarchy) (\cite[468]{Hinman2005Logic})]{stage} of the hierarchy.
 \end{definition}
+\begin{comments}
+  \item Note that, by \enquote{\( A \) belongs to the cumulative hierarchy} we mean that \enquote{\( A \) belongs to some stage of the cumulative hierarchy}, and not \enquote{\( A \) appears as a stage of the cumulative hierarchy}. This will be important for us when defining ranks in \cref{def:cumulative_hierarchy_rank}.
+
+  \item We inspect the first few stages of the cumulative hierarchy in \cref{ex:set_encoding_of_natural_numbers}.
+\end{comments}
+
+\begin{concept}\label{con:iterative_conception}
+  The \term[en=iterative conception (\cite[289]{Mendelson2015Logic})]{iterative conception} of a \hyperref[def:set]{set} is the assumption that every set belongs to the cumulative hierarchy from \cref{def:cumulative_hierarchy}. In \hyperref[def:zfc]{\logic{ZFC}}, this follows from \fullref{thm:axiom_of_regularity}.
+
+  Less rigorously, the iterative conception assumes that
+  \begin{equation*}
+    V = \bigcup\set{ V_\alpha \given \alpha \in \synop*{On} },
+  \end{equation*}
+  where \( V \) is the \hyperref[def:universal_class]{universal class} and \( \synop*{On} \) is the \hyperref[def:class_of_all_ordinals]{class of all ordinals}. The existence of \( V \) leads to \fullref{thm:cantors_paradox}, while the existence of \( \synop*{On} \) leads to \fullref{thm:burali_forti_paradox}, so this equality should only be treated as a sketch.
+\end{concept}
 
 \begin{proposition}\label{thm:def:cumulative_hierarchy}
-  Without relying on the \hyperref[def:zfc/foundation]{axiom of foundation} and by assuming that ordinals are well-founded by definition, we can prove the following basic properties for \hyperref[def:cumulative_hierarchy]{Von Neumann's cumulative hierarchy}:
+  Without relying on the \hyperref[def:zfc/foundation]{axiom of foundation}, in \hyperref[def:zfc]{\logic{ZF}} we can prove the following basic properties for the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy}:
   \begin{thmenum}
-    \thmitem{thm:def:cumulative_hierarchy/transitive} Each stage \( V_\alpha \) is a transitive set.
-    \thmitem{thm:def:cumulative_hierarchy/membership} For any two ordinals \( \alpha < \beta \) we have \( V_\alpha \in V_\beta \).
-    \thmitem{thm:def:cumulative_hierarchy/rank_inequality} If \( A \in B \) and both sets have ranks, then \( \rank(A) \in \rank(B) \).
-    \thmitem{thm:def:cumulative_hierarchy/well_founded} Each stage \( V_\alpha \) is well-founded by set membership.
-    \thmitem{thm:def:cumulative_hierarchy/subsets} We have \( \alpha < \beta \) if and only if \( V_\alpha \subsetneq V_\beta \).
-    \thmitem{thm:def:cumulative_hierarchy/ordinals} For every ordinal \( \alpha \) we have \( \rank(\alpha) = \alpha \).
-    \thmitem{thm:def:cumulative_hierarchy/stage_rank} For every stage \( V_\alpha \) we have \( \rank(V_\alpha) = \alpha \).
-    \thmitem{thm:def:cumulative_hierarchy/power_set} For every limit ordinal \( \lambda \) and every set \( A \) in \( V_\lambda \), the power set of \( A \) belongs to \( V_\lambda \).
+    \thmitem{thm:def:cumulative_hierarchy/transitive} Each stage \( V_\alpha \) is a \hyperref[def:transitive_set]{transitive set}.
+    \thmitem{thm:def:cumulative_hierarchy/membership} If \( \alpha < \beta \), then \( V_\alpha \in V_\beta \).
+    \thmitem{thm:def:cumulative_hierarchy/inclusion} If \( \alpha < \beta \), then \( V_\alpha \subsetneq V_\beta \).
+    \thmitem{thm:def:cumulative_hierarchy/well_founded} Each stage \( V_\alpha \) is \hyperref[def:well_founded_relation]{well-founded} by set membership.
+    \thmitem{thm:def:cumulative_hierarchy/power_set} For every limit ordinal \( \alpha \) and every set \( A \) in \( V_\alpha \), the power set of \( A \) belongs to \( V_\alpha \).
   \end{thmenum}
 \end{proposition}
 \begin{proof}
-  \SubProofOf{thm:def:cumulative_hierarchy/transitive} The statement is vacuous for \( \alpha = 0 \). Suppose that \( \alpha > 0 \), let \( A \in V_\alpha \) and \( B \in A \). We will show that \( B \in V_\alpha \).
+  \SubProofOf{thm:def:cumulative_hierarchy/transitive} We will use \fullref{thm:transfinite_induction} on \( \alpha \) to show that \( V_\alpha \) is transitive.
+
   \begin{itemize}
-    \item Suppose that \( \alpha = \beta + 1 \) and that \( V_\beta \) is a transitive set. Then \( A \in V_\alpha \) implies that \( A \subseteq V_\beta \). Thus, \( B \in V_\beta \) and, since \( V_\beta \) is a transitive set, \( B \subseteq V_\beta \).
+    \item The statement is vacuous for \( \alpha = 0 \).
 
-    Therefore, \( B \in V_\alpha = \pow(V_\beta) \).
+    \item Suppose that \( \alpha = \beta + 1 \) and that \( V_\beta \) is transitive. Every member \( A \) of \( V_\alpha = \pow(V_\beta) \) is by definition a subset of \( V_\beta \). Every member \( B \) of \( A \) thus belongs to \( V_\beta \). Since \( V_\beta \) is transitive, \( B \) is a subset of \( V_\beta \), and hence a member of \( V_\alpha \).
 
-    \item Suppose that \( \alpha \) is a limit ordinal and that \( V_\beta \) are transitive sets for every \( \beta < \alpha \). Then \( A \in V_\alpha \) implies that \( A \) belongs to \( V_{\beta_0} \) for some \( \beta_0 < \alpha \). The inductive hypothesis implies that \( A \subseteq V_{\beta_0} \). Therefore, \( A \subseteq V_\alpha \).
-  \end{itemize}
+    Generalizing on \( A \) and \( B \), we conclude that \( V_\alpha \) is transitive.
 
-  \SubProofOf{thm:def:cumulative_hierarchy/membership} Let \( \alpha < \beta \) be some ordinals. We will show that \( V_\alpha \in V_\beta \) using induction on \( \beta \).
-  \begin{itemize}
-    \item Suppose that \( \beta \) is a successor ordinal, i.e. \( \beta = \mu + 1 \) for some \( \mu \), and suppose that for every \( \alpha < \mu \) we have \( V_\alpha \in V_\mu \). Clearly \( V_\mu \in V_\beta \) because \( V_\mu \) is a subset of itself.
-
-    If \( \alpha < \mu \), then \( V_\alpha \in V_\mu \) by the inductive hypothesis and, since \( V_\beta \) is a transitive set by \cref{thm:def:cumulative_hierarchy/transitive}, \( V_\alpha \in V_\beta \).
-
-    \item Suppose that \( \beta \) is a limit ordinal. For some fixed \( \alpha_0 \in \beta \) we have \( V_{\alpha_0} \in V_{\alpha_0 + 1} \) by what we have already proved. We also have
+    \item Suppose that \( \alpha \) is a nonzero limit ordinal and that \( V_\beta \) is transitive whenever \( \beta < \alpha \). Then
     \begin{equation*}
-      V_\beta
-      =
-      \bigcup_{\alpha < \beta} V_\alpha,
-    \end{equation*}
-    hence \( V_{\alpha_0} \in V_\beta \).
-  \end{itemize}
-
-  \SubProofOf{thm:def:cumulative_hierarchy/rank_inequality} Let \( A \in B \) be arbitrary sets for which ranks are defined. Trichotomy holds for ordinals, so we have to show that \( \rank(A) \geq \rank(B) \) leads to a contradiction. Denote the ranks by \( \alpha \) and \( \beta \) for brevity.
-
-  We have \( A \subseteq V_\alpha \) by definition and \( A \subseteq V_\beta \) since \( V_\alpha \in V_\beta \) and \( V_\beta \) is transitive. If we suppose that \( \rank(B) < \rank(A) \), this would mean that \( A \) belongs to a stage below \( V_\alpha \), which contradicts the minimality of \( \alpha = \rank(A) \).
-
-  Now suppose that \( \beta = \rank(B) = \rank(A) = \alpha \).
-  \begin{itemize}
-    \item If \( \beta = 0 \), then \( A \in B \) is impossible.
-
-    \item If \( \beta \) is a successor ordinal of \( \alpha \), then \( V_\beta = \pow(V_\alpha) \). Since \( B \subseteq V_\beta \) is a set of subsets of \( V_\alpha \), \( A \in B \) is a subset of \( V_\alpha \). Thus, we have \( \rank(A) \leq \alpha < \rank(A) \), which contradicts the well-foundedness of the ordinal ordering.
-
-    \item If \( \beta \) is a limit ordinal, then \( V_\beta = \bigcup\set{ V_\alpha \given \alpha < \beta } \). As a member of \( B \), the set \( A \) belongs to some lower stage \( V_{\alpha_0} \), which again leads to \( \rank(A) < \rank(A) \).
-  \end{itemize}
-
-  Thus, it remains for \( \rank(A) < \rank(B) \).
-
-  \SubProofOf{thm:def:cumulative_hierarchy/well_founded} We will use induction on \( \alpha \). Suppose that \( V_\beta \) is well-founded for every \( \beta < \alpha \). Aiming at a contradiction, suppose that there exists an strictly descending sequence \( \seq{ x_k }_{k=1}^\infty \subseteq V_\alpha \). Then the sequence \( \seq{ \rank(x_k) }_{k=0}^\infty \) of ranks is an infinitely descending set of ordinals. \Cref{thm:closure_of_ordinals} implies that the \hyperref[def:set_transitive_closure]{transitive closure} of the underlying set is an ordinal. But this contradicts the well-foundedness of ordinals.
-
-  Therefore, \( V_\alpha \) must be well-founded.
-
-  \SubProofOf{thm:def:cumulative_hierarchy/subsets} If \( \alpha < \beta \), then from \cref{thm:def:cumulative_hierarchy/membership} and \cref{thm:def:cumulative_hierarchy/transitive} it follows that \( V_\alpha \subseteq V_\beta \). We will show that \( V_\alpha \neq V_\beta \). Fix some \( \mu < \beta \) and suppose that \( V_\alpha \subsetneq V_\mu \) holds for all \( \alpha < \mu \). If \( V_\alpha = V_\beta \), this would mean that \( V_\alpha \subsetneq V_\mu \subseteq V_\beta = V_\alpha \), which is a contradiction. Therefore, \( V_\alpha \subsetneq V_\beta \).
-
-  Conversely, suppose that \( V_\alpha \subsetneq V_\beta \). Since trichotomy holds for ordinals and since \( V_\alpha \neq V_\beta \), it is sufficient to show that \( \alpha > \beta \) leads to a contradiction. If \( \alpha > \beta \), from \cref{thm:def:cumulative_hierarchy/membership} it follows that \( V_\beta \in V_\alpha \), which implies that \( V_\beta \subsetneq V_\beta \). The obtained contradiction shows that \( \alpha < \beta \).
-
-  \SubProofOf{thm:def:cumulative_hierarchy/ordinals} We will use transfinite induction to show that \( \rank(\alpha) = \alpha \) for every ordinal.
-  \begin{itemize}
-    \item The case \( \alpha = 0 \) is trivial because \( \alpha = \varnothing \subseteq \varnothing = V_0 \).
-
-    \item Suppose that \( \alpha = \beta + 1 \) is a successor ordinal and \( \rank(\beta) = \beta \). Clearly \( \beta \in \pow(V_\beta) = V_\alpha \) and \( \set{ \beta } \in V_\alpha \). Since \( V_\alpha \) is a transitive set, we also have \( \beta \subseteq V_\alpha \). Thus,
-    \begin{equation*}
-      \alpha = \beta + 1 = \beta \cup \set{ \beta } \subseteq V_\alpha.
+      V_\beta = \bigcup\set{ V_\gamma \given \gamma < \beta }.
     \end{equation*}
 
-    \item Suppose that \( \alpha \) is a limit ordinal and that for \( \rank(\beta) = \beta \) for all \( \beta < \alpha \). Since \( \beta \in V_{\beta + 1} \) for any \( \beta < \alpha \), we have
-    \begin{equation*}
-      \alpha
-      =
-      \set{ \beta \T{is an ordinal} \given \beta < \alpha }
-      \subseteq
-      \bigcup\set{ V_{\beta + 1} \given \beta < \alpha }
-      =
-      V_\alpha.
-    \end{equation*}
+    Every member \( A \) of \( V_\alpha \) is by definition a member of \( V_\gamma \) for some \( \gamma < \beta \). Since \( V_\gamma \) is transitive, \( A \) is a subset of \( V_\gamma \) and hence a member of \( V_{\gamma + 1} = \pow(V_\gamma) \). \Cref{thm:unary_set_union_inequality} implies that \( A \) is a subset of \( V_\beta \).
   \end{itemize}
 
-  \SubProofOf{thm:def:cumulative_hierarchy/stage_rank} Clearly \( V_\alpha \) is a subset of itself, hence \( \rank(V_\alpha) \leq \alpha \). In particular, the rank of \( V_\alpha \) exists.
+  \SubProofOf{thm:def:cumulative_hierarchy/membership} We will use \fullref{thm:transfinite_induction} on \( \beta \) to show that \( \alpha < \beta \) implies \( V_\alpha \in V_\beta \).
 
-  We will use induction on \( \alpha \) to show that \( \rank(V_\alpha) \geq \alpha \).
   \begin{itemize}
-    \item For \( \alpha = 0 \) this is obvious.
-    \item If \( \rank(V_\alpha) = \alpha \), then
-    \begin{equation*}
-      \rank(V_{\alpha + 1})
-      =
-      \rank(\pow(V_\alpha))
-      \reloset {\ref{thm:def:cumulative_hierarchy/rank_inequality}} >
-      \rank(V_\alpha)
-      =
-      \alpha.
-    \end{equation*}
+    \item The condition \( \alpha < \beta \) is vacuously false for the base case \( \beta = 0 \), hence the conclusion holds due to \fullref{thm:propositional_semantic_efq}.
 
-    \item Let \( \lambda \) be a limit ordinal and suppose that \( \rank(V_\alpha) = \alpha \) for any \( \alpha < \lambda \). Then
-    \begin{equation*}
-      \rank(V_\lambda)
-      \reloset {\ref{thm:def:cumulative_hierarchy/rank_inequality}} \geq
-      \sup\set{ \rank(V_\alpha) \given \alpha < \lambda }
-      =
-      \sup\set{ \alpha \given \alpha < \lambda }
-      =
-      \lambda.
-    \end{equation*}
+    \item Suppose that \( \beta = \gamma + 1 \) and that the inductive hypothesis holds for \( \gamma \). If \( \alpha < \beta \), we have two possibilities:
+    \begin{itemize}
+      \item If \( \alpha < \gamma \), then \( V_\alpha \in V_\gamma \) by the inductive hypothesis.
+      \item If \( \alpha = \gamma \), then \( \beta = \alpha + 1 \) and \( V_\alpha \in V_\beta \) because \( V_\alpha \) is a subset of itself.
+    \end{itemize}
+
+    \item Suppose that \( \beta \) is a limit ordinal and that the inductive hypothesis holds for \( \gamma < \beta \). If \( \alpha < \beta \), then \( \alpha + 1 < \alpha + 2 < \beta \) and hence \( V_\alpha \in V_{\alpha + 1} \in V_{\alpha + 2} \) by the inductive hypothesis. \Cref{thm:unary_set_union_inequality} implies that \( V_{\alpha + 1} \) is a subset of \( V_\beta \), and thus \( V_\alpha \in V_\beta \).
   \end{itemize}
 
-  Therefore, \( \rank(V_\alpha) = \alpha \).
+  \SubProofOf{thm:def:cumulative_hierarchy/well_founded} Again, we use \fullref{thm:transfinite_induction} on \( \alpha \).
+  \begin{itemize}
+    \item The base case \( V_\alpha = \varnothing \) is vacuous.
+    \item Suppose that \( \alpha = \beta + 1 \) and that \( V_\beta \) is well-founded. Suppose that \( V_\alpha \) contains an infinitely descending sequence
+    \begin{equation*}
+      \cdots \in A_n \in \cdots \in A_1 \in A_0.
+    \end{equation*}
 
-  \SubProofOf{thm:def:cumulative_hierarchy/power_set} If \( A \) has rank \( \beta \), then necessarily \( \beta < \lambda \). Since \( A \subseteq V_\beta \), it follows that \( \pow(A) \subseteq \pow(V_\beta) = V_{\beta + 1} \). But \( \beta + 1 < \lambda \) since \( \lambda \) is a limit ordinal. Therefore,
-  \begin{equation*}
-    \rank(\pow(A)) = \beta + 1 < \lambda.
-  \end{equation*}
+    For every index \( n = 0, 1, \ldots \), the set \( A_n \) belongs to \( V_\alpha \), so is by definition a subset of \( V_\beta \), and its member \( A_{n+1} \) belongs to \( V_\beta \). Then the following is an infinitely descending sequence in \( V_\beta \):
+    \begin{equation*}
+      \cdots \in A_{n+1} \in \cdots \in A_2 \in A_1.
+    \end{equation*}
 
-  From \cref{thm:def:cumulative_hierarchy/subsets} it follows that \( V_{\beta + 1} \subsetneq V_\lambda \) and thus \( \pow(A) \subsetneq V_\lambda \).
+    But we have assumed that \( V_\beta \) is well-founded, leading to a contradiction. It follows that \( V_\alpha \) also contains no infinitely descending sequence.
+
+    \item Suppose that \( \alpha \) is a nonzero limit ordinal and that \( V_\beta \) is well-founded for every \( \beta < \alpha \). Similarly to the above, suppose that \( V_\alpha \) contains an infinitely descending sequence
+    \begin{equation*}
+      \cdots \in A_n \in \cdots \in A_1 \in A_0.
+    \end{equation*}
+
+    Since \( A_0 \) belongs to \( V_\alpha \), which is the union of the earlier stages, it belongs to \( V_{\beta_0} \) for some \( \beta_0 < \alpha \).
+
+    We will use \fullref{thm:omega_induction} on \( n \) to show that \( A_n \) belongs to \( V_{\beta_0} \). We have already demonstrated this for \( A_0 \). If \( A_n \) belongs to \( V_{\beta_0} \), so does \( A_{n+1} \) because, by \cref{thm:def:cumulative_hierarchy/transitive}, \( V_{\beta_0} \) is transitive.
+
+    Therefore, \( V_{\beta_0} \) contains the infinitely descending sequence
+    \begin{equation*}
+      \cdots \in A_{n+1} \in \cdots \in A_2 \in A_1.
+    \end{equation*}
+
+    This leads to a contradiction, so \( V_\alpha \) also cannot contains an infinitely descending sequence.
+  \end{itemize}
+
+  \SubProofOf{thm:def:cumulative_hierarchy/inclusion} If \( \alpha < \beta \), \cref{thm:def:cumulative_hierarchy/membership} implies that \( V_\alpha \in V_\beta \).
+
+  \Cref{thm:def:cumulative_hierarchy/transitive} implies that \( V_\beta \) is transitive, so \( V_\alpha \) is a subset. Furthermore, \cref{thm:def:cumulative_hierarchy/well_founded} implies that \( V_\alpha \) is well-founded, so \( V_\alpha \) is a strict subset of \( V_\beta \).
+
+  \SubProofOf{thm:def:cumulative_hierarchy/power_set} Fix a set \( A \) from \( V_\alpha \), where \( \alpha \) is a limit ordinal.
+
+  Then \( A \) belongs to \( V_\beta \) for some \( \beta < \alpha \). Then \( A \) is a subset of \( V_{\beta+1} = \pow(V_\beta) \). \Cref{thm:cardinal_exponentiation_comparison} implies that \( \pow(A) \) is a subset of \( V_{\beta+2} = \pow(V_\beta+1) \), and hence belongs to \( V_{\beta+3} \).
+
+  Since \( \alpha \) is a limit ordinal and \( \beta + 3 < \alpha \), it follows that \( \pow(A) \) belongs to \( V_\alpha \).
 \end{proof}
 
-\begin{theorem}[Axiom of regularity]\label{thm:axiom_of_regularity}\mcite[def. 6.1.16]{Hinman2005Logic}
-  Every set belongs to a stage in \hyperref[def:cumulative_hierarchy]{von Neumann's cumulative hierarchy}.
-\end{theorem}
+\begin{definition}\label{def:cumulative_hierarchy_rank}\mcite[64]{Jech2006SetTheory}
+  For every set \( A \) that belongs to the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy}, there exists a smallest ordinal \( \alpha \) such that \( A \) belongs to \( V_{\alpha + 1} \). We call this the \term[ru=ранг (\cite[\S 1.6.2]{КусраевКутателадзе2005БулевозначныйАнализ})]{rank} of \( A \) and denote it by \( \rank(A) \).
+\end{definition}
 \begin{comments}
-  \item This statement is called the \term{axiom of regularity} and in the presence of the other axioms of \logic{ZF}, it is equivalent to the \hyperref[def:zfc/foundation]{axiom of foundation}. It is much more difficult to state in the language of set theory, however.
+  \item Note that we require \( A \) to belong to \( V_{\alpha + 1} \) rather than \( V_\alpha \). If we define the rank of \( A \) to be the smallest ordinal \( \alpha \) for which \( A \) belong to \( V_\alpha \), then no set would have rank \( \alpha \) if \( \alpha \) is a limit ordinal.
+
+  Furthermore, this definition enables \cref{thm:def:cumulative_hierarchy_rank/ordinals} and \cref{thm:def:cumulative_hierarchy_rank/stage_rank} to hold.
+
+  \item A slightly less obvious equivalent condition is for \( A \) to be a subset of \( V_\alpha \).
+\end{comments}
+
+\begin{proposition}\label{thm:cumulative_hierarchy_rank_characterization}
+  Without relying on the \hyperref[def:zfc/foundation]{axiom of foundation}, in \hyperref[def:zfc]{\logic{ZF}}, we can prove that, as long as a set \( A \) is \hyperref[def:well_founded_relation]{well-founded} with respect to membership, it belongs to the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy}, and
+  \begin{equation*}
+    \rank(A) = \bigcup\set{ \rank(B) + 1 \given B \in A }.
+  \end{equation*}
+\end{proposition}
+\begin{comments}
+  \item This is sometimes used as a definition of rank, for example in \cite[47]{Kunen2013SetTheory}.
 \end{comments}
 \begin{proof}
-  \ImplicationSubProof[def:zfc/foundation]{axiom of foundation}[thm:axiom_of_regularity]{axiom of regularity} Let \( A \) be a set. By \cref{thm:set_transitive_closure}, its \hyperref[def:set_transitive_closure]{transitive closure} \( \cl^T(A) \) is a transitive set. Define
+  We will use \fullref{thm:epsilon_induction} (restricted to only the well-founded sets). Suppose that \( A \) is well-founded and that the inductive hypothesis holds for its members. We only need this hypothesis to ensure that the members of \( A \) have well-defined ranks.
+
+  Let
   \begin{equation*}
-    D \coloneqq \set{ B \in \cl^T(A) \given B \T{does not belong to the cumulative hierarchy} }.
+    \alpha \coloneqq \bigcup\set{ \rank(B) + 1 \given B \in A }.
   \end{equation*}
 
-  We will show that \( D \) is empty. Assume the contrary. Then by the \hyperref[def:zfc/foundation]{axiom of foundation} there exists \( B_0 \in D \) such that \( B_0 \cap D = \varnothing \). Since \( \cl^T(A) \) is a transitive set, \( B_0 \subseteq \cl^T(A) \). Thus, \( B_0 \) consists of members \( x \) of \( \cl^T(A) \) that themselves have ranks, i.e. a minimal ordinal \( \beta \) such that \( x \subseteq V_\beta \). It follows from the \hyperref[def:zfc/replacement]{axiom schema of replacement} that these ordinals form a set. Denote this set by \( C \).
+  \Cref{thm:def:ordinal_ordering/supremum} implies that \( \alpha \) is the supremum of the set above, so in particular \( \alpha > \rank(B) \) whenever \( B \) is in \( A \). \Cref{thm:def:cumulative_hierarchy/inclusion} implies that \( B \) belongs to \( V_\alpha \) for every member \( B \) of \( A \), and hence \( A \) itself is a subset of \( V_\alpha \). Then \( A \) belongs to \( V_{\alpha + 1} = \pow(V_\alpha) \).
 
-  If \( x \in B_0 \), then \( x \subseteq V_\beta \) for some \( \beta \in C \) and \( x \in V_{\beta + 1} \). Thus,
+  We claim that \( \alpha \) is the rank of \( A \), i.e. the minimal such value. To prove this, suppose that \( A \) is a subset of \( V_{\beta_0} \) for some \( \beta_0 < \alpha \). Hence, every member \( B \) of \( A \) must belongs to \( V_{\beta_0} \), and hence \( \rank(B) < \beta_0 \).
+
+  But, by the definition of \( \alpha \), \( \beta_0 \) belongs to \( \rank(B_0) + 1 \) for some member \( B_0 \) of \( A \), so
   \begin{equation*}
-    B_0 \subseteq \bigcup\set{ V_{\beta + 1} \given \beta \in C }.
+    \beta_0 \leq \rank(B_0) < \beta_0.
   \end{equation*}
 
-  \todo{Use \( S(\alpha) \) instead of \( \alpha \) to guarantee a strictly larger ordinal}
-
-  Denote the union on the right by \( \alpha \). From \cref{thm:def:ordinal_ordering/supremum} it follows that \( \alpha \) is an ordinal strictly larger than the ordinals in \( C \). By \cref{thm:def:cumulative_hierarchy/membership} we have that \( V_{\beta + 1} \in V_\alpha \) for every \( \beta \in C \). Thus,
-  \begin{equation*}
-    B_0 \subseteq \bigcup\set{ V_{\beta + 1} \given \beta \in C } \subseteq V_\alpha.
-  \end{equation*}
-
-  This contradicts our assumption that \( B_0 \) does not belong to the cumulative hierarchy. Therefore, \( D = \varnothing \) and every member of \( \cl^T(A) \) also belongs to the cumulative hierarchy. In particular, every member of \( A \) belongs to the cumulative hierarchy.
-
-  Define
-  \begin{equation*}
-    \mu \coloneqq \bigcup\set{ \rank(B) + 1 \given B \in A }.
-  \end{equation*}
-
-  Since \( B \) is a member of the stage with rank \( \rank(B) + 1 \) for every \( B \in A \), with the same reasoning as above it follows that \( A \subseteq V_\mu \).
-
-  \ImplicationSubProof[thm:axiom_of_regularity]{axiom of regularity}[def:zfc/foundation]{axiom of foundation} Let \( A \) be any nonempty set. We will show that there exists a subset of \( A \) that is disjoint from \( A \).
-
-  The \hyperref[thm:axiom_of_regularity]{axiom of regularity} ensures that \( A \) belongs to the von Neumann cumulative hierarchy. Let \( B \in A \) be a set with minimal rank.
-
-  Suppose that \( B \cap A \) is not empty. Then there exists some set \( C \in A \setminus B \). From \cref{thm:def:cumulative_hierarchy/rank_inequality} it follows that \( \rank(C) < \rank(B) < \rank(A) \). But \( C \) belongs to \( A \) and has a rank strictly smaller than \( \rank(B) \), which contradicts the minimality of \( \rank(B) \).
-
-  The obtained contradiction shows that \( B \cap A = \varnothing \).
+  The obtained contradiction shows that \( \alpha \) is minimal.
 \end{proof}
+
+\begin{proposition}\label{thm:def:cumulative_hierarchy_rank}
+  Without relying on the \hyperref[def:zfc/foundation]{axiom of foundation}, in \hyperref[def:zfc]{\logic{ZF}} we can prove the following basic properties for \hyperref[def:cumulative_hierarchy_rank]{ranks} in the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy}:
+  \begin{thmenum}
+    \thmitem{thm:def:cumulative_hierarchy_rank/monotonicity} If \( A \in B \) and both sets belong to the hierarchy, then \( \rank(A) < \rank(B) \).
+
+    \thmitem{thm:def:cumulative_hierarchy_rank/ordinals} Every ordinal belongs is its own rank in the cumulative hierarchy.
+
+    \thmitem{thm:def:cumulative_hierarchy_rank/stage_rank} The stage \( V_\alpha \) of the hierarchy has rank \( \alpha \).
+  \end{thmenum}
+\end{proposition}
+\begin{proof}
+  \SubProofOf{thm:def:cumulative_hierarchy_rank/monotonicity} Suppose that \( A \in B \) and denote their ranks by \( \alpha \) and \( \beta \), respectively.
+
+  Then \( B \) belongs to \( V_{\beta + 1} = \pow(V_\beta) \) and is thus a subset of \( V_\beta \). Since \( A \) belongs to \( B \), it must thus belong to \( V_\beta \). From the minimality of \( \alpha \) it follows that \( \alpha + 1 \leq \beta \).
+
+  \SubProofOf{thm:def:cumulative_hierarchy_rank/ordinals} We will use \fullref{thm:transfinite_induction} in its base form to show that every ordinal is its own rank. Suppose that the inductive hypothesis holds for all \( \beta < \alpha \). \Cref{thm:cumulative_hierarchy_rank_characterization} implies that \( \alpha \), as an ordinal, belongs to the cumulative hierarchy, and
+  \begin{equation*}
+    \rank(\alpha) = \bigcup\set{ \rank(\beta) + 1 \given \beta \in \alpha }.
+  \end{equation*}
+
+  By the inductive hypothesis, \( \rank(\beta) = \beta \), so
+  \begin{equation*}
+    \rank(\alpha) = \bigcup\set{ \beta + 1 \given \beta \in \alpha }.
+  \end{equation*}
+
+  We have three cases:
+  \begin{itemize}
+    \item If \( \alpha = 0 \), then \( \rank(\alpha) = 0 \).
+
+    \item If \( \alpha = \gamma + 1 \), \cref{thm:successor_ordinal_iff_bounded} implies that \( \alpha \) is bounded and its maximum is \( \gamma \). \Cref{thm:def:ordinal_ordering/supremum} implies that \( \rank(\alpha) \) is the supremum of \( \beta + 1 \) over \( \beta < \alpha \), so \( \rank(\alpha) = \gamma + 1 = \alpha \).
+
+    \item If \( \alpha \) is a nonzero limit ordinal, \cref{thm:limit_ordinal_iff_unbounded} implies that \( \alpha \) is unbounded, so it has no maximum. Then \( \alpha \) contains the successor \( \gamma = \beta + 1 \) of every \( \beta < \alpha \). It follows that
+    \begin{equation*}
+      \rank(\alpha) = \bigcup\set{ \beta + 1 \given \beta \in \alpha } = \bigcup\set{ \gamma \given \gamma \in \alpha } = \bigcup \alpha.
+    \end{equation*}
+
+    \Cref{thm:limit_ordinal_iff_union} implies that \( \alpha = \bigcup \alpha \), so it coincides with its rank.
+  \end{itemize}
+
+  \SubProofOf{thm:def:cumulative_hierarchy_rank/stage_rank} \Cref{thm:def:cumulative_hierarchy/membership} implies that \( V_\alpha \in V_{\alpha + 1} \), so \( \rank(V_\alpha) \leq \alpha \).
+
+  We will use \fullref{thm:transfinite_induction} in its base form to show the converse inequality. Suppose that the inductive hypothesis holds for \( V_\beta \) whenever \( \beta < \alpha \). \Cref{thm:cumulative_hierarchy_rank_characterization} implies that
+  \begin{equation*}
+    \rank(V_\alpha) = \bigcup\set{ \rank(B) + 1 \given B \in V_\alpha }.
+  \end{equation*}
+
+  Suppose that \( \rank(V_\alpha) = \beta_0 \) for some \( \beta_0 < \alpha \). By \cref{thm:def:ordinal_ordering/supremum}, \( \rank(V_\alpha) \) is the supremum of \( \rank(B) + 1 \) over the members of \( V_\alpha \). Using the inductive hypothesis on \( B = V_{\beta_0} \), we can conclude that \( \rank(V_\alpha) \geq \beta_0 + 1 \) and hence \( \rank(V_\alpha) > \beta_0 \).
+
+  The obtained contradiction implies that \( \rank(V_\alpha) > \beta \) for every \( \beta < \alpha \). Taking the supremum over \( \beta \), we conclude that \( \rank(V_\alpha) \geq \alpha \).
+\end{proof}
+
+\begin{theorem}[Axiom of regularity]\label{thm:axiom_of_regularity}
+  Every set in \hyperref[def:zfc]{\logic{ZF}} belongs to the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy}.
+\end{theorem}
+\begin{comments}
+  \item In the presence of the other axioms of \logic{ZF}, this statement is equivalent to the \hyperref[def:zfc/foundation]{axiom of foundation}. For this reason, they are used interchangeably --- see \cref{rem:axiom_of_regularity_literature_usage}.
+
+  We do not present it in the formal language of set theory because it would complicate us unnecessarily.
+\end{comments}
+\begin{proof}
+  \ImplicationSubProof[def:zfc/foundation]{axiom of foundation}[thm:axiom_of_regularity]{axiom of regularity} Follows from \cref{thm:cumulative_hierarchy_rank_characterization}.
+
+  \ImplicationSubProof[thm:axiom_of_regularity]{axiom of regularity}[def:zfc/foundation]{axiom of foundation} If a set \( A \) belongs to \( V_\alpha \), it cannot contain an infinitely descending sequence because, by \cref{thm:def:cumulative_hierarchy/well_founded}, \( V_\alpha \) is itself well-founded. So \( A \) must be well-founded.
+\end{proof}
+
+\begin{remark}\label{rem:axiom_of_regularity_literature_usage}
+  \Textcite[42]{КусраевКутателадзе2005БулевозначныйАнализ} explain that the axiom \eqref{eq:def:zfc/foundation/expanded}, which we state as the \enquote{axiom of foundation}, replaces the earlier \fullref{thm:axiom_of_regularity} of von Neumann.
+
+  Still, their names are used interchangeably.
+  \begin{itemize}
+    \item The axiom \eqref{eq:def:zfc/foundation/expanded}, which we state as the \enquote{axiom of foundation}, is called as such in
+    \cite[16]{Kunen2013SetTheory},
+    \cite[256]{Mimram2020ProgramEqualsProof} and
+    \cite[\S 1.3.9]{КусраевКутателадзе2005БулевозначныйАнализ}.
+
+    \item It is referred to as the \enquote{axiom of regularity} in
+    \cite[63]{Jech2006SetTheory},
+    \cite[266]{Kelley1975GeneralTopology},
+    \cite[308]{Mendelson2015Logic},
+    \cite[205]{Enderton1977SetTheory} and
+    \cite[\S 4.4.7]{КусраевКутателадзе2005БулевозначныйАнализ}.
+
+    \item It is interchangeably referred to as both in
+    \cite[160]{КолмогоровДрагалин2006ЛогикаДополнительныеГлавы} and
+    \cite[187]{Герасимов2014Вычислимость}.
+  \end{itemize}
+\end{remark}
+
+\paragraph{...}
 
 \begin{remark}\label{rem:cardinals_via_scotts_trick}
   \cite{MathOF:defining_constructive_cardinality}.
 \end{remark}
 
 \begin{remark}\label{rem:pow_in_cumulative_hierarchy}
-  We noted in \cref{rem:function_definition} that the power set mapping cannot be defined as a function, but \hyperref[def:cumulative_hierarchy]{von Neumann's cumulative hierarchy} allows us to circumvent this restriction.
+  We noted in \cref{rem:function_definition} that the power set mapping cannot be defined as a function, but \hyperref[def:cumulative_hierarchy]{cumulative hierarchy} allows us to circumvent this restriction.
 
   \Fullref{thm:axiom_of_regularity} implies that any set belongs to \( V_\lambda \) for at least one limit ordinal.
 
@@ -198,7 +266,7 @@ We will now investigate how we can use set theory itself to build models of set 
 \end{remark}
 
 \begin{theorem}[Model of Z]\label{thm:cumulative_hierarchy_model_of_z}\mcite[prop. 6.10.7]{Hinman2005Logic}
-  The stage \( V_{\omega + \omega} \) of the \hyperref[def:cumulative_hierarchy]{von Neumann's cumulative hierarchy} is a standard model of \logic{Z}, i.e. \logic{ZFC} without the \hyperref[def:zfc/replacement]{axiom schema of replacement}.
+  The stage \( V_{\omega + \omega} \) of the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy} is a standard model of \logic{Z}, i.e. \logic{ZFC} without the \hyperref[def:zfc/replacement]{axiom schema of replacement}.
 
   More generally, a necessary and sufficient condition for \( V_\alpha \) to be a model of \logic{Z} is for \( \alpha \) to be a limit ordinal larger than \( \omega \).
 \end{theorem}
@@ -215,7 +283,7 @@ We will now investigate how we can use set theory itself to build models of set 
 
     \item The validity of the \hyperref[def:zfc/choice]{axiom of choice} is inherited from the metatheory.
 
-    Indeed, for any family of sets \( \mscrA \in V_\alpha \) there exists a \hyperref[def:choice_function]{choice function} \( c: \mscrA \to \bigcup \mscrA \). The set \( \set{ c(A) \given A \in \mscrA } \) then has a lower rank by \cref{thm:def:cumulative_hierarchy/rank_inequality} and thus by \cref{thm:def:cumulative_hierarchy/subsets} it belongs to \( V_\alpha \).
+    Indeed, for any family of sets \( \mscrA \in V_\alpha \) there exists a \hyperref[def:choice_function]{choice function} \( c: \mscrA \to \bigcup \mscrA \). The set \( \set{ c(A) \given A \in \mscrA } \) then has a lower rank by \cref{thm:def:cumulative_hierarchy_rank/monotonicity} and thus by \cref{thm:def:cumulative_hierarchy/inclusion} it belongs to \( V_\alpha \).
   \end{itemize}
 
   The rest of the axioms are satisfied whenever some easy restrictions are imposed on \( \alpha \):
@@ -226,15 +294,17 @@ We will now investigate how we can use set theory itself to build models of set 
 
     Let \( A \) and \( B \) be members of \( V_\lambda \). Let \( \beta \) be the larger of their ranks. Then \( A \) and \( B \) are subsets of \( V_\beta \), hence members of \( \pow(V_\beta) = V_{\beta + 1} \) and thus the set \( \set{ A, B } \) has rank \( \beta + 2 \).
 
-    Since \( \lambda \) is a limit ordinal, we have \( \beta + 2 < \lambda \) and hence \( \set{ A, B } \in V_\lambda \) by \cref{thm:def:cumulative_hierarchy/subsets}.
+    Since \( \lambda \) is a limit ordinal, we have \( \beta + 2 < \lambda \) and hence \( \set{ A, B } \in V_\lambda \) by \cref{thm:def:cumulative_hierarchy/inclusion}.
 
     \item The \hyperref[def:zfc/infinity]{axiom of infinity} is satisfied by any ordinal \( \alpha > \omega \).
 
-    Indeed, by \cref{thm:def:cumulative_hierarchy/ordinals} we have \( \omega \subseteq V_\omega \) and by \cref{thm:def:cumulative_hierarchy/subsets} we have \( \omega \in V_\alpha \) for \( \alpha \geq \omega + 1 \).
+    Indeed, by \cref{thm:def:cumulative_hierarchy_rank/ordinals} we have \( \omega \subseteq V_\omega \) and by \cref{thm:def:cumulative_hierarchy/inclusion} we have \( \omega \in V_\alpha \) for \( \alpha \geq \omega + 1 \).
   \end{itemize}
 
   As discussed in \cref{ex:ordinal_polynomials}, \( \omega + \omega \) is the smallest ordinal that is both strictly larger than \( \omega \) and is a limit ordinal. Therefore, \( \omega + \omega \) or any larger limit ordinal is a model of \( \logic{ZFC} \) without the axiom of replacement.
 \end{proof}
+
+\paragraph{Cofinality}
 
 \begin{definition}\label{def:cofinality}\mcite[\S 1.1.2]{Harzheim2005OrderedSets}
   We define the \term{cofinality} of a \hyperref[def:partially_ordered_set]{partially ordered set} \( (P, \leq) \) as follows:
@@ -341,7 +411,7 @@ We will now investigate how we can use set theory itself to build models of set 
     x \subseteq V_\rho \T{for every} x \in A.
   \end{equation*}
 
-  Therefore, \( A \in V_{\rho + 2} \). Since \( \kappa \) is an infinite cardinal, from \cref{thm:cardinal_is_infinite_iff_limit_ordinal} it follows that it is a limit ordinal and \( \rho + 1 < \kappa \); then from \cref{thm:def:cumulative_hierarchy/subsets} it follows that \( A \in V_\kappa \).
+  Therefore, \( A \in V_{\rho + 2} \). Since \( \kappa \) is an infinite cardinal, from \cref{thm:cardinal_is_infinite_iff_limit_ordinal} it follows that it is a limit ordinal and \( \rho + 1 < \kappa \); then from \cref{thm:def:cumulative_hierarchy/inclusion} it follows that \( A \in V_\kappa \).
 
   \NecessitySubProof Follows from \cref{thm:def:cumulative_hierarchy/transitive}.
 \end{proof}
@@ -356,7 +426,7 @@ We will now investigate how we can use set theory itself to build models of set 
     \item If \( \alpha < \kappa \) and \( \card(V_\alpha) < \kappa \), then
     \begin{equation*}
       \card(V_{\alpha + 1})
-      \reloset {\eqref{eq:def:cumulative_hierarchy}} =
+      \reloset {\ref{def:cumulative_hierarchy}} =
       \card(\pow(V_\alpha))
       \reloset {\ref{thm:power_set_cardinality_via_exponentiation}} =
       2^{\card(V_\alpha)}.
@@ -366,8 +436,8 @@ We will now investigate how we can use set theory itself to build models of set 
 
     \item Suppose that \( \lambda < \kappa \) is a limit ordinal and that \( \card(V_\alpha) < \kappa \) for every \( \alpha < \lambda \).
 
-    From \cref{thm:def:cumulative_hierarchy/subsets} we have \( V_\alpha \subsetneq V_{\alpha + 1} \) for any \( \alpha < \lambda \), hence
-    \begin{equation}\label{eq:thm:def:cumulative_hierarchy/subsets/limit_inclusion}
+    From \cref{thm:def:cumulative_hierarchy/inclusion} we have \( V_\alpha \subsetneq V_{\alpha + 1} \) for any \( \alpha < \lambda \), hence
+    \begin{equation}\label{eq:thm:def:cumulative_hierarchy/inclusion/limit_inclusion}
       \card(V_\alpha) \leq \card(V_{\alpha + 1}).
     \end{equation}
 
@@ -379,9 +449,9 @@ We will now investigate how we can use set theory itself to build models of set 
     Then
     \begin{equation*}
       \card(V_\lambda)
-      \reloset {\eqref{eq:def:cumulative_hierarchy}} =
+      \reloset {\ref{def:cumulative_hierarchy}} =
       \card\parens*{ \bigcup \set{ V_\alpha \given \alpha < \lambda } }
-      \reloset {\eqref{eq:thm:def:cumulative_hierarchy/subsets/limit_inclusion}} =
+      \reloset {\eqref{eq:thm:def:cumulative_hierarchy/inclusion/limit_inclusion}} =
       \sup\set{ \card(V_\alpha) \given \alpha < \lambda }
       =
       \sup C.
@@ -403,7 +473,7 @@ We will now investigate how we can use set theory itself to build models of set 
 \end{proof}
 
 \begin{theorem}[Model of ZFC]\label{thm:cumulative_hierarchy_model_of_zfc}\mcite[prop. 6.10.7]{Hinman2005Logic}
-  The stage \( V_\kappa \) of the \hyperref[def:cumulative_hierarchy]{von Neumann's cumulative hierarchy} is a standard model of \logic{ZFC} for every \hyperref[rem:strongly_inaccessible_cardinal]{uncountable regular strong limit cardinal} \( \kappa \).
+  The stage \( V_\kappa \) of the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy} is a standard model of \logic{ZFC} for every \hyperref[rem:strongly_inaccessible_cardinal]{uncountable regular strong limit cardinal} \( \kappa \).
 \end{theorem}
 \begin{comments}
   \item This theorem is an extension of \fullref{thm:cumulative_hierarchy_model_of_z}.
