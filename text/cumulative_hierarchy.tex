@@ -337,31 +337,77 @@ We are no longer interested in the intrinsic properties of ordinals, so there wi
 
 \paragraph{Cofinality}
 
-\begin{definition}\label{def:cofinality}\mcite[\S 1.1.2]{Harzheim2005OrderedSets}
-  We define the \term{cofinality} of a \hyperref[def:partially_ordered_set]{partially ordered set} \( (P, \leq) \) as follows:
+\begin{proposition}\label{thm:cofinality_existence}\mcite[thm. 1.5]{Harzheim2005OrderedSets}
+  Every \hyperref[def:totally_ordered_set]{totally ordered set} has a \hyperref[def:well_ordered_set]{well-ordered} \hyperref[def:cofinal_set]{cofinal} subset.
+\end{proposition}
+\begin{comments}
+  \item If \( (P, \leq) \) is finite, \cref{thm:def:well_ordered_set/finite_chain} implies that \( P \) is itself well-ordered, so the conclusion in this case is trivial.
+\end{comments}
+\begin{proof}
+  As mentioned, the case where \( (P, \leq) \) is finite is trivial, so suppose that it is infinite. Let \( f: P \to \kappa \) be a bijective function that witnesses its cardinality. \Cref{thm:cardinal_is_infinite_iff_limit_ordinal} implies that \( \kappa \) is an infinite cardinal, and \cref{thm:limit_ordinal_iff_unbounded} implies that is is unbounded.
+
+  Define
   \begin{equation*}
-     \op{cf}(P, \leq) \coloneqq \min\set{ \card(A) \given A \T{is a cofinal subset of} P }.
+    W \coloneqq \set{ x \in P \given \qforall* {y \in P} (f(y) < f(x) \T{implies} y < x) }.
+  \end{equation*}
+
+  \SubProof{Proof that \( W \) is well-ordered} If \( A \) is a nonempty subset of \( W \), then \( f[A] \) is a subset of \( \kappa \) and thus has a minimum, say \( \alpha \).
+
+  For every \( x \) in \( W \) except \( f^{-1}(\alpha) \), we have \( \alpha < f(x) \) by the minimality of \( \alpha \). By the definition of \( W \), this leads to \( f^{-1}(\alpha) < x \). Generalizing on \( x \), we conclude that \( f^{-1}(\alpha) \) is a minimum of \( A \). Generalizing on \( A \), we conclude that \( W \) is well-founded.
+
+  \SubProof{Proof that \( W \) is cofinal} Suppose that \( W \) is not cofinal. Then, by \cref{thm:def:totally_ordered_set/cofinal_iff_unbounded}, \( W \) is bounded from above.
+
+  Furthermore, \( W \) has a strict upper bound. Indeed, let \( x \) be any upper bound of \( W \). The ordinal \( \kappa \) is by assumption unbounded, so it contains some \( \alpha \) such that \( f(x) < \alpha \). Since \( x \) belongs to \( W \), this implies that \( x < f^{-1}(\alpha) \), so \( f^{-1}(\alpha) \) is a strict upper bound of \( W \).
+
+  Let \( y \) be the strict upper bound that minimizes \( f(y) \). Then \( \alpha < f(y) \) implies \( f^{-1}(\alpha) < y \). Otherwise \( f^{-1}(\alpha) \) would be an upper upper bound for \( W \), which would contradict the minimality of \( f(y) \). But this implies that \( y \) belongs to \( W \), which is a contradiction.
+
+  It remains for \( W \) to be cofinal.
+\end{proof}
+
+\begin{definition}\label{def:cofinality}\mcite[def. 1.1.6]{Harzheim2005OrderedSets}
+  We define the \term{cofinality} of a \hyperref[def:totally_ordered_set]{totally ordered set} \( (P, \leq) \) as follows:
+  \begin{equation*}
+     \op{cf}(P, \leq) \coloneqq \min\set[\big]{ \ord(W, <) \given W \subseteq P \T{is \hyperref[def:well_ordered_set]{well-ordered} and \hyperref[def:cofinal_set]{cofinal}} }.
   \end{equation*}
 \end{definition}
+\begin{defproof}
+  \Cref{thm:cofinality_existence} implies that \( P \) has at least one well-ordered cofinal subset. A minimum of a nonempty set of ordinals exists because, by \cref{thm:ordinal_ordering_is_well_ordering}, the ordinals themselves are well-ordered.
+\end{defproof}
 
-\begin{proposition}\label{thm:cardinal_cofinality}
-  The \hyperref[def:cofinality]{cofinality} of an infinite cardinal \( \kappa \) can be characterized as follows:
+\begin{proposition}\label{thm:cofinality_cases}
+  For the \hyperref[def:cofinality]{cofinality} of a \hyperref[def:totally_ordered_set]{totally ordered set} \( (P, \leq) \), we have several important cases:
   \begin{equation*}
-    \op{cf}(\kappa) = \min\set{ \card(A) \given A \T{is an unbounded subset of} \kappa }.
+    \op{cf}(P) = \begin{cases}
+      0,                                                                                 &P = \varnothing, \\
+      1,                                                                                 &P \T{is bounded from above,} \\
+      \min\set[\big]{ \ord(W) \given* W \subseteq P \T{is well-ordered and unbounded} }, &P \T{is unbounded.}
+    \end{cases}
   \end{equation*}
 \end{proposition}
 \begin{proof}
-  Well-foundedness of \( \kappa \) ensures that it is bounded from below, hence a subset \( A \) of \( \kappa \) is bounded from above if and only if it is bounded.
+  We handle each case individually:
+  \begin{itemize}
+    \item If \( P = \varnothing \), the only subset of \( P \) is \( \varnothing \), and \( \ord(\varnothing) = 0 \).
 
-  Since \( \kappa \) itself as a limit ordinal by \cref{thm:cardinal_is_infinite_iff_limit_ordinal}, it has no maximum. Hence, it is unbounded.
+    \item If \( P \) is bounded from above, it satisfies the ascending chain condition (more concretely, it satisfies \cref{def:chain_condition/unbounded}). \Cref{thm:def:cofinal_set/maximal} then implies that the a subset of \( P \) is cofinal if and only if it contains all maximal elements of \( P \). \Cref{thm:def:totally_ordered_set/maximal_iff_greatest} implies that, since \( P \) is totally ordered, the only maximal element is the global maximum \( m \) of \( P \), so \( \set{ m } \) is a cofinal subset.
 
-  The above reflections along with \cref{thm:def:totally_ordered_set/cofinal_iff_unbounded} imply that a subset \( A \) of \( \kappa \) is cofinal if and only if it is unbounded.
+    Then the cofinality of \( P \) is \( \ord(\set{ m }) = 1 \).
+
+    \item If \( P \) is unbounded from above, \cref{thm:def:totally_ordered_set/cofinal_iff_unbounded} implies that a subset of \( P \) is cofinal if and only if it is itself unbounded.
+  \end{itemize}
 \end{proof}
+
+\begin{definition}\label{def:regular_ordinal}\mcite[def. 1.1.7]{Harzheim2005OrderedSets}
+  We say that an \hyperref[def:ordinal]{ordinal} \( \alpha \) is \term{regular} if its \hyperref[def:cofinality]{cofinality} is \( \alpha \) itself. Otherwise, we say that \( \alpha \) is \term{singular}.
+\end{definition}
+
+\paragraph{Regular cardinals}
 
 \begin{definition}\label{def:regular_cardinal}
   We say that the infinite cardinal \( \kappa \) is \term{regular} if any of the following equivalent conditions hold:
   \begin{thmenum}
-    \thmitem{def:regular_cardinal/cofinality}\mcite[6.10.2(i)]{Hinman2005Logic} \( \kappa \) it is equal to its own \hyperref[def:cofinality]{cofinality}.
+    \thmitem{def:regular_cardinal/cofinality}\mcite[def. 6.10.2(i)]{Hinman2005Logic} \( \kappa \) it is equal to its own \hyperref[def:cofinality]{cofinality}.
+
     \thmitem{def:regular_cardinal/unbounded_subsets} Every unbounded subset of \( \kappa \) has cardinality \( \kappa \).
   \end{thmenum}
 
@@ -371,34 +417,9 @@ We are no longer interested in the intrinsic properties of ordinals, so there wi
   \item Note that the term \enquote{regular cardinal} is unrelated to \fullref{thm:axiom_of_regularity}.
 \end{comments}
 \begin{proof}
-  \ImplicationSubProof{def:regular_cardinal/cofinality}{def:regular_cardinal/unbounded_subsets} Note that \( \card(A) \leq \kappa \) for \( A \subseteq \kappa \). \Cref{thm:cardinal_cofinality} implies that if \( A \) is unbounded, we have \( \card(A) \geq \op{cf}(\kappa) \). But \( \op{cf}(\kappa) = \kappa \), hence the result follows.
+  \ImplicationSubProof{def:regular_cardinal/cofinality}{def:regular_cardinal/unbounded_subsets} Note that \( \card(A) \leq \kappa \) for \( A \subseteq \kappa \). \Cref{thm:ordinal_cofinality_lemma} implies that if \( A \) is unbounded, we have \( \card(A) \geq \op{cf}(\kappa) \). But \( \op{cf}(\kappa) = \kappa \), hence the result follows.
 
   \ImplicationSubProof{def:regular_cardinal/unbounded_subsets}{def:regular_cardinal/cofinality} If every unbounded subset of \( \kappa \) has cardinality \( \kappa \), the minimum of all such cardinalities is \( \kappa \) and hence \( \op{cf}(\kappa) = \kappa \).
-\end{proof}
-
-\begin{proposition}\label{thm:ordinal_cofinality}
-  \hyperref[def:ordinal]{Ordinals} have the following \hyperref[def:cofinality]{cofinality} properties:
-  \begin{thmenum}
-    \thmitem{thm:ordinal_cofinality/zero} The cofinality of \( 0 \) is \( 0 \).
-    \thmitem{thm:ordinal_cofinality/successor} The cofinality of a \hyperref[def:successor_and_limit_ordinal]{successor ordinal} is \( 1 \).
-    \thmitem{thm:ordinal_cofinality/limit} The cofinality of a nonzero \hyperref[def:successor_and_limit_ordinal]{limit ordinal} is an infinite \hyperref[def:regular_cardinal]{regular cardinal}.
-  \end{thmenum}
-\end{proposition}
-\begin{proof}
-  \SubProofOf{thm:ordinal_cofinality/zero} \( \varnothing \) has only one subset, and it has cardinality \( 0 \).
-
-  \SubProofOf{thm:ordinal_cofinality/successor} For any successor ordinal \( \beta = S(\alpha) \), since \( \alpha \) is a maximum of \( \beta \), \cref{thm:def:cofinal_set/top} implies that a subset of \( \beta \) is cofinal if and only if it contains \( \alpha \). Hence, \( \set{ \alpha } \) is cofinal (while \( \varnothing \) is not). Therefore, \( \beta \) has cofinality \( 1 \).
-
-  \SubProofOf{thm:ordinal_cofinality/limit} Let \( \lambda \) be a limit ordinal. Let \( A \) be a cofinal subset of the cofinality \( \op{cf} \lambda \).
-
-  Since \( \op{cf} \lambda < \lambda \), it follows that \( \op{cf} \lambda \) is a subset of \( \lambda \), and hence \( A \) is a subset of \( \lambda \). \Cref{thm:def:cofinal_set/transitive} implies that \( A \) is cofinal in \( \lambda \).
-
-  Then \( \card A \geq \op{cf} \lambda \). But \( A \) is a subset of \( \op{cf} \lambda \), hence \( \card A \leq \op{cf} \lambda \). Therefore,
-  \begin{equation*}
-    \op{cf} \lambda = \card A.
-  \end{equation*}
-
-  It follows that \( \op{cf} \lambda \) equals its own cofinality, that is, it is a regular cardinal.
 \end{proof}
 
 \begin{remark}\label{rem:strongly_inaccessible_cardinal}
