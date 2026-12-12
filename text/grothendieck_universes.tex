@@ -1,110 +1,79 @@
 \section{Grothendieck universes}\label{sec:grothendieck_universes}
 
-Instead of having one single universe, we can have multiple universes where each is contained in another one. The upside of this is that we can do category theory formally within set theory --- see the discussions in \cref{def:small_category}. The downside of this is that, unlike models of \hyperref[def:zfc]{\logic{ZFC}}, models of \hyperref[def:axiom_of_universes]{\logic{ZFC+U}} (\logic{ZFC} with the axiom that every set is contained in some \hyperref[def:grothendieck_universe]{Grothendieck universe}) are much less studied. In particular, this axiom requires the existence of an unbounded hierarchy of \hyperref[rem:strongly_inaccessible_cardinal]{regular strong limit cardinal}, unlike \( \logic{ZFC} \) for which only one such cardinal is sufficient.
+Universes are alternate descriptions of the stages of the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy} for \hyperref[def:inaccessible_cardinal]{strongly inaccessible cardinal}. They allow to more easily state the existence of a model of \( \logic{ZFC}_2 \) inside the object theory, which is useful for \hyperref[ch:category_theory]{category theory} --- see \cref{rem:small_category}.
 
-\begin{definition}\label{def:grothendieck_universe}\mcite[22]{MacLane1998CategoryTheory}
-  We say that the set \( \mscrU \) is a \term{Grothendieck universe} if it satisfied the following conditions:
-  \begin{thmenum}
-    \thmitem[def:grothendieck_universe/inductive]{GU1} It contains an \hyperref[def:inductive_set]{inductive set}.
+\paragraph{Grothendieck universes}
+
+\begin{definition}\label{def:grothendieck_universe}\mimprovised
+  We say that the set \( \mscrU \) is a \term[en=Grothendieck universe (\cite[97]{Kruse1966GrothendieckUniverses})]{Grothendieck universe} if it satisfies the following conditions:
+  \begin{thmenum}[series=def:grothendieck_universe]
+    \thmitem[def:grothendieck_universe/inductive]{GU1} It contains the \hyperref[def:smallest_inductive_set]{smallest inductive set} \( \omega \).
 
     \thmitem[def:grothendieck_universe/transitive]{GU2} It is a \hyperref[def:transitive_set]{transitive set}.
 
-    \thmitem[def:grothendieck_universe/power_set]{GU3} For any \( A \in \mscrU \), the \hyperref[def:power_set]{power set} \( \pow(A) \) also belongs to \( \mscrU \).
+    \thmitem[def:grothendieck_universe/power_set]{GU3} It is closed under the \hyperref[def:power_set]{power set operation}.
 
-    \thmitem[def:grothendieck_universe/union]{GU4} For any member \( A \in \mscrU \) and any \( A \)-indexed family \( \set{ B_a }_{a \in A} \subseteq \mscrU \), the union
+    \thmitem[def:grothendieck_universe/union]{GU4} It is closed under \hyperref[def:indexed_family]{indexed} \hyperref[def:set_union]{unions}: for any \( \mscrK \) in \( \mscrU \) and any family \( \seq{ A_k }_{k \in K} \) of members of \( \mscrU \), it also contains the union
     \begin{equation*}
-      \bigcup\set{ B_a \given a \in A }
+      \bigcup\set{ A_k \given k \in \mscrK }.
     \end{equation*}
-    belongs to \( \mscrU \). This is a restriction from unions over completely arbitrary families of sets to those families that can be indexed by members of \( A \).
   \end{thmenum}
 
-  We formalize the entire concept via the following monstrous formula:
-  \small
-  \begin{equation*}\taglabel[\synpred{Universe}]{eq:def:grothendieck_universe/predicate}
+  Formally, in accordance with \cref{def:set_theory_definition/predicate}, we can introduce a unary \hyperref[def:fol_signature/predicate]{predicate symbol}:
+  \begin{equation*}
     \begin{aligned}
-      \ref{eq:def:grothendieck_universe/predicate}[\upsilon] \coloneqq
-        &\synneg \ref{eq:def:empty_set/predicate}[\upsilon]
-        \synwedge
-        \qforall {\tau \in \upsilon}
-        \vast(
-          \ref{eq:def:subset/predicate}[\tau, \upsilon]
-          \synwedge
-          \parens[\big]
-            {
-              \qexists {\synx \in \upsilon}
-              \ref{eq:def:power_set/predicate}[\synx, \tau]
-            }
-          \synwedge \\ &\synwedge
-          \qforall \synx
-          \qforall \syny
-          \parens[\Bigg]
-          {
-            \parens[\big]
-              {
-                \underbrace
-                  {
-                    \ref{eq:def:indexed_family/predicate}[\synx] \wedge \ref{eq:def:indexed_family/predicate_dom}[\synx, \tau] \wedge \ref{eq:def:indexed_family/predicate_ran}[\synx, \upsilon]
-                  }_{\mathclap{\synx \T*{is a function} \tau \to \upsilon}}
-                \synwedge
-                \underbrace
-                  {
-                    \ref{eq:def:grothendieck_universe/predicate_isimage}[\syny, \synx]
-                  }_{ \mathclap{\syny \T*{is the image of} \synx} }
-              }
-            \synimplies
-            \underbrace
-              {
-                \qexists {\synz \in \upsilon} \ref{eq:def:set_union/predicate}[\synz, \synx]
-              }_{ \bigcup \img(\synx) \in \upsilon}
-        }
-      \vast),
+      \synpred{universe}(\synu) \coloneqq\medspace&
+      \syn\Omega \synin \synu
+      \synwedge \\ \synwedge\medspace&
+      \synpred{transitive}(\synu)
+      \synwedge \\ \synwedge\medspace&
+      \qforall \synx (\synx \synin \synu \synimplies \synpow(\synx) \synin \synu)
+      \synwedge \\ \synwedge\medspace&
+      \qforall \synf ((\synpred{family}(\synf) \synwedge \syndom(\synf) \synin \synu \synwedge \syncod(\synf) \synsubseteq \synu) \synimplies \syncod(\synf) \synin \synu).
     \end{aligned}
   \end{equation*}
-  \normalsize
-  where
-  \begin{equation*}\taglabel[\synpred{Image}]{eq:def:grothendieck_universe/predicate_isimage}
-    \ref{eq:def:grothendieck_universe/predicate_isimage}[\rho, \tau]
-    \coloneqq
-    \qforall \synx
-    \parens[\big]
-    {
-      \synx \in \rho
-      \syniff
-      \underbrace
-      {
-        \qexists {\syny \in \tau}
-        \qexists \synz
-        \ref{eq:def:kuratowski_pair/predicate}[\syny, \synz, \synx]
-      }_{\tau(\synz) = \synx \T*{for some} \synx \in \dom(\tau) }
-    }.
-  \end{equation*}
+
+  There is also an alternative definition, which we will call a \term{weak Grothendieck universe}, where we replace \ref{def:grothendieck_universe/inductive} for \( \mscrU \) with
+  \begin{thmenum}[series=def:grothendieck_universe]
+    \thmitem[def:grothendieck_universe/unordered_pairs]{GU1'} It is closed under \hyperref[def:unordered_pair]{unordered pairs}.
+  \end{thmenum}
 \end{definition}
 \begin{comments}
-  \item \Textcite[2]{Zermelo2010Collection:GrenzzahlenUndMengenbereiche} call them \enquote{Zermelo-Grothendieck universes} because of \fullref{thm:zermelos_quasi_categoricity_theorem}.
+  \item We define Grothendieck universes based on properties \( (i) \), \( (iii) \), \( (iv) \) and \( (v) \) from \cite[22]{MacLane1998CategoryTheory}. Mac Lane admits that the properties are \enquote{somewhat redundant}. The missing property \( (ii) \) requires that \( \mscrU \) is closed under \hyperref[def:unordered_pair]{unordered pairs}, \hyperref[def:kuratowski_pair]{Kuratowski pairs} and \hyperref[def:cartesian_product]{Cartesian products}. We have also excluded the sub-requirement from \( (iii) \) that \( \mscrU \) must be closed under unary unions.
+
+  Variations of this definitions can be found in the literature. For example, \textcite[def. 3.2.1]{Schubert1972Categories} and \textcite[16]{Shulman2008SetTheoryForCategoryTheory} call a \enquote{Grothendieck universe} what we call a \enquote{weak Grothendieck universe}. \Textcite[97]{Kruse1966GrothendieckUniverses} requires that \( \mscrU \) is closed under singletons and Kuratowski pairs.
+
+  \Textcite[2]{Hamkins2022DefiniteDescriptions} call them \enquote{Zermelo-Grothendieck universes} because of \fullref{thm:zermelos_quasi_categoricity_theorem}, however they give no definition and simply identify them with \( V_\kappa \) for a strongly inaccessible cardinal \( \kappa \).
 \end{comments}
+\begin{defproof}
+  We must show that every Grothendieck universe \( \mscrU \) is a weak Grothen"=dieck universe.
+
+  By \ref{def:grothendieck_universe/inductive}, \( \mscrU \) contains \( \omega \), which in turn contains \( 2 = \set{ 0, 1 } \). By \ref{def:grothendieck_universe/transitive}, \( 2 \) belongs to \( \mscrU \) itself. Hence, for any \( A \) and \( B \) in \( \mscrU \), the binary union \( A \cup B \) coincides with the indexed union of the \hyperref[def:ordered_tuple]{ordered pair}
+  \begin{equation*}
+    (A, B) = \set{ \braket{ 0, A }, \braket{ 1, B } }.
+  \end{equation*}
+
+  This union belongs to \( \mscrU \) due to \ref{def:grothendieck_universe/union}.
+\end{defproof}
 
 \begin{proposition}\label{thm:grothendieck_universe_closure}
-  Every \hyperref[def:grothendieck_universe]{Grothendieck universe} \( \mscrU \) has the following closure properties:
+  Every \hyperref[def:grothendieck_universe]{weak Grothendieck universe} \( \mscrU \) has the following closure properties:
   \begin{thmenum}
     \thmitem{thm:grothendieck_universe_closure/member} If \( A \) belongs to \( \mscrU \), so do all members of \( A \).
 
     The converse is not true --- all members of \( \mscrU \) belong to \( \mscrU \), but it cannot belong to itself.
 
-    \thmitem{thm:grothendieck_universe_closure/hereditarily_finite} All \hyperref[def:universe_of_hereditary_finite_sets]{hereditarily finite sets} belong to \( \mscrU \).
-
     \thmitem{thm:grothendieck_universe_closure/power_set} A belongs to \( \mscrU \) if and only if its \hyperref[def:power_set]{power set} does.
 
     \thmitem{thm:grothendieck_universe_closure/subset} The set \( A \) belongs to \( \mscrU \) if and only if all its subsets do.
 
+    \thmitem{thm:grothendieck_universe_closure/unordered_pair} The unordered pair \( \set{ A, B } \) belongs to \( \mscrU \) if and only if both \( A \) and \( B \) do.
+
+    \thmitem{thm:grothendieck_universe_closure/unary_union} If \( A \) belongs to \( \mscrU \), so does its \hyperref[def:set_union]{unary union} \( \bigcup A \).
+
     \thmitem{thm:grothendieck_universe_closure/binary_union} The \hyperref[def:set_union]{binary union} \( A \cup B \) belongs to \( \mscrU \) if and only if both \( A \) and \( B \) do.
 
-    \thmitem{thm:grothendieck_universe_closure/kuratowski_pair} The \hyperref[def:kuratowski_pair]{Kuratowski pair}
-    \begin{equation*}
-      \braket{ A, B } = \set{ \set{ A }, \set{ A, B } }
-    \end{equation*}
-    belong to \( \mscrU \) if and only if both \( A \) and \( B \) do.
-
-    \thmitem{thm:grothendieck_universe_closure/unordered_pair} The unordered pair \( \set{ A, B } \) belongs to \( \mscrU \) if and only if both \( A \) and \( B \) do.
+    \thmitem{thm:grothendieck_universe_closure/kuratowski_pair} The \hyperref[def:kuratowski_pair]{Kuratowski pair} \( \braket{ A, B } = \set{ \set{ A }, \set{ A, B } } \) belong to \( \mscrU \) if and only if both \( A \) and \( B \) do.
 
     \thmitem{thm:grothendieck_universe_closure/cartesian_product} The \hyperref[def:cartesian_product]{Cartesian product} \( \prod_{k \in \mscrK} A_k \) belongs to \( \mscrU \) if and only if both \( \mscrK \) and each set \( A_k \) belong to \( \mscrU \).
 
@@ -112,23 +81,22 @@ Instead of having one single universe, we can have multiple universes where each
 
     In particular, the \hyperref[def:ordered_tuple]{ordered tuple} \( (A_1, \ldots, A_n) \) belongs to \( \mscrU \) if and only if \( A_1, \ldots, A_n \) do.
 
-    \thmitem{thm:grothendieck_universe_closure/function} The \hyperref[def:set_valued_function/graph]{graph} \( \gr f \) of the \hyperref[def:function]{function} \( f: A \to B \) belongs to \( \mscrU \) if and only if both its domain \( A \) and image \( f[A] \) are. Equivalently, both \( A \) and \( f(a) \) for every \( a \) in \( A \) must belong to \( \mscrU \).
+    \thmitem{thm:grothendieck_universe_closure/function_image} If a set \( A \) and its members belong to \( \mscrU \) and if \( f: A \to B \) is any \hyperref[def:function]{function}, then the image \( f[A] \) belongs to \( \mscrU \).
+
+    \thmitem{thm:grothendieck_universe_closure/function} The \hyperref[def:set_valued_function/graph]{graph} \( \gr f \) of the \hyperref[def:function]{function} \( f: A \to B \) belongs to \( \mscrU \) if and only if both its domain \( A \) and image \( f[A] \) do. Equivalently, both \( A \) and \( f(a) \) for every \( a \) in \( A \) must belong to \( \mscrU \).
 
     If, in accordance with \cref{rem:function_definition}, we encode \( f: A \to B \) as the triple \( (\gr f, A, B) \), then this triple belongs to \( \mscrU \) if and only if \( A \) and \( B \) (not \( f[A] \)) do.
 
     See \cref{rem:function_size} for a discussion of this ambiguity.
+
+    \thmitem{thm:grothendieck_universe_closure/hereditarily_finite} If \( \mscrU \) is nonempty, it contains all \hyperref[def:hereditarily_finite_set]{hereditarily finite sets}.
   \end{thmenum}
 \end{proposition}
+\begin{comments}
+  \item We state the properties as to mirror the structure of \cref{thm:small_set_closure} (with some additional lemmas).
+\end{comments}
 \begin{proof}
   \SubProofOf{thm:grothendieck_universe_closure/member} Restatement of \ref{def:grothendieck_universe/transitive}.
-
-  \SubProofOf{thm:grothendieck_universe_closure/hereditarily_finite} By \ref{def:grothendieck_universe/inductive}, \( \mscrU \) contains an inductive set, and hence the smallest inductive set \( \omega \).
-
-  Since \( \omega \) contains \( 0 \), by the transitivity axiom \ref{def:grothendieck_universe/transitive}, \( 0 \) belongs to \( \mscrU \).
-
-  With \( V_0 = \varnothing \) as a base case, via \fullref{thm:bounded_transfinite_induction} on \( n \in \omega \), from the power set axiom \ref{def:grothendieck_universe/power_set} it follows that \( V_{n+1} = \pow(V_n) \) is a member of \( \mscrU \) for every natural number \( n \).
-
-  Then, by \ref{def:grothendieck_universe/union}, the union \( V_\omega = \bigcup_{n \in \omega} V_n \) also belongs to \( \mscrU \).
 
   \SubProofOf{thm:grothendieck_universe_closure/power_set}
 
@@ -138,41 +106,37 @@ Instead of having one single universe, we can have multiple universes where each
 
   \SubProofOf{thm:grothendieck_universe_closure/subset}
 
-  \SufficiencySubProof* If \( A \) belongs to \( \mscrU_0 \) and \( B \) is a subset of \( A \), then \( B \) is a member of \( \pow(A) \). Then \( \pow(A) \) belongs to \( \mscrU \) by \ref{def:grothendieck_universe/power_set}, and \( B \) belongs to \( \mscrU \) by \ref{def:grothendieck_universe/transitive}.
+  \SufficiencySubProof* If \( A \) belongs to \( \mscrU \) and \( B \) is a subset of \( A \), then \( B \) is a member of \( \pow(A) \). Then \( \pow(A) \) belongs to \( \mscrU \) by \ref{def:grothendieck_universe/power_set}, and \( B \) belongs to \( \mscrU \) by \ref{def:grothendieck_universe/transitive}.
 
   \NecessitySubProof* Conversely, since \( A \) is a subset of itself, if every subset of \( A \) belongs to \( \mscrU \), so does \( A \).
 
-  \SubProofOf{thm:grothendieck_universe_closure/binary_union}
-
-  \SufficiencySubProof* \Cref{thm:grothendieck_universe_closure/hereditarily_finite} implies that the set \( \set{ 0, 1 } \) belongs to \( \mscrU \). By \ref{def:grothendieck_universe/union}, the union \( A \cup B \) of the indexed family \( \set{ \braket{ 0, A }, \braket{ 1, B } } \) also belongs to \( \mscrU \).
-
-  Note that \ref{def:grothendieck_universe/union} says nothing about the Kuratowski pairs \( \braket{ 0, A } \) and \( \braket{ 1, B } \), nor about the set containing them.
-
-  \NecessitySubProof* Conversely, \cref{thm:grothendieck_universe_closure/subset} implies that, if \( A \cup B \) belongs to \( \mscrU \), so do its subsets \( A \) and \( B \).
+  \SubProofOf{thm:grothendieck_universe_closure/unordered_pair} Restatement of \ref{def:grothendieck_universe/unordered_pairs}.
 
   \SubProofOf{thm:grothendieck_universe_closure/kuratowski_pair}
 
-  \SufficiencySubProof* Suppose that \( A \) and \( B \) belong to \( \mscrU \). \Cref{thm:grothendieck_universe_closure/binary_union} implies that so does the union \( A \cup B \).
-
-  Both \( A \) and \( B \) are subsets of \( A \cup B \), and hence members of \( \pow(A \cup B) \). The latter belongs to \( \mscrU \) due to the power set axiom \ref{def:grothendieck_universe/power_set}.
-
-  Similarly, \( \set{ A } \) and \( \set{ A, B } \) are subsets of \( \pow(A \cup B) \), so they belong to \( \pow^2(A \cup B) \).
-
-  Finally, the pair
+  \SufficiencySubProof* Suppose that \( A \) and \( B \) belong to \( \mscrU \). Analogously to \cref{thm:zfc_existence_theorems/kuratowski_pair}, we use \ref{def:grothendieck_universe/unordered_pairs} to show that \( \set{ A } \), \( \set{ A, B } \) and hence
   \begin{equation*}
     \braket{ A, B } = \set{ \set{ A }, \set{ A, B } }
   \end{equation*}
-  belongs to \( \pow^3(A \cup B) \). Since the latter belongs to \( \mscrU \), by the transitivity axiom \ref{def:grothendieck_universe/transitive}, so does the pair \( \braket{ A, B } \) itself.
+  all belong to \( \mscrU \).
 
-  \NecessitySubProof* Conversely, if \( \braket{ A, B } \) belongs to \( \mscrU \), so does its member \( \set{ A, B } \), and its members \( A \) and \( B \).
+  \NecessitySubProof* Conversely, if \( \braket{ A, B } \) belongs to \( \mscrU \), by \ref{def:grothendieck_universe/transitive} so does its member \( \set{ A, B } \), and hence the latter's members \( A \) and \( B \).
 
-  \SubProofOf{thm:grothendieck_universe_closure/unordered_pair}
+  \SubProofOf{thm:grothendieck_universe_closure/unary_union} If \( A \) belongs to \( \mscrU \), then, by \ref{def:grothendieck_universe/union}, so does the union of the family
+  \begin{equation*}
+    F = \set{ \braket{ a, a } \given a \in A }.
+  \end{equation*}
 
-  \SufficiencySubProof* \Cref{thm:grothendieck_universe_closure/kuratowski_pair} implies that the Kuratowski pair \( \braket{ A, B } \) belongs to \( \mscrU \).
+  Note that it is immaterial for \ref{def:grothendieck_universe/union} whether the Kuratowski pair \( \braket{ a, a } \) belongs to \( \mscrU \) (although is does, by \cref{thm:grothendieck_universe_closure/kuratowski_pair}). It is also immaterial whether the family \( F \) belongs to \( \mscrU \) (although it also does).
 
-  Since \( \set{ A, B } \) is a subset of \( \braket{ A, B } \), by \cref{thm:grothendieck_universe_closure/subset}, the unordered pair \( \set{ A, B } \) also belongs to \( \mscrU \).
+  \SubProofOf{thm:grothendieck_universe_closure/binary_union}
 
-  \NecessitySubProof* Conversely, if \( \set{ A, B } \) belongs to \( \mscrU \), so do its members \( A \) and \( B \).
+  \SufficiencySubProof* If \( A \) and \( B \) belong to \( \mscrU \), so does the pair \( \set{ A, B } \) due to \ref{def:grothendieck_universe/unordered_pairs}. Due to \cref{thm:grothendieck_universe_closure/unary_union}, so does the union
+  \begin{equation*}
+    A \cup B = \bigcup\set{ A, B }.
+  \end{equation*}
+
+  \NecessitySubProof* Conversely, \cref{thm:grothendieck_universe_closure/subset} implies that, if \( A \cup B \) belongs to \( \mscrU \), so do its subsets \( A \) and \( B \).
 
   \SubProofOf{thm:grothendieck_universe_closure/cartesian_product}
 
@@ -184,21 +148,21 @@ Instead of having one single universe, we can have multiple universes where each
   \end{equation*}
   belongs to \( \mscrU \).
 
-  Per our discussion in \cref{rem:cartesian_product_existence}, the Cartesian product \( \prod_{k \in \mscrK} A_k \) belongs to \( \pow^4(\mscrK \cup \mscrA) \).
-
-  \Cref{thm:grothendieck_universe_closure/binary_union} then implies that the binary union \( \mscrK \cup \mscrA \) belongs to \( \mscrU \). By using the power set axiom \ref{def:grothendieck_universe/power_set} several times, we conclude that \( \pow^4(\mscrK \cup \mscrA) \) is also in \( \mscrU \).
+  Per our discussion in \cref{rem:cartesian_product_existence}, the Cartesian product \( \prod_{k \in \mscrK} A_k \) belongs to \( {\pow^4(\mscrK \cup \mscrA)} \). \Cref{thm:grothendieck_universe_closure/binary_union} then implies that the binary union \( \mscrK \cup \mscrA \) belongs to \( \mscrU \). By using the power set axiom \ref{def:grothendieck_universe/power_set} several times, we conclude that \( \pow^4(\mscrK \cup \mscrA) \) is also in \( \mscrU \).
 
   Therefore, by \ref{def:grothendieck_universe/transitive}, the product \( \prod_{k \in \mscrK} A_k \) belongs to \( \mscrU \).
 
   \NecessitySubProof* Conversely, suppose that \( \prod_{k \in \mscrK} A_k \) belongs to \( \mscrU \).
 
-  We can regard the product as a family indexed by itself, and \ref{def:grothendieck_universe/union} allows us to take its union. Denote this union by \( \mscrA_1 \).
+  \begin{itemize}
+    \item We can regard the product as a family indexed by itself, and \ref{def:grothendieck_universe/union} allows us to take its union. Denote this union by \( \mscrA_1 \).
 
-  This union \( \mscrA_1 \) consists of all Kuratowski pairs \( \braket{ k, a_k } \), where \( k \) is in \( \mscrK \) and \( a_k \) is in \( A_k \).
+    \item This union \( \mscrA_1 \) consists of all Kuratowski pairs \( \braket{ k, a_k } \), where \( k \) is in \( \mscrK \) and \( a_k \) is in \( A_k \).
 
-  The union \( \mscrA_2 \) of \( \mscrA_1 \) then consists of all singleton sets \( \set{ k } \) and unordered pairs \( \set{ k, a_k } \).
+    \item The union \( \mscrA_2 \) of \( \mscrA_1 \) then consists of all singleton sets \( \set{ k } \) and unordered pairs \( \set{ k, a_k } \).
 
-  The union \( \mscrA_3 \) of \( \mscrA_2 \) must then contain all members of \( \mscrK \) and of \( A_k \) for every \( k \) in \( \mscrK \).
+    \item The union \( \mscrA_3 \) of \( \mscrA_2 \) must then contain all members of \( \mscrK \) and of \( A_k \) for every \( k \) in \( \mscrK \).
+  \end{itemize}
 
   Since \( \mscrA_3 \) belongs to \( \mscrU \), by \cref{thm:grothendieck_universe_closure/subset}, so do its subsets \( \mscrK \) and \( A_k \) for \( k \) in \( \mscrK \).
 
@@ -216,175 +180,229 @@ Instead of having one single universe, we can have multiple universes where each
 
   The union \( \mscrA_2 \) of \( \mscrA \) then contains \( k \) and \( A_k \) for every \( k \) in \( \mscrK \). Since it belongs to \( \mscrU \), so does \( A_k \) by \ref{def:grothendieck_universe/transitive}, and so does \( \mscrK \) by \cref{thm:grothendieck_universe_closure/subset}.
 
-  \SubProofOf{thm:grothendieck_universe_closure/function} For the graph \( \gr f \), \cref{thm:grothendieck_universe_closure/indexed_family} implies that \( \gr f \) is in \( \mscrU \) if and only if \( A \) and \( f(a) \) for every \( a \) in \( A \) are in \( \mscrU \).
-
-  For the triple \( f = (A, B, \gr f) \), \cref{thm:grothendieck_universe_closure/indexed_family} implies that \( f \) is in \( \mscrU \) if and only if \( A \), \( B \) are \( \gr f \) are. The last condition is redundant since \( \gr f \subseteq A \times B \).
-\end{proof}
-
-\begin{proposition}\label{thm:smallest_grothendieck_universe_existence}
-  Suppose that we are working in \logic{ZFC+U}. Then for any set \( A \), there exists a smallest Grothendieck universe containing \( A \).
-
-  More generally, fix a set \( A \). Then there exists a smallest Grothendieck universe containing \( A \).
-\end{proposition}
-\begin{proof}
-  If no set \( A \) is given, we simply take \( A = \varnothing \) since it must belong to every universe by definition.
-
-  We use a trick analogous to \cref{def:smallest_inductive_set}.
-
-  The \hyperref[def:axiom_of_universes]{axiom of universes} states that there exists at least one universe \( \mscrU \) that contains \( A \). Define
+  \SubProofOf{thm:grothendieck_universe_closure/function_image} If \( A \) and its members belong to \( \mscrU \), and if \( f: A \to B \) is any function, then
   \begin{equation*}
-    \widehat \mscrU \coloneqq \set{ x \in \mscrU \given x \T{belongs to every Grothendieck universe} }.
+    f[A] = \set{ f(a) \given a \in A } = \bigcup\set{ \set{ f(a) } \given a \in A }.
   \end{equation*}
 
-  Now that we have defined \( \widehat \mscrU \), it remains to verify that it is itself a universe. To show \ref{def:grothendieck_universe/inductive}, note that \( V_\omega \in \mscrU \) by \cref{thm:grothendieck_universe_closure/hereditarily_finite} and hence, by \ref{def:grothendieck_universe/transitive}, \( \omega \in \mscrU \).
+  By \cref{thm:grothendieck_universe_closure/unordered_pair}, \( \set{ f(a) } \) belongs to \( \mscrU \) for every \( a \) in \( A \). Therefore, by \ref{def:grothendieck_universe/union}, so does \( f[A] \) itself.
 
-  The rest of the verification is trivial.
+  \SubProofOf{thm:grothendieck_universe_closure/function} For the graph \( \gr f \), \cref{thm:grothendieck_universe_closure/indexed_family} implies that \( \gr f \) is in \( \mscrU \) if and only if \( A \) and \( f(a) \) for every \( a \) in \( A \) are in \( \mscrU \).
+
+  For the triple \( f = (A, B, \gr f) \), \cref{thm:grothendieck_universe_closure/indexed_family} implies that \( f \) is in \( \mscrU \) if and only if \( A \), \( B \) and \( \gr f \) are. The last condition is redundant since \( \gr f \subseteq A \times B \).
+
+  \SubProofOf{thm:grothendieck_universe_closure/hereditarily_finite} Suppose that \( \mscrU \) is nonempty. For any set \( A \) from \( \mscrU \), \cref{thm:grothendieck_universe_closure/subset} implies that \( \mscrU \) contains its subsets, and in particular \( \varnothing \).
+
+  With \( V_0 = \varnothing \) as a base case, via \fullref{thm:omega_induction} on \( n \), from the power set axiom \ref{def:grothendieck_universe/power_set} it follows that \( V_{n+1} = \pow(V_n) \) is a member of \( \mscrU \).
+
+  Then, by \ref{thm:grothendieck_universe_closure/unary_union}, the union \( V_\omega = \bigcup_{n \in \omega} V_n \) also belongs to \( \mscrU \).
 \end{proof}
 
-\begin{definition}\label{def:axiom_of_universes}\mcite[24]{MacLane1998CategoryTheory}
-  The \term{axiom of universes} states that any set is contained in a \hyperref[def:grothendieck_universe]{Grothendieck universe}. Symbolically,
-  \begin{equation}\label{eq:def:axiom_of_universes}
+\begin{definition}\label{def:zfc_with_universe}\mimprovised
+  We can extend \hyperref[def:zfc]{\logic{ZFC}} with the assumption that there exists a \hyperref[def:grothendieck_universe]{Grothendieck universe}:
+  \begin{equation}\label{eq:def:zfc_with_universe}
     \begin{aligned}
-      \qforall \synx \qexists \upsilon \parens[\big]{ \ref{eq:def:grothendieck_universe/predicate}[\upsilon] \synwedge \synx \in \upsilon }.
+      \qexists \synu \synpred{universe}(\synu).
     \end{aligned}
   \end{equation}
 
-  We usually add this theorem to \hyperref[def:zfc]{ZFC} and call the resulting \hyperref[def:fol_theory]{logical theory} \logic{ZFC+U}.
+  We denote the resulting theory by \logic{ZFC+U} (or \( \logic{ZFC}_2\logic{+U} \) for the second-order variant).
 \end{definition}
+\begin{comments}
+  \item We will use this axiom only to justify the existence of a smallest universe \( \mscrU_0 \) in \cref{def:smallest_grothendieck_universe}. This is similar to how we use the \hyperref[def:zfc/infinity]{axiom of infinity} only to construct the smallest inductive set \( \omega \) in \cref{def:smallest_inductive_set}.
 
-\begin{example}\label{ex:def:axiom_of_universes}
-  From \cref{thm:grothendieck_universe_iff_inaccessible} it follows that the universe of hereditarily finite sets \hyperref[def:universe_of_hereditary_finite_sets]{\( V_\omega \)} is a Grothendieck universe.
+  \item Saunders Mac Lane uses this axiom through \cite{MacLane1998CategoryTheory}. We follow his approach in \fullref{ch:category_theory}, where we only rely on the smallest universe \( \mscrU_0 \).
 
-  The existence of other universes cannot be proven in \logic{ZFC}. For this reason, we use the \hyperref[def:axiom_of_universes]{axiom of universes}.
-\end{example}
+  A stronger condition, attributed to Grothendieck, is to require that every set belongs to some universe. Then every universe belongs to a universe, leading to a sequence similar to the sequence of type universes from \cref{con:type_universe}.
 
-\begin{definition}\label{def:smallest_grothendieck_universe}\mimprovised
-  In a \hyperref[def:fol_semantics/model]{model} of \hyperref[def:axiom_of_universes]{\logic{ZFC+U}}, we only know that at least one \hyperref[def:grothendieck_universe]{Grothendieck universe} \( \mscrU \) is required to exist.
+  For categories, this assumption is used through \cite{Schubert1972Categories}. \Textcite{Shulman2008SetTheoryForCategoryTheory} goes into detail about these and other possible extensions of \logic{ZFC}. In \cref{rem:small_category}, we compare the different extensions from the perspective of category theory.
 
-  For definiteness, we can do the same trick as with \hyperref[def:inductive_set]{inductive sets}, taking the intersection of \( \mscrU \) with all other universes. The result is again a Grothendieck universe, and clearly the smallest. We denote it by lowercase \( \mscrU_0 \).
+  \item We will show in \cref{thm:grothendieck_universe_existence} that the existence of universes is \hyperref[def:logical_independence]{independent} of \logic{ZFC}. So this axiom is necessary if we want to ensure that a universe exists, like we do in \fullref{ch:category_theory}.
+
+  This independence rests on \fullref{thm:grothendieck_universe_iff_inaccessible}, which shows that \( \kappa \) is a \hyperref[def:inaccessible_cardinal]{strongly inaccessible cardinal} if and only if \( V_\kappa \) is a \hyperref[def:grothendieck_universe]{Grothendieck universe}. For this reason, as discussed in \cref{rem:set_theory_acronyms/zfcu}, an equivalent condition is to assume that a strongly inaccessible cardinal exists. \Textcite[167]{Jech2006SetTheory} and \textcite[16]{Shulman2008SetTheoryForCategoryTheory} denote the resulting theory by \logic{ZFC+I}.
+\end{comments}
+
+\begin{definition}\label{def:smallest_grothendieck_universe}
+  Similarly to how we have singled out the smallest inductive set \( \omega \) in \cref{def:smallest_inductive_set}, in \hyperref[def:zfc_with_universe]{\logic{ZFC+U}} we can single out a \hyperref[def:grothendieck_universe]{Grothendieck universe} contained in all others. We call it the \term{smallest Grothendieck universe} and denote it by \( \mscrU_0 \).
+
+  Formally, in accordance with \cref{def:set_theory_definition}, we can use set-builder notation to introduce a nullary \hyperref[def:fol_signature/function]{function symbol}:
+  \begin{equation*}
+    \syn\mscrU_0 \coloneqq \set{ \synx \given \qforall \syny (\synpred{universe}(\syny) \synimplies \synx \synin \syny) }.
+  \end{equation*}
 \end{definition}
 \begin{comments}
   \item We use the smallest universe to determine whether a set is considered small in category theory --- see \cref{def:small_set}.
 \end{comments}
 
-\begin{proposition}\label{thm:grothendieck_universe_iff_inaccessible}\mcite{Kruse1966GrothendieckUniverses}
-  The stage \( V_\kappa \) of the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy} is a \hyperref[def:grothendieck_universe]{Grothendieck universe} for every \hyperref[rem:strongly_inaccessible_cardinal]{regular strong limit cardinal} \( \kappa \).
-
-  Conversely, for every Grothendieck universe \( \mscrU \), there exists a regular strong limit cardinal \( \kappa \) such that \( \mscrU = V_\kappa \).
+\begin{proposition}\label{thm:empty_set_is_weak_grothendieck_universe}
+  The \hyperref[def:empty_set]{empty set} is a \hyperref[def:grothendieck_universe]{weak Grothendieck universe}.
 \end{proposition}
 \begin{proof}
-  \SufficiencySubProof Let \( \kappa \) be a regular strong limit cardinal.
+  The empty set vacuously satisfies universal formulas.
+\end{proof}
 
-  \SubProofOf*{def:grothendieck_universe/inductive} Since \( \kappa \) is infinite and thus \( 0 < \kappa \), from \cref{thm:def:cumulative_hierarchy/stage_membership} it follows that \( V_0 \in V_\kappa \).
+\begin{proposition}\label{thm:hereditarily_finite_sets_form_weak_grothendieck_universe}
+  The \hyperref[def:universe_of_hereditary_finite_sets]{universe of hereditarily finite sets} \( V_\omega \) is a \hyperref[def:grothendieck_universe]{weak Grothendieck universe}.
+\end{proposition}
+\begin{proof}
+  \Fullref{thm:cumulative_hierarchy_model_of_zfc_without_infinity} implies that \( V_\omega \) is a model of \hyperref[def:set_theory_model/transitive]{transitive model} of \hyperref[def:zfc]{\( \logic{ZFC}_2 \)} without the \hyperref[def:zfc/infinity]{axiom of infinity}.
 
-  \SubProofOf*{def:grothendieck_universe/transitive} The set \( V_\kappa \) is transitive as shown in \cref{thm:def:cumulative_hierarchy/transitive}.
+  \SubProofOf{def:grothendieck_universe/unordered_pairs} Equivalent to the \hyperref[def:zfc/pairing]{axiom of pairing}, which \( V_\omega \) satisfies.
 
-  \SubProofOf*{def:grothendieck_universe/power_set} Since \( \kappa \) is a limit ordinal, \( V_\kappa \) satisfies the axiom of power sets as shown in \fullref{thm:cumulative_hierarchy_model_of_z} and thus if \( A \in V_\kappa \), then \( \pow(A) \in V_\kappa \).
+  \SubProofOf{def:grothendieck_universe/transitive} \Cref{thm:def:cumulative_hierarchy/transitive} implies that \( V_\omega \) is transitive.
 
-  \SubProofOf*{def:grothendieck_universe/union} Fix some member \( A \in V_\kappa \) and some \( A \)-indexed family \( \set{ B_a }_{a \in A} \subseteq V_\kappa \). From \cref{thm:strong_regular_cardinal_stage_cardinality} it follows that \( \card(A) < \kappa \) and \( \card(B_a) < \kappa \) for every \( a \in A \). Thus,
+  \SubProofOf{def:grothendieck_universe/power_set} Equivalent to the \hyperref[def:zfc/pairing]{axiom of the power set}, which \( V_\omega \) satisfies.
+
+  \SubProofOf{def:grothendieck_universe/union} Fix some member \( \mscrK \) of \( V_\omega \) and some family \( \set{ A_k }_{k \in \mscrK} \) of members of \( V_\omega \).
+
+  By \cref{thm:hereditarily_finite_sets_are_finite}, it follows that \( \mscrK \) is finite, as well as \( A_k \) for every \( k \) in \( \mscrK \). Then \cref{thm:finitary_union_and_product_of_finite_sets} implies that the union
   \begin{equation*}
-    \card(\set{ B_a \given a \in A }) \leq \card(A) < \kappa
+    B \coloneqq \bigcup\set{ A_k \given k \in \mscrK }
   \end{equation*}
-  and from \cref{thm:inaccessible_cardinal_stage_inclusion} it follows that
+  is also finite.
+
+  Any member \( C \) of the union \( B \) is a member of \( A_k \) for some \( k \), so, by the transitivity in \( V_\omega \), \( C \) belongs to \( V_\omega \) and is thus hereditarily finite. Then \( B \) is a finite set of members of \( V_\omega \), and \cref{thm:hereditarily_finite_set_recursion} implies that \( B \) is itself a member of \( V_\omega \).
+\end{proof}
+
+\begin{corollary}\label{thm:weak_grothendieck_universes}
+  Every \hyperref[def:grothendieck_universe]{weak Grothendieck universe} is either the empty set \( \varnothing \), the \hyperref[def:universe_of_hereditary_finite_sets]{universe of hereditarily finite sets} \( V_\omega \), or an ordinary Grothendieck universe.
+\end{corollary}
+\begin{proof}
+  We have already shown in \cref{thm:empty_set_is_weak_grothendieck_universe} that \( V_0 = \varnothing \) is a weak Grothendieck universe.
+
+  Fix a nonempty weak Grothendieck universe \( \mscrU \). \cref{thm:grothendieck_universe_closure/hereditarily_finite} implies that \( \mscrU \) contains all hereditarily finite sets, and is thus a superset of \( V_\omega \). \Cref{thm:hereditarily_finite_sets_form_weak_grothendieck_universe} implies that \( V_\omega \) is itself a weak Grothendieck universe.
+
+  By the power set axiom \ref{def:grothendieck_universe/power_set}, any other universe must be a superset of \( V_{\omega + 1} = \pow(V_\omega) \). In particular it must contain \( \omega \), whose \hyperref[def:cumulative_hierarchy_rank]{rank} is \( \omega \) by \cref{thm:def:cumulative_hierarchy_rank/ordinal}.
+\end{proof}
+
+\paragraph{Universes and inaccessible cardinals}
+
+\begin{theorem}[Grothendieck universes and inaccessible cardinals]\label{thm:grothendieck_universe_iff_inaccessible}\mcite{Kruse1966GrothendieckUniverses}
+  The stage \( V_\kappa \) of the \hyperref[def:cumulative_hierarchy]{cumulative hierarchy} is a \hyperref[def:grothendieck_universe]{Grothendieck universe} for every \hyperref[def:inaccessible_cardinal]{strongly inaccessible cardinal} \( \kappa \).
+
+  Conversely, for every \emph{\hyperref[def:well_founded_relation]{well-founded}} Grothendieck universe \( \mscrU \), the smallest ordinal not in \( \mscrU \) determines a strongly inaccessible cardinal \( \kappa \) such that \( \mscrU = V_\kappa \).
+
+  This holds more generally if we allow \( \kappa \) to be any \hyperref[def:regular_cardinal]{regular} \hyperref[def:strong_limit_cardinal]{strong limit cardinal}, not necessarily uncountable, and if we allow \( \mscrU \) to be a weak Grothendieck universe.
+\end{theorem}
+\begin{comments}
+  \item As we have shown in \cref{thm:weak_grothendieck_universes}, when generalizing to weak Grothendieck universes, we additionally allow the empty universe \( V_0 \) and the \hyperref[def:universe_of_hereditary_finite_sets]{universe of hereditarily finite sets} \( V_\omega \).
+\end{comments}
+\begin{proof}
+  \SufficiencySubProof We have already shown in \cref{thm:empty_set_is_weak_grothendieck_universe} and \cref{thm:hereditarily_finite_sets_form_weak_grothendieck_universe} that \( V_0 \) and \( V_\omega \) are weak Grothendieck universes. This takes care of the case where \( \kappa \) is at most countable.
+
+  Let \( \kappa \) be an (uncountable) strong inaccessible cardinal. \Fullref{thm:cumulative_hierarchy_model_of_zfc} implies that \( V_\kappa \) is a model of \hyperref[def:set_theory_model/transitive]{transitive model} of \hyperref[def:zfc]{\( \logic{ZFC}_2 \)}.
+
+  \SubProofOf*{def:grothendieck_universe/inductive} Since \( \kappa \) is by assumption uncountable, it contains \( \omega \). \Cref{thm:def:cumulative_hierarchy/ordinal} implies that \( \omega \) belongs to \( V_{\omega + 1} \), and, by \cref{thm:def:cumulative_hierarchy/set_membership}, to \( V_\kappa \).
+
+  \SubProofOf*{def:grothendieck_universe/transitive} \Cref{thm:def:cumulative_hierarchy/transitive} implies that \( V_\kappa \) is transitive.
+
+  \SubProofOf*{def:grothendieck_universe/power_set} Equivalent to the \hyperref[def:zfc/pairing]{axiom of the power set}, which \( V_\kappa \) satisfies.
+
+  \SubProofOf*{def:grothendieck_universe/union} Fix some member \( \mscrK \) of \( V_\kappa \) and some family \( \set{ A_k }_{k \in \mscrK} \) of members of \( V_\kappa \).
+
+  \Cref{thm:inaccessible_cardinal_stage_inclusion} implies that \( \card(\mscrK) < \kappa \) and \( \card(A_k) < \kappa \) for every \( k \) in \( \mscrK \). \Cref{thm:infinite_regular_cardinal_union_of_cardinals} implies that
   \begin{equation*}
-    \set{ B_a \given a \in A } \in V_\kappa.
+    \card\parens*{ \bigcup\set{ A_k \given k \in \mscrK } } < \kappa.
   \end{equation*}
 
-  The union
-  \begin{equation*}
-    \bigcap \set{ B_a \given a \in A }
-  \end{equation*}
-  is then a member of a lower stage, hence it also belongs to \( V_\kappa \).
+  \Cref{thm:inaccessible_cardinal_stage_inclusion} implies that this union is then a member of \( V_\kappa \).
 
-  \NecessitySubProof Let \( \mscrU \) be a Grothendieck universe and let \( \alpha \) be the smallest \emph{ordinal} not in \( \mscrU \). We will first show that \( \mscrU = V_\alpha \) and gradually prove that \( \alpha \) is actually an inaccessible cardinal.
+  \NecessitySubProof Let \( \mscrU \) be a weak Grothendieck universe and let \( \alpha \) be the smallest \emph{ordinal} not in \( \mscrU \). We will first show that \( \mscrU = V_\alpha \) and gradually prove that \( \alpha \)  determines a regular strong limit cardinal \( \kappa \).
 
-  \SubProof*{Proof that \( V_\beta \in \mscrU \) for ordinals \( \beta \in \mscrU \)} We will use \fullref{thm:bounded_transfinite_induction} on \( \beta < \alpha \).
+  \SubProof*{Proof that \( V_\beta \) belongs to \( \mscrU \) for every ordinal \( \beta \) in \( \mscrU \)} We will use \fullref{thm:bounded_transfinite_induction} on \( \beta < \alpha \).
   \begin{itemize}
-    \item From \cref{thm:grothendieck_universe_closure/hereditarily_finite} it follows that \( \varnothing \in \mscrU \).
+    \item The base case \( \beta = 0 \) implies that \( \alpha > 0 \), and so \( \beta = 0 \) is in \( \mscrU \). Then \( V_0 = \varnothing \), which coincides with \( \beta = 0 \) as a set, also belongs to \( \mscrU \).
 
-    \item If \( \beta < \alpha \) and \( V_\beta \in \mscrU \), then by \ref{def:grothendieck_universe/power_set} we have \( V_{\beta + 1} = \pow(V_\beta) \in \mscrU \).
+    \item If \( \beta < \alpha \) and \( V_\beta \) belongs to \( \mscrU \), then, by \ref{def:grothendieck_universe/power_set}, so does \( V_{\beta + 1} = \pow(V_\beta) \).
 
-    We will come back to this step a bit later, but for now note that \( V_{\beta + 1} \in \mscrU \) regardless of whether \( \beta + 1 \in \mscrU \).
+    We will come back to this step a bit later, but for now note that \( V_{\beta + 1} \) belongs to \( \mscrU \) regardless of whether \( \beta + 1 \) does.
 
-    \item If \( \lambda < \alpha \) is a limit ordinal and \( V_\beta \in \mscrU \) for every \( \beta < \lambda \), we have
+    \item Suppose that \( \beta < \alpha \) is a nonzero limit ordinal and if \( V_\gamma \) belongs to \( \mscrU \) for every \( \gamma < \beta \).
+
+    Then
     \begin{equation*}
-      V_\lambda
-      \reloset {\ref{def:cumulative_hierarchy}} =
-      \bigcup\set{ V_\beta \given \beta < \lambda },
+      V_\beta = \bigcup\set{ V_\gamma \given \gamma < \beta },
     \end{equation*}
-    which is a \( \lambda \)-indexed union of members of \( \mscrU \). Since \( \lambda \in \mscrU \), by \ref{def:grothendieck_universe/power_set} we have \( V_\lambda \in \mscrU \).
+    which is an indexed union of members of \( \mscrU \). The index set \( \beta \) belongs to \( \mscrU \) by the minimality of \( \alpha \), so, by \ref{def:grothendieck_universe/union}, \( V_\beta \) belongs to \( \mscrU \).
   \end{itemize}
 
-  \SubProof*{Proof that \( \alpha \) is a limit ordinal} In the successor case we noted that \( V_{\beta + 1} \in \mscrU \) for every \( \beta < \alpha \) regardless of whether \( \beta + 1 < \alpha \). Since \( \rank(\beta + 1) = \beta + 1 \), it follows that \( \beta + 1 \in V_{\beta + 2} \in \mscrU \) and thus by \ref{def:grothendieck_universe/transitive}, \( \beta + 1 \in \mscrU \). Therefore, \( \alpha \) cannot be a successor ordinal --- if \( \alpha = \beta + 1 \), then \( \beta \in \mscrU \) by definition of \( \alpha \) and thus \( \beta + 1 = \alpha \in \mscrU \), which is a contradiction.
+  \SubProof*{Proof that \( \alpha \) is a limit ordinal} In the successor case we noted that \( V_{\beta + 1} \) belongs to \( \mscrU \) for every \( \beta < \alpha \) regardless of whether \( \beta + 1 < \alpha \).
 
-  Since \( \alpha > 0 \), it remains for \( \alpha \) to be a limit ordinal.
+  \Cref{thm:def:cumulative_hierarchy_rank/ordinal} implies that \( \rank(\beta + 1) = \beta + 1 \). But \( V_{\beta + 2} \) belongs to \( \mscrU \), hence, by \ref{def:grothendieck_universe/transitive}, so does \( \beta + 1 \).
 
-  \SubProof*{Proof that \( V_\alpha \subseteq \mscrU \)} By \ref{def:grothendieck_universe/transitive}, \( V_\beta \subseteq \mscrU \) for every \( \beta < \alpha \). We can conclude that
+  \Cref{thm:limit_ordinal_iff_contains_successor} implies that \( \alpha \) must be a limit ordinal.
+
+  \SubProof*{Proof that \( V_\alpha \subseteq \mscrU \)} By definition,
   \begin{equation*}
-    V_\alpha
-    \reloset {\ref{def:cumulative_hierarchy}} =
-    \bigcup\set{ V_\beta \given \beta < \alpha }
-    \subseteq
-    U.
+    V_\alpha = \bigcup\set{ V_\beta \given \beta < \alpha }
   \end{equation*}
 
-  In order to show that equality holds, we must first prove that \( \alpha \) is a strongly inaccessible cardinal. But this requires some auxiliary results.
+  Every member \( A \) of \( V_\alpha \) belongs to \( V_\beta \) for some \( \beta \). We have shown that \( V_\beta \) belongs to \( \mscrU \), so, by \ref{def:grothendieck_universe/transitive}, \( A \) also belongs to \( \mscrU \).
 
-  \SubProof*{Proof that \( \set{ B } \in \mscrU \) for every \( B \in \mscrU \)} By \ref{def:grothendieck_universe/power_set} we have that \( \pow(\pow(B)) \in \mscrU \). But \( \set{ B } \subseteq \pow(B) \) and hence \( \set{ B } \in \pow(\pow(B)) \). By \ref{def:grothendieck_universe/transitive}, \( \set{ B } \in \mscrU \).
+  Generalizing on \( A \), we conclude that \( V_\alpha \) is a subset of \( \mscrU \).
 
-  \SubProof*{Proof that \( \kappa = \alpha \) is a cardinal} Suppose that \( \alpha \) is not a cardinal. Indeed, suppose that there exists some \( \beta < \alpha \) such that there exists a bijective function \( f: \beta \to \alpha \). Then
+  \SubProof*{Proof that \( \alpha \) is an initial ordinal} Suppose that \( \alpha \) is not initial. Indeed, suppose that there exists a bijective function \( f: \beta \to \alpha \) for some \( \beta < \alpha \). By \cref{thm:grothendieck_universe_closure/function_image}, the image \( \alpha = f[\beta] \) of \( f \) belongs to \( \mscrU \), which contradicts out choice of \( \alpha \).
+
+  The obtained contradiction shows that \( \alpha \) is an initial ordinal. We will henceforth denote the corresponding cardinal by \( \kappa \).
+
+  \SubProof*{Proof that \( \mscrU \) contains the cardinality of its members} Fix some member \( A \) of \( \mscrU \). Let \( f: A \to \card(A) \) be a bijective function that witnesses the cardinality of \( A \). Then \cref{thm:grothendieck_universe_closure/function_image} implies that \( \card(A) = f[A] \) belongs to \( \mscrU \).
+
+  \SubProof*{Proof that \( \kappa \) is a strong limit cardinal} For every \( \mu < \kappa \), by \ref{def:grothendieck_universe/power_set}, its power set \( \pow(\mu) \) belongs to \( \mscrU \).
+
+  By \cref{thm:power_set_cardinality_via_exponentiation},
   \begin{equation*}
-    \alpha = \bigcup\set{ \set{ f(\gamma) } \given \gamma < \beta }
-  \end{equation*}
-  is a \( \beta \)-indexed union of members of \( \alpha \) and hence \( \alpha \in \alpha \). But this contradicts \cref{thm:simple_foundation_theorems/member_of_itself}.
-
-  Therefore, \( \alpha \) is a cardinal. We will henceforth denote it by \( \kappa \) to highlight that it is a cardinal.
-
-  \SubProof*{Proof that \( \card(B) \in \mscrU \) for every \( B \in \mscrU \)} Let \( B \in \mscrU \) and let \( f: B \to \card(B) \) be a bijective function. Then
-  \begin{equation*}
-    \card(B)
-    =
-    f[B]
-    =
-    \set{ f(x) \given x \in B }
-    =
-    \bigcup\set[\big]{ \set{ f(x) } \given x \in B }
-  \end{equation*}
-   is a \( B \)-indexed union of members of \( \mscrU \) and, by \ref{def:grothendieck_universe/union}, \( \card(B) \in \mscrU \).
-
-  \SubProof*{Proof that \( \kappa \) is a strong limit} For every \( \beta < \kappa \) by \ref{def:grothendieck_universe/power_set} we have \( \pow(\beta) \in \mscrU \). We have already shown that \( \card(\pow(\beta)) \in \mscrU \) and, by \cref{thm:power_set_cardinality_via_exponentiation}, we have
-  \begin{equation*}
-    \card(\pow(\beta)) = 2^{\card(\beta)} = 2^\beta.
+    \card(\pow(\mu)) = 2^{\card(\mu)} = 2^\mu.
   \end{equation*}
 
-  Hence, \( 2^\beta < \kappa \) and \( \kappa \) is a strong limit.
+  We have already shown that the cardinality of \( \pow(\mu) \) belongs to \( \mscrU \). Therefore, \( \kappa \) is a strong limit cardinal.
 
-  \SubProof*{Proof that \( \kappa \) is regular} Let \( C \subseteq \kappa \) be an unbounded set. We will show that \( \card(C) = \kappa \).
+  \SubProof*{Proof that \( \alpha \) is a regular ordinal} Let \( A \) be a cofinal set of \( \alpha \). We have already shown that it is a limit ordinal, so \cref{thm:limit_ordinal_iff_cofinal_union} implies that \( \alpha = \bigcup A \).
 
-  Suppose that \( \card(C) < \kappa \). Then \( \card(C) \in \mscrU \) since \( \kappa = \alpha \) is the smallest ordinal not contained in \( \mscrU \). Let \( f: \card(C) \to C \) be a bijective function. Then
+  Suppose that \( \ord(A, \in) < \alpha \). Then \( \ord(A, \in) \) belongs to \( \mscrU \) by the minimality of \( \alpha \). Thus, if \( f: A \to \ord(A, \in) \) is a witness to the order type of \( A \), \cref{thm:grothendieck_universe_closure/function_image} implies that \( A \) belongs to \( \mscrU \) as the image of \( f^{-1} \).
+
+  \Cref{thm:grothendieck_universe_closure/unary_union} implies that, since \( A \) belongs to \( \mscrU \), so does \( \alpha = \bigcup A \). But this contradicts out choice of \( \alpha \).
+
+  Therefore, \( \ord(A, \in) \) equals \( \alpha \). Since \( A \) was arbitrary, we conclude that the cofinality of \( \alpha \) is \( \alpha \).
+
+  \SubProof*{Proof that \( V_\kappa = \mscrU \)} Finally, now that we know that \( \kappa \) is a regular strong limit cardinal, we can show that \( \mscrU \) coincides with \( V_\kappa \).
+
+  We have already shown \( V_\kappa \subseteq \mscrU \). Aiming at a contradiction, suppose that \( U \setminus V_\kappa \) is nonempty. By assumption, \( \mscrU \) is well-founded, so \( U \setminus V_\kappa \) contains a minimal element \( C \) with respect to set membership. By \cref{thm:set_membership_minimality}, we have
   \begin{equation*}
-    C = \bigcup\set[\big]{ \set{ f(\gamma) } \given \gamma < \card(C) }
+    C \cap (U \setminus V_\kappa) = \varnothing.
   \end{equation*}
-  and by \ref{def:grothendieck_universe/union}, \( C \in \mscrU \).
 
-  Since \( C \) is unbounded, we have \( \sup C \geq \kappa \). But from \cref{thm:def:ordinal_ordering/supremum} is follows that \( \bigcup C = \sup C \) and by \ref{def:grothendieck_universe/union}, \( \bigcup C \in \mscrU \), which implies that \( \sup C < \kappa \).
-
-  The obtained contradiction shows that \( \card(C) = \kappa \). Since \( C \) was an arbitrary unbounded set, it follows that \( \kappa \) satisfies \cref{def:regular_cardinal/unbounded_subsets} and is thus regular.
-
-  \SubProof*{Proof that \( V_\kappa = U \)} Finally, now that we know that \( \kappa \) is a strongly inaccessible cardinal, we can show that equality holds in \( V_\kappa \subseteq \mscrU \).
-
-  Aiming at a contradiction, suppose that \( U \setminus V_\kappa \) is nonempty. By the \hyperref[def:zfc/foundation]{axiom of foundation}, there exists a set \( C \in \mscrU \setminus V_\kappa \) such that
+  Both \( V_\kappa \) and \( C \) are subsets of \( U \), so \cref{thm:set_difference/superset} implies that
   \begin{equation*}
-    C \cap (U \setminus V_\kappa) = \varnothing,
+    C \cap (U \setminus V_\kappa) = C \setminus V_\kappa = \varnothing.
   \end{equation*}
-  thus \( C \subseteq V_\kappa \). From \cref{thm:strong_regular_cardinal_stage_cardinality} if follows that \( \card(C) < \kappa \) and from \cref{thm:inaccessible_cardinal_stage_inclusion} it follows that \( C \in V_\kappa \), which contradicts our choice of \( C \) as a member of \( U \setminus V_\kappa \).
 
-  Therefore, \( V_\kappa = U \).
+  Then \( C \subseteq V_\kappa \). Furthermore, since \( C \) belongs to \( \mscrU \), so does its cardinality \( \card(C) \), hence \( \card(C) < \kappa \) --- otherwise \( \kappa \) and its initial ordinal \( \alpha \) would belong to \( V_\kappa \). From \cref{thm:inaccessible_cardinal_stage_inclusion} it follows that \( C \) belongs to \( V_\kappa \), which contradicts our choice of \( C \) as a member of \( U \setminus V_\kappa \).
+
+  It remains for \( U \setminus V_\kappa \) to be empty.
 \end{proof}
 
 \begin{corollary}\label{thm:grothendieck_universe_is_model_of_zfc}
-  Every uncountable Grothendieck universe is a standard model of \hyperref[def:zfc]{\logic{ZFC}}.
+  Every \hyperref[def:well_founded_relation]{well-founded} \hyperref[def:grothendieck_universe]{Grothendieck universe} is a \hyperref[def:set_theory_model/transitive]{transitive model} of \hyperref[def:zfc]{\( \logic{ZFC}_2 \)}.
 \end{corollary}
 \begin{proof}
-  Follows from \cref{thm:grothendieck_universe_iff_inaccessible} and \fullref{thm:cumulative_hierarchy_model_of_zfc}.
+  For every well-founded universe \( \mscrU \), \fullref{thm:grothendieck_universe_iff_inaccessible} gives us a strongly inaccessible cardinal \( \kappa \) such that \( \mscrU = V_\kappa \). Then \fullref{thm:cumulative_hierarchy_model_of_zfc} implies that \( \mscrU \) is a model of \( \logic{ZFC}_2 \).
+\end{proof}
+
+\begin{corollary}\label{thm:grothendieck_universe_iff_inaccessible_existence}
+  In \hyperref[def:zfc]{\logic{ZFC}}, a \hyperref[def:grothendieck_universe]{Grothendieck universe} exists if and only if an \hyperref[def:inaccessible_cardinal]{strongly inaccessible cardinal} exists.
+\end{corollary}
+\begin{proof}
+  \SufficiencySubProof If \( \mscrU \) is a Grothendieck universe, it is well-founded by the axiom of foundation, so, by \cref{thm:grothendieck_universe_iff_inaccessible}, the smallest ordinal not in \( \mscrU \) determines a strongly inaccessible cardinal.
+
+  \NecessitySubProof Conversely, if \( \kappa \) is strongly inaccessible, \cref{thm:grothendieck_universe_iff_inaccessible} implies that \( V_\kappa \) is a Grothendieck universe.
+\end{proof}
+
+\begin{corollary}\label{thm:grothendieck_universe_existence}
+  The existence of \hyperref[def:grothendieck_universe]{Grothendieck universes} is \hyperref[def:logical_independence]{independent} from \hyperref[def:zfc]{\logic{ZFC}}.
+\end{corollary}
+\begin{comments}
+  \item On the other hand, every model of \logic{ZFC} contains two weak Grothendieck universes --- \( V_0 \) and \( V_\omega \).
+\end{comments}
+\begin{proof}
+  \Cref{thm:grothendieck_universe_iff_inaccessible_existence} implies that, in \logic{ZFC}, the existence of Grothendieck universes is equivalent to the existence of inaccessible cardinals. \Cref{thm:inaccessible_cardinals_independent_from_zfc} implies that the latter is independent from \logic{ZFC}; hence, so is the former.
 \end{proof}
