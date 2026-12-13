@@ -1,4 +1,4 @@
-# ruff: file-ignore[unused-method-argument]
+# ruff: file-ignore[unused-method-parameter]
 
 from typing import TYPE_CHECKING
 

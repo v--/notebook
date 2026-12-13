@@ -1,4 +1,4 @@
-# ruff: file-ignore[missing-f-string-syntax]
+# ruff: file-ignore[possibly-missing-f-string-prefix]
 
 from .url_template import UrlTemplate
 

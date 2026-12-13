@@ -1,4 +1,4 @@
-# ruff: file-ignore[unused-lambda-argument, reimplemented-operator]
+# ruff: file-ignore[unused-lambda-parameter, reimplemented-operator]
 
 lazy from collections.abc import Callable
 

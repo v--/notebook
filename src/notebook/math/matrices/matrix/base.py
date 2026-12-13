@@ -233,7 +233,7 @@ class BaseMatrix[N: ISemiring](metaclass=MatrixMeta):
             lambda i, j: self[j, i],
         )
 
-    # ruff: ignore[no-self-use]
+    # ruff: ignore[unused-self]
     def stringify_value(self, value: N) -> str:
         return str(value)
 

@@ -3,7 +3,7 @@ from typing import Any
 from titlecase import titlecase
 
 
-# ruff: ignore[any-type, unused-function-argument]
+# ruff: ignore[any-type, unused-function-parameter]
 def titlecase_callback(string: str, **kwargs: Any) -> str | None:
     if not string.isascii() or string == string.upper():
         return string

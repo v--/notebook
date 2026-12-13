@@ -14,7 +14,7 @@ class TropicalMeta(type):
         name: str,
         bases: tuple[type, ...],
         attrs: dict[str, Any],
-        sum: Callable[[float, float], float] = operator.add,  # ruff: ignore[builtin-argument-shadowing]
+        sum: Callable[[float, float], float] = operator.add,  # ruff: ignore[builtin-parameter-shadowing]
         zero: float = 0,
     ) -> T:
         attrs['sum'] = sum

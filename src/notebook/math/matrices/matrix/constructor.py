@@ -35,7 +35,7 @@ class MatrixConstructorMixin[N: ISemiring](BaseMatrix[N]):
         if n is None:
             n = m
 
-        # ruff: ignore[unused-lambda-argument]
+        # ruff: ignore[unused-lambda-parameter]
         return cls.from_factory(m, n, lambda i, j: value)
 
     @classmethod

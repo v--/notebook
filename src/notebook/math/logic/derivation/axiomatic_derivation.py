@@ -170,7 +170,7 @@ def _proof_tree_to_derivation_payload(tree: ProofTree) -> Iterable[Formula]:
 
 
 @collector.ref('alg:propositional_proof_tree_to_axiomatic_derivation')
-# ruff: ignore[unused-function-argument]
+# ruff: ignore[unused-function-parameter]
 def proof_tree_to_derivation(ad_system: NaturalDeductionSystem, tree: ProofTree) -> AxiomaticDerivation:
     return AxiomaticDerivation(
         payload=list(_proof_tree_to_derivation_payload(tree)),

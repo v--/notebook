@@ -1,4 +1,4 @@
-# ruff: file-ignore[complex-structure, no-self-use]
+# ruff: file-ignore[complex-structure, unused-self]
 
 from collections import deque
 from dataclasses import replace
