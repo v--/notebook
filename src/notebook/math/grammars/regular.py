@@ -1,5 +1,4 @@
-from notebook.math.automata.finite import FiniteAutomaton, reverse_automaton
-from notebook.math.automata.finite_determinize import determinize
+from notebook.math.comp.finite_automaton import FiniteAutomaton, determinize_finite_automaton, reverse_automaton
 from notebook.support.coderefs import collector
 from notebook.support.name_collision import get_name_without_collision
 
@@ -91,7 +90,7 @@ def to_finite_automaton(grammar: Grammar) -> FiniteAutomaton[str, str]:
 
 @collector.ref('alg:finite_automaton_to_right_linear_grammar')
 def from_finite_automaton[StateT, SymbolT](aut: FiniteAutomaton[StateT, SymbolT]) -> Grammar:
-    det = determinize(aut)
+    det = determinize_finite_automaton(aut)
     schema = GrammarSchema([
         GrammarRule([NonTerminal(str(src))], [Terminal(str(label)), NonTerminal(str(dest))])
         for (src, dest, label) in det.transitions

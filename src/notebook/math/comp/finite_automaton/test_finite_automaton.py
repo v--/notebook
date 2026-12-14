@@ -1,6 +1,6 @@
 from notebook.support.coderefs import collector
 
-from .finite import FiniteAutomaton
+from .finite_automaton import FiniteAutomaton
 lazy from .conftest import FiniteAutomatonFixture
 
 

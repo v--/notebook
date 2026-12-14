@@ -3,7 +3,7 @@ lazy from collections.abc import Sequence
 
 import pytest
 
-from .finite import FiniteAutomaton
+from .finite_automaton import FiniteAutomaton
 
 
 @dataclass(frozen=True)

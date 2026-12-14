@@ -1,6 +1,6 @@
 from textwrap import dedent
 
-from notebook.math.automata.finite import FiniteAutomaton
+from notebook.math.comp.finite_automaton import FiniteAutomaton
 
 from .parsing import parse_grammar_schema
 from .regular import (

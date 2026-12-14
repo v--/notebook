@@ -1,8 +1,114 @@
 \section{Recursive functions}\label{sec:recursive_functions}
 
+\paragraph{Primitive recursion}
+
+\begin{definition}\label{def:primitive_recursive_function}\mcite[219]{Kleene1971Metamathematics}
+  We will now define an important set \( \op*{Prim} \) of \hyperref[con:function_arguments]{multivariate} \hyperref[def:function]{functions} on the \hyperref[def:natural_numbers]{natural numbers} \( \BbbN \), which we call \term[ru=примитивно рекурсивная (функция) (\cite[35]{Мальцев1970АлгебраическиеСистемы})]{primitive recursive}.
+
+  We start with an explicit list of functions, which we call \term{initial}:
+  \begin{thmenum}[series=def:primitive_recursive_function]
+    \thmitem{def:initial_recursive_functions/successor} The \hyperref[def:peano_arithmetic/signature/successor]{successor function} \( S: \BbbN \to \BbbN \) from \hyperref[def:peano_arithmetic]{Peano arithmetic}.
+
+    \thmitem{def:initial_recursive_functions/projection} Every \hyperref[def:cartesian_product_projection]{projection} \( \pi_k^n: \BbbN^n \to \BbbN \), where \( n \) is arbitrary.
+
+    \thmitem{def:initial_recursive_functions/constant} Every \hyperref[def:constant_function]{constant function} \( c_k^n: \BbbN^n \to \BbbN \), where \( k \) and \( n \) are arbitrary.
+
+    In particular, we can represent every natural number \( k \) as the nullary function \( c_k^0 \).
+  \end{thmenum}
+
+  We allow combining existing primitive recursive functions as follows:
+  \begin{thmenum}[resume=def:primitive_recursive_function]
+    \thmitem{def:initial_recursive_functions/superposition} Whenever \( h: \BbbN^m \to \BbbN \) and \( g_i: \BbbN^m \to \BbbN \) are primitive recursive for \( i = 1, \ldots, m \), so is their \hyperref[def:function_superposition]{superposition}
+    \begin{equation*}
+      f(x_1, \ldots, x_n) \coloneqq h\parens[\big]{ g_1(x_1, \ldots, x_n), \ldots, g_m(x_1, \ldots, x_n) }.
+    \end{equation*}
+
+    \thmitem{def:initial_recursive_functions/recursion} Whenever \( h: \BbbN^{n+2} \to \BbbN \) and \( g: \BbbN^n \to \BbbN \) are primitive recursive, so is
+    \begin{equation*}
+      f(x_1, \ldots, x_n, x_{n+1}) \coloneqq \begin{cases}
+        g(x_1, \ldots, x_n),                                           &x_{n+1} = 0, \\
+        h\parens[\big]{ x_1, \ldots, x_n, y, f(x_1, \ldots, x_n, y) }, &x_{n+1} = y + 1.
+      \end{cases}
+    \end{equation*}
+
+    We call this operation \term[ru=примитивная рекурсия (\cite[33]{Мальцев1970АлгебраическиеСистемы}), en=primitive recursion (\cite[def. 4.2.2(ii)]{Hinman2005Logic})]{primitive recursion}.
+  \end{thmenum}
+\end{definition}
+\begin{comments}
+  \item Formally, we can construct \( \op*{Prim} \) using \fullref{thm:knaster_tarski_theorem}.
+\end{comments}
+
+\begin{example}\label{ex:def:primitive_recursive_function}
+  We list examples of \hyperref[def:primitive_recursive_function]{primitive recursive functions}:
+  \begin{thmenum}
+    \thmitem{ex:def:primitive_recursive_function/addition} Addition of natural numbers, as defined via \eqref{eq:def:peano_arithmetic/theory/PA4} and \eqref{eq:def:peano_arithmetic/theory/PA5}, follows the primitive recursion schema:
+    \begin{equation*}
+      (x + y) \coloneqq \begin{cases}
+        \overbrace{\pi_1^1(x)}^x,                        &y = 0, \\
+        \underbrace{S(\pi_3^3(x, z, x + z))}_{S(x + z)}, &y = z + 1.
+      \end{cases}
+    \end{equation*}
+
+    \thmitem{ex:def:primitive_recursive_function/multiplication} Now that we know that addition is primitive recursive, we can show the same for multiplication, as defined via \eqref{eq:def:peano_arithmetic/theory/PA6} and \eqref{eq:def:peano_arithmetic/theory/PA7}:
+    \begin{equation*}
+      (x \cdot y) \coloneqq \begin{cases}
+        \overbrace{c_0^1(x)}^0,                                                            &y = 0, \\
+        \underbrace{\pi_3^3(x, z, x \cdot z)) + \pi_1^3(x, z, x \cdot z)}_{x \cdot z + x}, &y = z + 1.
+      \end{cases}
+    \end{equation*}
+  \end{thmenum}
+\end{example}
+\begin{comments}
+  \item Many of these examples are verified programmatically in \cite{notebook:code}, in the module
+  \begin{CodeRefDisplay}
+    \ManualCodeRef{comp.recursive.common}
+  \end{CodeRefDisplay}
+\end{comments}
+
+\paragraph{Partial functions}
+
+\begin{definition}\label{def:partial_function}\mcite[325]{Kleene1971Metamathematics}
+  If a \hyperref[def:set_valued_function]{set-valued function} \( F: A \multto B \) is either \hyperref[def:set_valued_function/value_cardinality/empty]{empty-valued} or \hyperref[def:set_valued_function/value_cardinality/single]{single-valued} at every point of \( A \), we say that it is a \term[ru=частичное отображение (\cite[35]{Мальцев1970АлгебраическиеСистемы})]{partial function}.
+\end{definition}
+\begin{comments}
+  \item When partial functions are compared to \hyperref[def:function]{single-valued functions}, we call the latter \enquote{total functions}.
+\end{comments}
+
+\begin{concept}\label{con:undefinedness}\mimprovised
+  Consider the (real-valued) \hyperref[def:derived_trigonometric_functions/tan]{tangent function} \( \tan(x) \). We can regard it as \hyperref[def:function]{single-valued function} on the set \( \BbbR \setminus \set{ (2k + 1) \pi / 2 \given k \in \BbbZ } \), or as a \hyperref[def:partial_function]{partial function} on the entire real line \( \BbbR \).
+
+  The second approach is often more convenient. Yet, it requires a new notion --- called \term[ru=неопределённость (\cite[62]{ШеньВерещагин2020НачалаТеорииМножеств}), en=undefinedness (\cite[284]{Farmer2008STTVirtues})]{undefinedness} --- used to express the fact that \( \tan(\pi / 2) \) becomes a \hyperref[con:expression]{syntactic expression} without meaningful \hyperref[con:syntax_semantics_duality]{semantics}. We say that \( \tan(\pi / 2) \) is undefined.
+
+  Having such a notion available in the \hyperref[con:metalanguage]{metalanguage} can simplify case-wise definitions. For example, consider the characterization of the \hyperref[def:polynomial_degree]{degree} of a univariate polynomials over the real numbers from \cref{rem:zero_polynomial_degree/minus_one}:
+  \begin{equation*}
+    \deg(f) = \begin{cases}
+      \min\set{ k = 0, 1, \ldots \given D^{k+1} f = 0 }, &f \neq 0, \\
+      \T{undefined},                                     &\T{otherwise.}
+    \end{cases}
+  \end{equation*}
+\end{concept}
+\begin{comments}
+  \item Some authors use the \hyperref[def:propositional_alphabet/constants/falsum]{falsum symbol} \( \bot \) for denoting undefined values. For example, \textcite[99]{Savage2008ModelsOfComputation} when discussing \hyperref[def:turing_machine]{Turing machines}, or \textcite[62]{ШеньВерещагин2020НачалаТеорииМножеств} when discussing set theory.
+
+  \textcite[\S 3.2]{Farmer2008STTVirtues} suggests a dedicated constant \( \bot_\tau \) as an undefined value of type \( \tau \) in his presentation of \hyperref[def:higher_order_logic]{higher-order logic}. This is done specifically to provide well-behaved semantics for the \hyperref[con:description_operator/iota]{definite description operator}.
+
+  \item \Textcite[475]{Farmer2004UndefinednessInCalculus} describes undefinedness as follows:
+  \begin{displayquote}
+    A mathematical term is \textit{undeﬁned} if it has no prescribed meaning or if it denotes a value that does not exist.
+  \end{displayquote}
+
+  \item Ill-formed syntactic expressions are necessarily undefined (i.e. have no meaningful semantics), but not vice versa. The examples above demonstrate that allowing undefinedness can be less daunting than restricting the syntax of the metalanguage to expressions that we consider meaningful.
+
+  \item Some programming languages handle undefinedness using the Maybe monad --- see \cref{ex:def:monad/maybe}.
+
+  \item \hyperref[con:primitive_notion]{Primitive notions} are also sometimes called \enquote{undefined} --- see \cref{rem:undefined_and_primitive_terms}.
+\end{comments}
+
+\begin{remark}\label{rem:partial_function_defined_notation}
+\end{remark}
+
+\paragraph{Partial recursion}
+
 \begin{definition}\label{def:recursive_function}
   \todo{Define recursive functions}
-\end{definition}
-
-\begin{definition}\label{def:primitive_recursion}
 \end{definition}

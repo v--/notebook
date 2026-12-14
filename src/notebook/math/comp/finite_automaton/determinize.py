@@ -3,7 +3,7 @@ from collections.abc import Collection
 from notebook.support.coderefs import collector
 from notebook.support.collections import SequentialMapping, SequentialSet
 
-from .finite import FiniteAutomaton
+from .finite_automaton import FiniteAutomaton
 
 
 def is_automata_deterministic[StateT, SymbolT](aut: FiniteAutomaton[StateT, SymbolT]) -> bool:
@@ -23,7 +23,7 @@ def is_automata_deterministic[StateT, SymbolT](aut: FiniteAutomaton[StateT, Symb
     return True
 
 
-def _determinize_recurse[StateT, SymbolT](
+def _determinize_finite_automaton_recurse[StateT, SymbolT](
     nondet: FiniteAutomaton[StateT, SymbolT],
     det: FiniteAutomaton[Collection[StateT], SymbolT],
     visited: Collection[Collection[StateT]],
@@ -44,15 +44,15 @@ def _determinize_recurse[StateT, SymbolT](
 
     for dest_set in by_symbol.values():
         if dest_set not in visited:
-            _determinize_recurse(nondet, det, new_visited, dest_set)
+            _determinize_finite_automaton_recurse(nondet, det, new_visited, dest_set)
 
 
-@collector.ref('automata.finite.determinize')
-def determinize[StateT, SymbolT](nondet: FiniteAutomaton[StateT, SymbolT]) -> FiniteAutomaton[Collection[StateT], SymbolT]:
+@collector.ref('alg:determinization_of_finite_automata')
+def determinize_finite_automaton[StateT, SymbolT](nondet: FiniteAutomaton[StateT, SymbolT]) -> FiniteAutomaton[Collection[StateT], SymbolT]:
     det = FiniteAutomaton[Collection[StateT], SymbolT]()
     det.initial.add(nondet.initial)
 
-    _determinize_recurse(
+    _determinize_finite_automaton_recurse(
         nondet,
         det,
         visited=SequentialSet(),
