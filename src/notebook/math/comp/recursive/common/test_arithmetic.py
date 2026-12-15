@@ -2,7 +2,7 @@ import random
 
 from notebook.support.pytest import pytest_parametrize_lists, repeat5
 
-from .common import addition, multiplication
+from .arithmetic import addition, multiplication
 
 
 @pytest_parametrize_lists(
@@ -10,7 +10,7 @@ from .common import addition, multiplication
     y=repeat5(random.randint, 0, 10),
 )
 def test_addition(x: int, y: int) -> None:
-    assert addition(x, y) == x + y
+    assert addition(x=x, y=y) == x + y
 
 
 @pytest_parametrize_lists(
@@ -18,4 +18,4 @@ def test_addition(x: int, y: int) -> None:
     y=repeat5(random.randint, 0, 10),
 )
 def test_multiplication(x: int, y: int) -> None:
-    assert multiplication(x, y) == x * y
+    assert multiplication(x=x, y=y) == x * y

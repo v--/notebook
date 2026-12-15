@@ -1,1 +1,1 @@
-from .recursive import ConstantFunction, PrimitiveRecursion, ProjectionFunction, Superposition, successor
+from .recursive import ConstantFunction, PrimitiveRecursion, ProjectionFunction, Superposition
