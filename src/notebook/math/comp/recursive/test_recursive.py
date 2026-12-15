@@ -38,10 +38,20 @@ def test_superposition_passthrough() -> None:
     assert succ(x=3) == 4
 
 
+def test_superposition_missing_functions() -> None:
+    with pytest.raises(RecursiveFunctionVariableError, match='Unassigned variable y in superposition'):
+        Superposition.infer(ProjectionFunction(var.y))
+
+
+def test_superposition_excessive_functions() -> None:
+    with pytest.raises(RecursiveFunctionVariableError, match='The main superposition function accepts y, but got z'):
+        Superposition.infer(ProjectionFunction(var.y), z=SuccessorFunction(var.x))
+
+
 def test_primitive_recursion_succ() -> None:
     identity = PrimitiveRecursion(
         base=ConstantFunction(0),
-        recursive=SuccessorFunction(var.y),
+        recursive=Superposition.infer(SuccessorFunction(var.z), z=ProjectionFunction(var.y)),
         var_recursive_internal=var.y,
         var_recursive_param=var.x,
     )

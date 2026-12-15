@@ -1,8 +1,8 @@
+from notebook.math.comp.recursive.common.helpers import get_multivariate_successor
 from notebook.math.comp.recursive.recursive import (
     ConstantFunction,
     PrimitiveRecursion,
     ProjectionFunction,
-    SuccessorFunction,
     Superposition,
 )
 
@@ -11,7 +11,7 @@ from . import variables as var
 
 addition = PrimitiveRecursion(
     base=ProjectionFunction(var.x),
-    recursive=SuccessorFunction(var.z),
+    recursive=get_multivariate_successor(var.z),
     var_recursive_internal=var.z,
     var_recursive_param=var.y,
 )

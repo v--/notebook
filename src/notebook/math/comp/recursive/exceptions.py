@@ -5,9 +5,5 @@ class RecursiveFunctionError(ComputabilityError):
     pass
 
 
-class RecursiveFunctionArityError(RecursiveFunctionError, ValueError):
-    pass
-
-
 class RecursiveFunctionVariableError(RecursiveFunctionError, ValueError):
     pass

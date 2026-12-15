@@ -3,7 +3,9 @@ from dataclasses import dataclass
 from typing import Self, override
 lazy from collections.abc import Collection, Iterable, Mapping
 
-from .assignment import VariableAssignment
+from notebook.support.unicode import pluralize, stringify_list
+
+from .assignment import RecursiveFunctionVariableError, VariableAssignment
 lazy from .variable import Variable
 
 
@@ -31,7 +33,14 @@ class SuccessorFunction(RecursiveFunctionMixin):
     variable: Variable
 
     def evaluate(self, assignment: VariableAssignment) -> int:
-        return assignment.get_value(self.variable) + 1
+        # This will error out if the variable is not in the assignment
+        value = assignment.get_value(self.variable)
+        others = {var for var in assignment.mapping if var != self.variable}
+
+        if len(assignment.mapping) > 1:
+            raise RecursiveFunctionVariableError(f'Unexpected {pluralize('variable', len(others))} {stringify_list(others)} for successor function for {self.variable}')
+
+        return value + 1
 
     @override
     def iter_free_variables(self) -> Iterable[Variable]:
@@ -67,6 +76,18 @@ class ProjectionFunction(RecursiveFunctionMixin):
 class Superposition(RecursiveFunctionMixin):
     main: PrimitiveRecursiveFunction
     nested: Mapping[Variable, PrimitiveRecursiveFunction]
+
+    def __post_init__(self) -> None:
+        main_vars = set(self.main.get_free_variables())
+
+        for var in self.nested:
+            try:
+                main_vars.remove(var)
+            except KeyError:
+                raise RecursiveFunctionVariableError(f'The main superposition function accepts {stringify_list(main_vars)}, but got {var}') from None
+
+        if len(main_vars) > 0:
+            raise RecursiveFunctionVariableError(f'Unassigned {pluralize('variable', len(main_vars))} {stringify_list(main_vars)} in superposition') from None
 
     @classmethod
     def infer(cls, main: PrimitiveRecursiveFunction, **kwargs: PrimitiveRecursiveFunction) -> Self:
