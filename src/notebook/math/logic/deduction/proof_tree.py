@@ -90,6 +90,9 @@ def premise_config(
     main: FormulaWithSubstitution | None = None,
     attachments: Sequence[MarkedFormula | MarkedFormulaWithSubstitution | None] = [],
 ) -> RuleApplicationPremiseConfig:
+    if main and (main_formula := evaluate_substitution(main)) and tree.conclusion != main_formula:
+        raise RuleApplicationError(f'The actual conclusion {tree.conclusion} differs from the passed conclusion {main_formula}')
+
     return RuleApplicationPremiseConfig(
         tree,
         main or tree.conclusion,

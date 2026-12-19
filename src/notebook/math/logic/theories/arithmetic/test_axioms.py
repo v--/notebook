@@ -68,7 +68,7 @@ def test_predecessor_existence_proof() -> None:
                                     CLASSICAL_NATURAL_DEDUCTION_SYSTEM['=₊'],
                                     instantiation=AtomicLogicSchemaInstantiation(
                                         term_mapping={
-                                            parse_term_placeholder('τ'): parse_term('Sy', ARITHMETIC_SIGNATURE),
+                                            parse_term_placeholder('τ'): parse_term('Sn', ARITHMETIC_SIGNATURE),
                                         },
                                     ),
                                 ),
@@ -92,7 +92,7 @@ def test_predecessor_existence_proof() -> None:
 
     assert str(tree) == dedent("""\
                                                              _________ =₊
-                                                             (Sy = Sy)
+                                                             (Sn = Sn)
                                                             ____________ ∃₊
                                                             ∃y.(Sn = Sy)
                                                       _________________________ ∨₊ᵣ

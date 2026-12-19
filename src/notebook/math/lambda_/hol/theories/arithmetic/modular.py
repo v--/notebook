@@ -19,9 +19,10 @@ class ModularArithmeticStructure[T: BaseIntModulo](HolStructure[T]):
 
         self.interpretation = {
             ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('0'): self.ring(0),
+            ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('1'): self.ring(1),
             ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('S⁺'): lambda a: a + 1,
             ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('~'): lambda a: -a,
             ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('+'): lambda a: (lambda b: a + b),
-            ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('×'): lambda a: (lambda b: a * b),
+            ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('⋅'): lambda a: (lambda b: a * b),
             ARITHMETIC_SIGNATURE.get_nonlogical_constant_symbol('≤'): lambda a: (lambda b: a <= b),
         }

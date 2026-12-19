@@ -5,5 +5,9 @@ class LogicalTheoryError(FormalLogicError):
     pass
 
 
-class UnrecognizedSymbolError(FormalLogicError):
+class UnexpectedSymbolError(LogicalTheoryError):
+    pass
+
+
+class UnrecognizedSymbolError(LogicalTheoryError):
     pass

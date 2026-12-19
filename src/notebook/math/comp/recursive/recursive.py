@@ -14,11 +14,16 @@ class RecursiveFunctionMixin(abc.ABC):
     def evaluate(self, assignment: VariableAssignment) -> int:
         ...
 
-    def __call__(self, assignment: VariableAssignment | None = None, /, **kwargs: int) -> int:
-        if assignment:
-            return self.evaluate(assignment | VariableAssignment.infer(**kwargs))
+    def __call__(self, assignment: VariableAssignment | Mapping[Variable, int] | None = None, /, **kwargs: int) -> int:
+        match assignment:
+            case VariableAssignment():
+                return self.evaluate(assignment | VariableAssignment.infer(**kwargs))
 
-        return self.evaluate(VariableAssignment.infer(**kwargs))
+            case Mapping():
+                return self.evaluate(VariableAssignment(assignment) | VariableAssignment.infer(**kwargs))
+
+            case None:
+                return self.evaluate(VariableAssignment.infer(**kwargs))
 
     @abc.abstractmethod
     def iter_free_variables(self) -> Iterable[Variable]:
@@ -79,15 +84,16 @@ class Superposition(RecursiveFunctionMixin):
 
     def __post_init__(self) -> None:
         main_vars = set(self.main.get_free_variables())
+        remaining_vars = set(self.main.get_free_variables())
 
         for var in self.nested:
             try:
-                main_vars.remove(var)
+                remaining_vars.remove(var)
             except KeyError:
-                raise RecursiveFunctionVariableError(f'The main superposition function accepts {stringify_list(main_vars)}, but got {var}') from None
+                raise RecursiveFunctionVariableError(f'The main superposition function accepts only {stringify_list(main_vars)}, but got {var}') from None
 
-        if len(main_vars) > 0:
-            raise RecursiveFunctionVariableError(f'Unassigned {pluralize('variable', len(main_vars))} {stringify_list(main_vars)} in superposition') from None
+        if len(remaining_vars) > 0:
+            raise RecursiveFunctionVariableError(f'Unassigned {pluralize('variable', len(remaining_vars))} {stringify_list(remaining_vars)} in superposition') from None
 
     @classmethod
     def infer(cls, main: PrimitiveRecursiveFunction, **kwargs: PrimitiveRecursiveFunction) -> Self:
@@ -132,4 +138,28 @@ class PrimitiveRecursion(RecursiveFunctionMixin):
                 yield var
 
 
-type PrimitiveRecursiveFunction = SuccessorFunction | ConstantFunction | ProjectionFunction | Superposition | PrimitiveRecursion
+@dataclass(frozen=True)
+class BoundedMinimization(RecursiveFunctionMixin):
+    objective: PrimitiveRecursiveFunction
+    var_bounding: Variable
+    var_subject: Variable
+
+    def evaluate(self, assignment: VariableAssignment) -> int:
+        bound = assignment.get_value(self.var_bounding)
+
+        for k in range(bound):
+            if self.objective.evaluate(assignment.modify(self.var_subject, k)) == 0:
+                return k
+
+        return bound
+
+    @override
+    def iter_free_variables(self) -> Iterable[Variable]:
+        yield self.var_bounding
+
+        for var in self.objective.iter_free_variables():
+            if var != self.var_subject:
+                yield var
+
+
+type PrimitiveRecursiveFunction = SuccessorFunction | ConstantFunction | ProjectionFunction | Superposition | PrimitiveRecursion | BoundedMinimization

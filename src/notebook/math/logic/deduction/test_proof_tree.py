@@ -10,7 +10,9 @@ from notebook.math.logic.parsing import (
     parse_formula_placeholder,
     parse_formula_with_substitution,
     parse_marker,
+    parse_term_placeholder,
 )
+from notebook.math.logic.parsing.parser import parse_term
 from notebook.math.logic.propositional import parse_prop_formula
 from notebook.support.coderefs import collector
 lazy from notebook.math.logic.signature import FormalLogicSignature
@@ -488,7 +490,7 @@ def test_forall_introduction_eigenvariable_failure_free_in_self(dummy_signature:
             CLASSICAL_NATURAL_DEDUCTION_SYSTEM['∀₊'],
             premise_config(
                 tree=assume(
-                    parse_formula('p²(x, y)', dummy_signature),
+                    parse_formula('p²(y, y)', dummy_signature),
                     parse_marker('u'),
                 ),
                 main=parse_formula_with_substitution('p²(x, y)[x ↦ y]', dummy_signature),
@@ -546,6 +548,57 @@ def test_exists_elimination(dummy_signature: FormalLogicSignature) -> None:
           [∃x.p¹(x)]ᵘ                   q¹(z)
         w ___________________________________________________ ∃₋
                                  q¹(z)
+        """,
+    )
+
+
+@collector.ref('thm:fol_definitional_extension_equation')
+# To actually agree with rem:fol_exists_unique_abbreviation, we would have to swap the arguments in u,
+# however that would complicate the proof unnecessarily.
+def test_term_to_formula(dummy_signature: FormalLogicSignature) -> None:
+    u = parse_formula('(f¹(x) = y)', dummy_signature)
+
+    tree = apply(
+        CLASSICAL_NATURAL_DEDUCTION_SYSTEM['∃₊'],
+        premise_config(
+            main=parse_formula_with_substitution('((f¹(x) = y) ∧ ∀z.((f¹(x) = z) → (y = z)))[y ↦ f¹(x)]', dummy_signature),
+            tree=apply(
+                CLASSICAL_NATURAL_DEDUCTION_SYSTEM['∧₊'],
+                apply(
+                    CLASSICAL_NATURAL_DEDUCTION_SYSTEM['=₊'],
+                    instantiation=AtomicLogicSchemaInstantiation(
+                        term_mapping={
+                            parse_term_placeholder('τ'): parse_term('f¹(x)', dummy_signature),
+                        },
+                    ),
+                ),
+                apply(
+                    CLASSICAL_NATURAL_DEDUCTION_SYSTEM['∀₊'],
+                    premise_config(
+                        main=parse_formula_with_substitution('((f¹(x) = z) → (f¹(x) = z))[z ↦ y]', dummy_signature),
+                        tree=apply(
+                            CLASSICAL_NATURAL_DEDUCTION_SYSTEM['→₊'],
+                            premise_config(
+                                attachments=[MarkedFormula(u, parse_marker('u'))],
+                                tree=assume(u, parse_marker('u')),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+    )
+
+    assert str(tree) == dedent("""\
+                                       [(f¹(x) = y)]ᵘ
+                               u ___________________________ →₊
+                                 ((f¹(x) = y) → (f¹(x) = y))
+        _______________ =₊    ______________________________ ∀₊
+        (f¹(x) = f¹(x))         ∀z.((f¹(x) = z) → (f¹(x) = z))
+        ______________________________________________________ ∧₊
+          ((f¹(x) = f¹(x)) ∧ ∀z.((f¹(x) = z) → (f¹(x) = z)))
+        ______________________________________________________ ∃₊
+            ∃y.((f¹(x) = y) ∧ ∀z.((f¹(x) = z) → (y = z)))
         """,
     )
 

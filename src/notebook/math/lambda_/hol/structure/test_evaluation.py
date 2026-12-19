@@ -23,8 +23,8 @@ from .evaluation import evaluate_hol_expression
     dict(formula='(L∀(λp:(ι → ο).(p0)))', value=False),
     # ∃p:(ι → ο).p(0)
     dict(formula='(L∃(λp:(ι → ο).(p0)))', value=True),
-    # 0 × S⁺(0)
-    dict(formula='((×0)(S⁺0))',           value=Z2(0)),
+    # 0 ⋅ S⁺(0)
+    dict(formula='((⋅0)(S⁺0))',           value=Z2(0)),
     # 0 ≤ S⁺(0)
     dict(formula='((≤0)(S⁺0))',           value=True),
 )

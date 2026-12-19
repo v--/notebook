@@ -39,6 +39,6 @@ PEANO_ADDITION_AXIOMS = [
 ]
 
 PEANO_MULTIPLICATION_AXIOMS = [
-    universal_closure(parse_formula('((x × 0) = 0)', ARITHMETIC_SIGNATURE)),
-    universal_closure(parse_formula('((x × Sy) = ((x × y) + x))', ARITHMETIC_SIGNATURE)),
+    universal_closure(parse_formula('((x ⋅ 0) = 0)', ARITHMETIC_SIGNATURE)),
+    universal_closure(parse_formula('((x ⋅ Sy) = ((x ⋅ y) + x))', ARITHMETIC_SIGNATURE)),
 ]
