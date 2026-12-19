@@ -1,6 +1,5 @@
 from typing import Literal
 
-
 SignT = Literal[-1, 0, 1]
 
 

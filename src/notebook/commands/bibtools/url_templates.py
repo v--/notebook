@@ -2,7 +2,6 @@
 
 from .sources.helpers.url_template import UrlTemplate
 
-
 doi =        UrlTemplate('dx.doi.org/{identifier}', r'https?://(dx\.)?doi\.org/(?P<identifier>.+)')
 arxiv =      UrlTemplate('arxiv.org/abs/{identifier}')
 hal =        UrlTemplate('hal.archives-ouvertes.fr/{identifier}')

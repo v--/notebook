@@ -13,7 +13,6 @@ from notebook.math.logic.transformation import dualize_formula, universal_closur
 from notebook.parsing import LatinIdentifier
 from notebook.support.coderefs import collector
 
-
 VAR_LETTER = 'x'
 
 

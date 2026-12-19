@@ -3,7 +3,6 @@ lazy from collections.abc import Mapping, Sequence
 
 from notebook.parsing import Token
 
-
 GrammarTokenKind = Literal[
     # Value-dependent
     'TEXT',

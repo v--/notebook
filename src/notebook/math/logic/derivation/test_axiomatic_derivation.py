@@ -13,7 +13,6 @@ from .axiomatic_derivation import (
 from .minimal_implicational_logic import IMPLICATIONAL_AXIOMS, get_identity_derivation_payload
 from .system import derivation_system_to_natural_deduction_system
 
-
 IDENTITY_DERIVATION = [
     str(f) for f in
     get_identity_derivation_payload(parse_prop_formula('p'))

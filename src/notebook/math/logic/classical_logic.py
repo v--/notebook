@@ -1,7 +1,6 @@
 from .deduction import NaturalDeductionSystem
 from .parsing import parse_natural_deduction_rule
 
-
 CLASSICAL_NATURAL_DEDUCTION_SYSTEM = NaturalDeductionSystem([
     parse_natural_deduction_rule('⊤₊', '⊩ ⊤'),
 

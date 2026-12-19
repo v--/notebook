@@ -5,7 +5,6 @@ from notebook.math.lambda_.alphabet import AuxImproperSymbol, BinaryTypeConnecti
 from notebook.parsing import Token, map_of_str_enum_to_single_token, map_of_str_enum_to_tokens
 from notebook.support.inference import ImproperInferenceRuleSymbol
 
-
 LambdaTokenKind = Literal[
     # Value-dependent
     'SIGNATURE_SYMBOL',

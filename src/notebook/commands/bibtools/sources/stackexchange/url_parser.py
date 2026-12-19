@@ -3,7 +3,6 @@ from dataclasses import dataclass
 
 from notebook.commands.bibtools.exceptions import BibToolsParsingError
 
-
 SHORT_URL_REGEX = re.compile(r'https?://(?P<site>[\w.]+)/(?P<type>[qa])/(?P<post_id>\d+)')
 FULL_URL_REGEX = re.compile(r'https?://(?P<site>[\w.]+)/questions/(?P<question_id>\d+)/[^/]+(/(?P<answer_id>\d+))?')
 

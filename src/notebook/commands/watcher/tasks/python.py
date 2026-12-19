@@ -9,7 +9,6 @@ lazy from notebook.commands.watcher.trigger import TaskTrigger
 from .cli import CliTask
 lazy from .runner import TaskRunner
 
-
 logger = logging.getLogger(__name__)
 
 

@@ -12,7 +12,6 @@ lazy from notebook.math.logic.terms import Variable
 
 from .signature import ARITHMETIC_SIGNATURE
 
-
 PEANO_NO_ZERO_PREDECESSOR = parse_formula('¬∃x.(Sx = 0)', ARITHMETIC_SIGNATURE)
 PEANO_INJECTIVITY = universal_closure(parse_formula('((Sx = Sy) → (x = y))', ARITHMETIC_SIGNATURE))
 PEANO_INDUCTION_SCHEMA = parse_formula_schema(

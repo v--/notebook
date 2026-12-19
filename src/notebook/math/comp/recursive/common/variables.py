@@ -1,6 +1,5 @@
 from notebook.math.comp.recursive.variable import Variable
 
-
 a = Variable('a')
 b = Variable('b')
 c = Variable('c')

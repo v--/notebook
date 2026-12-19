@@ -6,7 +6,6 @@ from notebook.math.lambda_.types import BaseType
 from .alphabet import LogicalConstantName
 from .signature import LogicalConstantSymbol, LogicalTypeSymbol, SortSymbol
 
-
 prop = BaseType(LogicalTypeSymbol('ο'))
 individual = BaseType(SortSymbol('ι'))
 

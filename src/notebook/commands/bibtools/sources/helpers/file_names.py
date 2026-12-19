@@ -1,6 +1,5 @@
 import unicodedata
 
-
 TRANSLATION_TABLE = str.maketrans({
     '\\':  '_',
     '/': '_',

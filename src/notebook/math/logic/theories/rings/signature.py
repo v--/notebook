@@ -1,6 +1,5 @@
 from notebook.math.logic.signature import FormalLogicSignature, FunctionSymbol
 
-
 RING_SIGNATURE = FormalLogicSignature(
     FunctionSymbol('0', arity=0),
     FunctionSymbol('1', arity=0),

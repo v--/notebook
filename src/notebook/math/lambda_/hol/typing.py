@@ -7,7 +7,6 @@ from notebook.math.lambda_.types import translate_type_to_schema
 
 from .signature import PLAIN_HOL_SIGNATURE, HolSignature
 
-
 BASE_HOL_TYPE_SYSTEM = ExplicitTypeSystem([
     *ARROW_ONLY_TYPE_SYSTEM.rules,
 

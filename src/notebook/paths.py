@@ -1,6 +1,5 @@
 import pathlib
 
-
 ROOT_PATH = pathlib.Path().cwd()
 
 

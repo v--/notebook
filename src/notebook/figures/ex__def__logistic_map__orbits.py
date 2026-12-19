@@ -11,7 +11,6 @@ import PIL.Image
 
 from notebook.paths import AUX_PATH, ROOT_PATH
 
-
 output_path = AUX_PATH / pathlib.Path(__file__).with_suffix('').name
 tmp_path = pathlib.Path(tempfile.mkdtemp())
 raster_path = tmp_path / 'intermediate.eps'  # Asymptote requires EPS, which does not support transparency

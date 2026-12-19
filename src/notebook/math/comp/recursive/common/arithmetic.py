@@ -9,7 +9,6 @@ from notebook.math.comp.recursive.recursive import (
 
 from . import variables as var
 
-
 addition = PrimitiveRecursion(
     base=ProjectionFunction(var.x),
     recursive=get_multivariate_successor(var.z),

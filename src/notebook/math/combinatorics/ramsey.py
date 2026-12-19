@@ -11,7 +11,6 @@ from notebook.support.coderefs import collector
 
 from .binomial import choose
 
-
 ColorType = int
 EdgeColoredGraph = UndirectedGraph[int, None, ColorType]
 

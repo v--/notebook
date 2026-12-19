@@ -3,7 +3,6 @@ lazy from collections.abc import Sequence
 
 from notebook.parsing import Token
 
-
 TextTokenKind = Literal[
     # Value-dependent
     'WORD',

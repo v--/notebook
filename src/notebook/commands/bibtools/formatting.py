@@ -14,7 +14,6 @@ from .sources.helpers.names import get_main_human_name, normalize_human_name
 from .sources.helpers.pages import normalize_pages
 lazy from .sources.helpers.url_template import UrlTemplate
 
-
 logger = logging.getLogger(__name__)
 
 

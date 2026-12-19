@@ -6,7 +6,6 @@ from notebook.math.logic.formulas import Formula, FormulaSchema
 from notebook.math.logic.instantiation import is_formula_schema_instance
 from notebook.math.logic.parsing import parse_natural_deduction_rule
 
-
 MODUS_PONENS_RULE = parse_natural_deduction_rule('MP', '(φ → ψ), φ ⊩ ψ')
 
 

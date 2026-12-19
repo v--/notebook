@@ -5,7 +5,6 @@ lazy from datetime import datetime
 import msgspec
 import msgspec.json
 
-
 FIELD_NAMES_TO_BE_PRESERVED = ['special_numbering']
 FIELD_NAMES_TO_BE_CAPITALIZED = ['url', 'doi', 'issn', 'isbn', 'orcid']
 

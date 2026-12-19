@@ -1,6 +1,5 @@
 from notebook.math.logic.signature import FormalLogicSignature, FunctionSymbol
 
-
 GROUP_SIGNATURE = FormalLogicSignature(
     FunctionSymbol('1', arity=0),
     FunctionSymbol('~', arity=1),

@@ -2,7 +2,6 @@ import unicodedata
 
 from .exceptions import UnrecognizedCharacterError
 
-
 # The superscripts do not have adjacent codes, so we resort to using a table
 SUPERSCRIPT_TABLE = str.maketrans({
     'a': 'ᵃ',

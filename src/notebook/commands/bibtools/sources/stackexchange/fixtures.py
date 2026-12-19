@@ -1,6 +1,5 @@
 import pathlib
 
-
 FIXTURE_DIR = pathlib.Path(__file__).resolve().parent / 'fixtures'
 
 

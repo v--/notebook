@@ -2,7 +2,6 @@ from notebook.math.logic.parsing import parse_formula
 
 from .signature import GROUP_SIGNATURE
 
-
 GROUP_ASSOCIATIVITY = parse_formula('∀x.∀y.∀z.(((x ⋅ y) ⋅ z) = (x ⋅ (y ⋅ z)))', GROUP_SIGNATURE)
 GROUP_NEUTRAL_LEFT = parse_formula('∀x.((x ⋅ 1) = x)', GROUP_SIGNATURE)
 GROUP_NEUTRAL_RIGHT = parse_formula('∀x.((1 ⋅ x) = x)', GROUP_SIGNATURE)

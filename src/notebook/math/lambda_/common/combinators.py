@@ -4,7 +4,6 @@ from notebook.math.lambda_.terms import UntypedAbstraction, UntypedApplication, 
 
 from .variables import x
 
-
 i = parse_untyped_term('(λx.x)')
 k = parse_untyped_term('(λx.(λy.x))')
 s = parse_untyped_term('(λx.(λy.(λz.((xz)(yz)))))')

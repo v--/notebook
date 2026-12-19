@@ -10,7 +10,6 @@ from notebook.support.coderefs import collector
 from .axiomatic_derivation import AxiomaticDerivation, get_config_conditional_safe, get_premises
 from .system import AxiomaticDerivationSystem
 
-
 IMPLICATIONAL_AXIOMS = AxiomaticDerivationSystem({
     '→₊': parse_formula_schema('(φ → (ψ → φ))'),
     '↠': parse_formula_schema('((φ → (ψ → θ)) → ((φ → ψ) → (φ → θ)))'),

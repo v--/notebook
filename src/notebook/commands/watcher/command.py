@@ -12,7 +12,6 @@ from notebook.paths import FIGURES_PATH, ROOT_PATH
 from .tasks import AsymptoteTask, LaTeXCompiler, LaTeXTask, PythonTask, TaskRunner
 from .trigger import TaskTrigger, TaskTriggerKind
 
-
 BUILD_MASK = Mask.CLOSE_WRITE | Mask.MOVED_TO
 CLEAN_MASK = Mask.MOVED_FROM | Mask.DELETE
 MASK = BUILD_MASK | CLEAN_MASK

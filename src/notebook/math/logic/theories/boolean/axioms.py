@@ -2,7 +2,6 @@ from notebook.math.logic.parsing import parse_formula
 
 from .signature import BOOLEAN_ALGEBRA_SIGNATURE
 
-
 INEQUALITY_AXIOMS = [
     parse_formula('∀x.(x ≤ x)', BOOLEAN_ALGEBRA_SIGNATURE),
     parse_formula('∀x.∀y.∀z.(((x ≤ y) ∧ (y ≤ z)) → (x ≤ z))', BOOLEAN_ALGEBRA_SIGNATURE),

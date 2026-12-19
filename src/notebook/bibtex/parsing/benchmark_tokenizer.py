@@ -5,7 +5,6 @@ lazy from pytest_benchmark.fixture import BenchmarkFixture
 
 from .tokenizer import BibTokenizer
 
-
 BIB_ROOT = pathlib.Path(__file__).parent.parent.parent.parent.parent / 'bibliography'
 
 

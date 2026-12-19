@@ -7,7 +7,6 @@ import tempfile
 from typing import NamedTuple, TextIO
 lazy from types import TracebackType
 
-
 logger = logging.getLogger(__name__)
 
 

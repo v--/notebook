@@ -8,7 +8,6 @@ from .escaping import escape
 lazy from .author import BibAuthor
 lazy from .string import BibString
 
-
 TAB_SIZE = 2
 
 

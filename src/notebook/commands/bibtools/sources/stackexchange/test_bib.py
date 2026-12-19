@@ -9,7 +9,6 @@ from .bib import stackexchange_post_to_bib
 from .fixtures import get_stackexchange_fixture_path
 from .model import parse_stackexchange_answer_json, parse_stackexchange_question_json
 
-
 TODAY = to_iso_date(datetime.now(tz=UTC))
 
 

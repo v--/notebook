@@ -3,7 +3,6 @@ from notebook.math.lambda_.parsing import parse_typing_rule
 from notebook.math.lambda_.signature import BaseTypeSymbol, ConstantTermSymbol, LambdaSignature
 from notebook.math.lambda_.type_system import ExplicitTypeSystem
 
-
 SIMPLE_ALGEBRAIC_SIGNATURE = LambdaSignature(
     BaseTypeSymbol('𝟘'),
     BaseTypeSymbol('𝟙'),

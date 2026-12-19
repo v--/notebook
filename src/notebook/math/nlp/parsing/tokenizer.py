@@ -6,7 +6,6 @@ from notebook.parsing import Tokenizer, TokenizerContext
 
 from .tokens import TextToken, TextTokenKind
 
-
 ALLOWED_INTERWORD_SYMBOLS: Collection[str] = {"'", '`', '-'}
 
 

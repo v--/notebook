@@ -7,7 +7,6 @@ from notebook.support.unicode import to_superscript
 
 from .exceptions import InferenceRuleError
 
-
 SUBTREE_DISTANCE = 4
 
 

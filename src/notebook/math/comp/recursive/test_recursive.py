@@ -7,7 +7,6 @@ from notebook.support.coderefs import collector
 from .common import variables as var
 from .exceptions import RecursiveFunctionVariableError
 from .recursive import (
-    BoundedMinimization,
     ConstantFunction,
     PrimitiveRecursion,
     PrimitiveRecursiveFunction,

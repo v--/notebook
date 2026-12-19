@@ -10,7 +10,6 @@ from .cli import CliTask
 from .latex import LaTeXCompiler, LaTeXTask
 lazy from .runner import TaskRunner
 
-
 logger = logging.getLogger(__name__)
 
 

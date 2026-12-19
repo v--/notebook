@@ -15,7 +15,6 @@ from .nodes import (
 )
 from .parsing import parse_latex
 
-
 INDENT = 2
 LINE_BREAK_COMMAND = Command('\\')
 

@@ -10,7 +10,6 @@ from .minimal_implicational_logic import (
     introduce_conclusion_hypothesis,
 )
 
-
 IDENTITY_DERIVATION = [
     str(f) for f in
     get_identity_derivation_payload(parse_prop_formula('p'))

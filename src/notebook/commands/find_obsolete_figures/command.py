@@ -8,7 +8,6 @@ from notebook.commands.common.logging import setup_logging
 from notebook.paths import FIGURES_PATH, TEXT_PATH
 from notebook.support.unicode import prefix_cardinal
 
-
 logger = logging.getLogger(__name__)
 
 

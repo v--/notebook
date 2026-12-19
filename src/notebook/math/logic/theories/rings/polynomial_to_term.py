@@ -5,7 +5,6 @@ from notebook.support.coderefs import collector
 
 from .signature import RING_SIGNATURE
 
-
 ZERO_TERM = FunctionApplication(RING_SIGNATURE.get_function_symbol('0'), [])
 ONE_TERM = FunctionApplication(RING_SIGNATURE.get_function_symbol('1'), [])
 PLUS = RING_SIGNATURE.get_function_symbol('+')

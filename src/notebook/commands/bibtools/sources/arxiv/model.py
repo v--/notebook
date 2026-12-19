@@ -10,7 +10,6 @@ from xsdata.formats.dataclass.parsers import XmlParser
 # annotation-only XmlDateTime breaks because of metaprogramming
 lazy from xsdata.models.datatype import XmlDateTime
 
-
 ARXIV_NAMESPACE = 'http://arxiv.org/schemas/atom'
 ATOM_NAMESPACE = 'http://www.w3.org/2005/Atom'
 OPENSEARCH_NAMESPACE = 'http://a9.com/-/spec/opensearch/1.1/'
