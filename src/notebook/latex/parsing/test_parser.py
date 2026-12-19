@@ -12,7 +12,7 @@ from notebook.latex.nodes import (
     Whitespace,
     stringify_nodes,
 )
-from notebook.parsing.parser import ParserError
+from notebook.parsing import ParserError
 from notebook.paths import FIGURES_PATH
 
 from .parser import parse_latex

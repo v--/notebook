@@ -2,7 +2,7 @@ from typing import TextIO
 lazy from collections.abc import Sequence
 
 from notebook.bibtex import BibEntry, parse_bibtex
-from notebook.parsing.parser import ParserError
+from notebook.parsing import ParserError
 
 from .exceptions import BibToolsParsingError
 

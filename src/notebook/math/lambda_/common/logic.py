@@ -1,8 +1,7 @@
 from notebook.math.lambda_.parsing import parse_untyped_term
 from notebook.math.lambda_.untyped.alpha import are_terms_alpha_equivalent
-from notebook.math.lambda_.untyped.reduction.api import fully_reduce_term
-from notebook.math.lambda_.untyped.reduction.exceptions import ReductionError
-lazy from notebook.math.lambda_.terms.terms import UntypedApplication, UntypedTerm
+from notebook.math.lambda_.untyped.reduction import ReductionError, fully_reduce_term
+lazy from notebook.math.lambda_.terms import UntypedApplication, UntypedTerm
 
 # ruff: disable[multiple-spaces-after-operator]
 true =  parse_untyped_term('(λt.(λf.t))')

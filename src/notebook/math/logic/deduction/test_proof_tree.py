@@ -10,9 +10,9 @@ from notebook.math.logic.parsing import (
     parse_formula_placeholder,
     parse_formula_with_substitution,
     parse_marker,
+    parse_term,
     parse_term_placeholder,
 )
-from notebook.math.logic.parsing.parser import parse_term
 from notebook.math.logic.propositional import parse_prop_formula
 from notebook.support.coderefs import collector
 lazy from notebook.math.logic.signature import FormalLogicSignature

@@ -1,7 +1,7 @@
 from notebook.math.lambda_.untyped.reduction.beta import BetaReduction
 from notebook.math.lambda_.untyped.reduction.eta import EtaReduction, Reduction
 from notebook.math.lambda_.untyped.reduction.strategies import NormalOrderStrategy, transitively_reduce_term
-lazy from notebook.math.lambda_.terms.terms import UntypedTerm
+lazy from notebook.math.lambda_.terms import UntypedTerm
 
 
 def fully_reduce_term(term: UntypedTerm, *, beta: bool = True, eta: bool = True) -> UntypedTerm:

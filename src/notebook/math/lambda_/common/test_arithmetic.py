@@ -1,6 +1,5 @@
-from notebook.math.lambda_.terms import UntypedApplication
-from notebook.math.lambda_.terms.terms import UntypedAbstraction, UntypedTerm
-from notebook.math.lambda_.untyped.reduction.api import fully_reduce_term
+from notebook.math.lambda_.terms import UntypedAbstraction, UntypedApplication, UntypedTerm
+from notebook.math.lambda_.untyped.reduction import fully_reduce_term
 
 from .arithmetic import church_numeral_to_int, int_to_church_numeral, is_even, succ
 from .logic import is_term_falsy, is_term_truthy

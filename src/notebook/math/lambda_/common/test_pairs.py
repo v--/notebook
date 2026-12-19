@@ -1,5 +1,5 @@
 from notebook.math.lambda_.terms import UntypedApplication
-from notebook.math.lambda_.untyped.reduction.api import fully_reduce_term
+from notebook.math.lambda_.untyped.reduction import fully_reduce_term
 from notebook.support.coderefs import collector
 
 from . import variables as var

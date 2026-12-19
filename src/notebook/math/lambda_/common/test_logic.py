@@ -1,9 +1,8 @@
 import itertools
 
 from notebook.math.lambda_.common import variables as var
-from notebook.math.lambda_.terms import UntypedApplication
-from notebook.math.lambda_.terms.terms import UntypedAbstraction
-from notebook.math.lambda_.untyped.reduction.api import fully_reduce_term
+from notebook.math.lambda_.terms import UntypedAbstraction, UntypedApplication
+from notebook.math.lambda_.untyped.reduction import fully_reduce_term
 from notebook.support.coderefs import collector
 
 from .logic import and_, apply_boolean_function, false, iff, implies, is_term_truthy, not_, or_, true

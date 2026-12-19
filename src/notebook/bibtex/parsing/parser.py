@@ -7,7 +7,7 @@ lazy from collections.abc import Collection, Iterable, Sequence
 
 from notebook.bibtex.entry import ENTRY_KEYS, ENTRY_TYPE_LIST, BibAuthor, BibEntry, BibEntryType
 from notebook.bibtex.string import BibString, CompositeString, CompositeStringBuilder
-from notebook.parsing.parser import Parser
+from notebook.parsing import Parser
 from notebook.support.iteration import list_accumulator
 
 from .parser_context import BibEntryContext, BibValueContext

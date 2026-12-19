@@ -2,7 +2,7 @@
 
 lazy from collections.abc import Collection, Iterable, Sequence
 
-from notebook.parsing.parser import Parser
+from notebook.parsing import Parser
 lazy from notebook.math.nlp.phrases import Phrase
 
 from .parser_context import PhraseContext

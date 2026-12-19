@@ -3,7 +3,7 @@ from textwrap import dedent
 import pytest
 
 from notebook.bibtex import BibAuthor, BibEntry, CompositeString, VerbatimString
-from notebook.parsing.parser import ParserError
+from notebook.parsing import ParserError
 
 from .parser import parse_bibtex
 
