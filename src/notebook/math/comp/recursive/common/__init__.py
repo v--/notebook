@@ -8,6 +8,7 @@ from .arithmetic import (
     quot,
     truncated_subtraction,
 )
+from .variables import variable_factory
 
 __all__ = [
     'addition',
@@ -18,4 +19,5 @@ __all__ = [
     'predecessor',
     'quot',
     'truncated_subtraction',
+    'variable_factory',
 ]

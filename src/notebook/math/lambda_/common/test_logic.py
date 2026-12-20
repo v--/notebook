@@ -1,6 +1,6 @@
 import itertools
 
-from notebook.math.lambda_.common import variables as var
+from notebook.math.lambda_.common import variable_factory as var
 from notebook.math.lambda_.terms import UntypedAbstraction, UntypedApplication
 from notebook.math.lambda_.untyped.reduction import fully_reduce_term
 from notebook.support.coderefs import collector

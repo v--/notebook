@@ -8,7 +8,7 @@ from notebook.math.comp.recursive.recursive import (
     Superposition,
 )
 
-from . import variables as var
+from .variables import variable_factory as var
 
 addition = PrimitiveRecursion(
     base=ProjectionFunction(var.x),

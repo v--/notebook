@@ -1,6 +1,7 @@
 from textwrap import dedent
 
-from notebook.math.lambda_.parsing import parse_type, parse_typed_term, parse_variable
+from notebook.math.lambda_.common import variable_factory as var
+from notebook.math.lambda_.parsing import parse_type, parse_typed_term
 from notebook.math.lambda_.type_context import TypeContext
 from notebook.support.coderefs import collector
 
@@ -9,7 +10,7 @@ from .type_inference import derive_type
 
 def test_assumption() -> None:
     term = parse_typed_term('x')
-    context = TypeContext({parse_variable('x'): parse_type('τ')})
+    context = TypeContext({var.x: parse_type('τ')})
     assert str(derive_type(term, context)) == dedent("""\
         x: τ
         """,
@@ -18,8 +19,8 @@ def test_assumption() -> None:
 
 def test_arrow_elim() -> None:
     context = TypeContext({
-        parse_variable('x'): parse_type('(τ → τ)'),
-        parse_variable('y'): parse_type('τ'),
+        var.x: parse_type('(τ → τ)'),
+        var.y: parse_type('τ'),
     })
 
     term = parse_typed_term('(xy)')

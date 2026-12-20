@@ -3,7 +3,7 @@ from notebook.math.logic.theories.arithmetic.signature import ARITHMETIC_SIGNATU
 from notebook.math.logic.theories.rings.polynomial_to_term import polynomial_to_term
 from notebook.math.polynomials.polynomial import int as int_poly
 
-from .common import variables as var
+from .common import variable_factory as var
 from .from_fol import fol_term_to_recursive_function
 
 

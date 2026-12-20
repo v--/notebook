@@ -2,7 +2,7 @@ from notebook.math.lambda_.exceptions import LambdaCalculusError
 from notebook.math.lambda_.parsing import parse_untyped_term
 from notebook.math.lambda_.terms import UntypedAbstraction, UntypedApplication, UntypedTerm
 
-from .variables import x
+from .variables import variable_factory as var
 
 i = parse_untyped_term('(λx.x)')
 k = parse_untyped_term('(λx.(λy.x))')
@@ -14,12 +14,12 @@ def get_omega(n: int) -> UntypedTerm:
     if n < 1:
         raise LambdaCalculusError(f'Expected a positive integer, but got {n}')
 
-    content: UntypedTerm = x
+    content: UntypedTerm = var.x
 
     for _ in range(1, n):
-        content = UntypedApplication(content, x)
+        content = UntypedApplication(content, var.x)
 
-    return UntypedAbstraction(x, content)
+    return UntypedAbstraction(var.x, content)
 
 
 omega2 = get_omega(2)

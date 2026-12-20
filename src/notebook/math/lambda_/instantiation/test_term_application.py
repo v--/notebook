@@ -3,6 +3,8 @@ lazy from collections.abc import Mapping
 import pytest
 
 from notebook.math.lambda_.algebraic_types import SIMPLE_ALGEBRAIC_SIGNATURE
+from notebook.math.lambda_.common import variable_factory as var
+from notebook.math.lambda_.common import variable_placeholder_factory as varp
 from notebook.math.lambda_.parsing import (
     parse_term_placeholder,
     parse_type,
@@ -88,7 +90,7 @@ def test_term_instantiation_failure() -> None:
 def test_abstraction_annotation_success() -> None:
     schema = parse_typed_term_schema('(λx:τ.x)')
     instantiation = AtomicLambdaSchemaInstantiation(
-        variable_mapping={parse_variable_placeholder('x'): parse_variable('x')},
+        variable_mapping={varp.x: var.x},
         type_mapping={parse_type_placeholder('τ'): parse_type('τ')},
     )
 
@@ -99,7 +101,7 @@ def test_abstraction_annotation_success() -> None:
 def test_abstraction_annotation_failure() -> None:
     schema = parse_typed_term_schema('(λx:τ.x)')
     instantiation = AtomicLambdaSchemaInstantiation(
-        variable_mapping={parse_variable_placeholder('x'): parse_variable('x')},
+        variable_mapping={varp.x: var.x},
     )
 
     with pytest.raises(SchemaInstantiationError, match=r'No specification of how to instantiate the type placeholder τ'):

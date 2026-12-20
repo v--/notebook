@@ -2,19 +2,19 @@ from notebook.math.lambda_.exceptions import LambdaCalculusError
 from notebook.math.lambda_.parsing import parse_untyped_term
 from notebook.math.lambda_.terms import UntypedAbstraction, UntypedApplication, UntypedTerm
 
-from .variables import x, y
+from .variables import variable_factory as var
 
 
 def int_to_church_numeral(n: int) -> UntypedAbstraction:
     if n < 0:
         raise LambdaCalculusError(f'Expected a nonnegative integer, but got {n}')
 
-    content: UntypedTerm = y
+    content: UntypedTerm = var.y
 
     for _ in range(n):
-        content = UntypedAbstraction(x, content)
+        content = UntypedAbstraction(var.x, content)
 
-    return UntypedAbstraction(x, UntypedAbstraction(y, content))
+    return UntypedAbstraction(var.x, UntypedAbstraction(var.y, content))
 
 
 def church_numeral_to_int(term: UntypedAbstraction) -> int:

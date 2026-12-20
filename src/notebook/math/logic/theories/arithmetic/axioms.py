@@ -1,10 +1,10 @@
+from notebook.math.logic.common import variable_factory as var
+from notebook.math.logic.common import variable_placeholder_factory as varp
 from notebook.math.logic.instantiation import AtomicLogicSchemaInstantiation, instantiate_formula_schema
 from notebook.math.logic.parsing import (
     parse_formula,
     parse_formula_placeholder,
     parse_formula_schema,
-    parse_variable,
-    parse_variable_placeholder,
 )
 from notebook.math.logic.transformation import universal_closure
 lazy from notebook.math.logic.formulas import Formula
@@ -24,8 +24,8 @@ def get_induction_axiom(formula: Formula, var_x: Variable | None = None, var_n: 
     instantiation = AtomicLogicSchemaInstantiation(
         formula_mapping={parse_formula_placeholder('φ'): formula},
         variable_mapping={
-            parse_variable_placeholder('x'): var_x or parse_variable('x'),
-            parse_variable_placeholder('n'): var_n or parse_variable('n'),
+            varp.x: var_x or var.x,
+            varp.n: var_n or var.n,
         },
     )
 

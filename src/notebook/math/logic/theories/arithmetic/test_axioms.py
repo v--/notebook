@@ -1,6 +1,7 @@
 from textwrap import dedent
 
 from notebook.math.logic.classical_logic import CLASSICAL_NATURAL_DEDUCTION_SYSTEM
+from notebook.math.logic.common import variable_factory as var
 from notebook.math.logic.deduction.proof_tree import apply, premise_config
 from notebook.math.logic.formulas import ConnectiveFormula, QuantifierFormula
 from notebook.math.logic.instantiation import AtomicLogicSchemaInstantiation
@@ -10,7 +11,6 @@ from notebook.math.logic.parsing import (
     parse_formula_with_substitution,
     parse_term,
     parse_term_placeholder,
-    parse_variable,
 )
 from notebook.math.logic.substitution import substitute_in_formula
 from notebook.support.coderefs import collector
@@ -82,7 +82,7 @@ def test_predecessor_existence_proof() -> None:
                     ),
                     instantiation=AtomicLogicSchemaInstantiation(
                         formula_mapping={
-                            parse_formula_placeholder('φ'): substitute_in_formula(aux, {parse_variable('x'): parse_variable('n')}),
+                            parse_formula_placeholder('φ'): substitute_in_formula(aux, {var.x: var.n}),
                         },
                     ),
                 ),

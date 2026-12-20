@@ -1,7 +1,7 @@
 lazy from collections.abc import Sequence
 
 from notebook.math.lambda_.common import big_omega, combinators, int_to_church_numeral, omega3
-from notebook.math.lambda_.common import variables as var
+from notebook.math.lambda_.common import variable_factory as var
 from notebook.math.lambda_.parsing import parse_untyped_term
 from notebook.math.lambda_.terms import UntypedApplication, UntypedTerm
 from notebook.math.lambda_.untyped.alpha import are_terms_alpha_equivalent

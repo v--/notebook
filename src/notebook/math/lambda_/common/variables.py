@@ -1,9 +1,5 @@
-from notebook.math.lambda_.parsing import parse_variable
+from notebook.math.lambda_.parsing import parse_variable, parse_variable_placeholder
+from notebook.support.variable_factory import VariableFactory
 
-a = parse_variable('a')
-b = parse_variable('b')
-c = parse_variable('c')
-
-x = parse_variable('x')
-y = parse_variable('y')
-z = parse_variable('z')
+variable_factory = VariableFactory(parse_variable)
+variable_placeholder_factory = VariableFactory(parse_variable_placeholder)

@@ -6,7 +6,7 @@ from notebook.math.logic.terms import Variable as FolVariable
 from notebook.math.logic.theories.exceptions import UnexpectedSymbolError, UnrecognizedSymbolError
 from notebook.support.coderefs import collector
 
-from .common import variables as var
+from .common import variable_factory as var
 from .recursive import (
     ConstantFunction,
     PrimitiveRecursiveFunction,

@@ -3,6 +3,8 @@ lazy from collections.abc import Mapping
 import pytest
 
 from notebook.math.lambda_.algebraic_types import SIMPLE_ALGEBRAIC_SIGNATURE
+from notebook.math.lambda_.common import variable_factory as var
+from notebook.math.lambda_.common import variable_placeholder_factory as varp
 from notebook.math.lambda_.parsing import (
     parse_term_placeholder,
     parse_type,
@@ -115,7 +117,7 @@ def test_abstraction_annotation_success() -> None:
     schema = parse_typed_term_schema('(λx:τ.x)')
     term = parse_typed_term('(λx:ι.x)', SIMPLE_ALGEBRAIC_SIGNATURE)
     assert infer_instantiation_from_term(schema, term) == AtomicLambdaSchemaInstantiation(
-        variable_mapping={parse_variable_placeholder('x'): parse_variable('x')},
+        variable_mapping={varp.x: var.x},
         type_mapping={parse_type_placeholder('τ'): parse_type('ι', SIMPLE_ALGEBRAIC_SIGNATURE)},
     )
 

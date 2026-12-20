@@ -1,5 +1,5 @@
 from notebook.math.logic.alphabet import BinaryConnective, PropConstantSymbol, Quantifier
-from notebook.math.logic.common import variables as var
+from notebook.math.logic.common import variable_factory as var
 from notebook.math.logic.formulas import (
     ConnectiveFormula,
     EqualityFormula,

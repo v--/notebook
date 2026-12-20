@@ -2,7 +2,7 @@ from notebook.math.lambda_.terms import UntypedApplication
 from notebook.math.lambda_.untyped.reduction import fully_reduce_term
 from notebook.support.coderefs import collector
 
-from . import variables as var
+from . import variable_factory as var
 from .pairs import car, cdr, cons
 
 

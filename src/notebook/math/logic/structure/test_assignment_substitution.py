@@ -1,4 +1,5 @@
-from notebook.math.logic.parsing import parse_term, parse_variable
+from notebook.math.logic.common import variable_factory as var
+from notebook.math.logic.parsing import parse_term
 from notebook.math.logic.substitution import AtomicLogicSubstitution, apply_substitution_to_term
 from notebook.math.logic.theories.arithmetic import ARITHMETIC_SIGNATURE, ModularArithmeticStructure
 from notebook.math.rings.modular import Z5
@@ -14,8 +15,8 @@ def test_apply_substitution_to_assignment() -> None:
 
     substitution = AtomicLogicSubstitution(
         variable_mapping={
-            parse_variable('x'): parse_term('Sy', ARITHMETIC_SIGNATURE),
-            parse_variable('y'): parse_term('Sx', ARITHMETIC_SIGNATURE),
+            var.x: parse_term('Sy', ARITHMETIC_SIGNATURE),
+            var.y: parse_term('Sx', ARITHMETIC_SIGNATURE),
         },
     )
     subst_term = apply_substitution_to_term(term, substitution)

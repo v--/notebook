@@ -5,7 +5,6 @@ from notebook.math.arithmetic.divisibility import divides
 from notebook.math.arithmetic.primes import is_prime_naive
 from notebook.support.pytest import pytest_parametrize_kwargs, pytest_parametrize_lists, repeat3
 
-from . import variables as var
 from .arithmetic import (
     addition,
     binary_max,
@@ -25,6 +24,7 @@ from .arithmetic import (
     signum,
     truncated_subtraction,
 )
+from .variables import variable_factory as var
 
 
 @pytest_parametrize_lists(

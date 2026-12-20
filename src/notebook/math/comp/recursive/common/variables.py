@@ -1,5 +1,4 @@
 from notebook.math.comp.recursive.variable import Variable
+from notebook.support.variable_factory import VariableFactory
 
-
-def __getattr__(name: str) -> Variable:
-    return Variable(name)
+variable_factory = VariableFactory(Variable)

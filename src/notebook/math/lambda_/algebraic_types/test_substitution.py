@@ -3,7 +3,7 @@ import re
 import pytest
 
 from notebook.math.lambda_.arrow_types import derive_type
-from notebook.math.lambda_.common import variables
+from notebook.math.lambda_.common.variables import variable_factory as var
 from notebook.math.lambda_.instantiation import AtomicLambdaSchemaInstantiation
 from notebook.math.lambda_.parsing import (
     parse_type,
@@ -30,7 +30,7 @@ from .system import SIMPLE_ALGEBRAIC_SIGNATURE, SIMPLE_ALGEBRAIC_TYPE_SYSTEM
 
 def test_substitute_variable_noop() -> None:
     tree = assume(parse_variable_assertion('x: τ'))
-    src = variables.y
+    src = var.y
     dest = assume(parse_variable_assertion('z: τ'))
 
     assert substitute_in_tree(tree, variable_mapping={src: dest}) == tree
@@ -38,7 +38,7 @@ def test_substitute_variable_noop() -> None:
 
 def test_substitute_incompatible_type() -> None:
     tree = assume(parse_variable_assertion('x: τ'))
-    src = variables.x
+    src = var.x
     dest = assume(parse_variable_assertion('z: σ'))
 
     with pytest.raises(TypeDerivationError, match='Cannot substitute x: τ for z: σ in x: τ due to incompatible types'):
@@ -47,7 +47,7 @@ def test_substitute_incompatible_type() -> None:
 
 def test_substitute_variable() -> None:
     tree = assume(parse_variable_assertion('x: τ'))
-    src = variables.x
+    src = var.x
     dest = assume(parse_variable_assertion('y: τ'))
 
     assert substitute_in_tree(tree, variable_mapping={src: dest}) == dest
@@ -55,16 +55,16 @@ def test_substitute_variable() -> None:
 
 def test_substitute_application() -> None:
     context = TypeContext({
-        variables.x: parse_type('(τ → σ)'),
-        variables.y: parse_type('τ'),
-        variables.z: parse_type('τ'),
+        var.x: parse_type('(τ → σ)'),
+        var.y: parse_type('τ'),
+        var.z: parse_type('τ'),
     })
 
     tree = derive_type(
         parse_typed_term('(xy)'),
         context,
     )
-    src = variables.y
+    src = var.y
     dest = derive_type(
         parse_typed_term('z'),
         context,
@@ -80,12 +80,12 @@ def test_substitute_application() -> None:
 
 def test_substitute_abstraction_noop() -> None:
     context = TypeContext({
-        variables.x: parse_type('τ'),
+        var.x: parse_type('τ'),
     })
     tree = derive_type(
         parse_typed_term('(λx:τ.x)'),
     )
-    src = variables.x
+    src = var.x
     dest = derive_type(src, context)
     assert substitute_in_tree(tree, {src: dest}) == tree
 
@@ -93,13 +93,13 @@ def test_substitute_abstraction_noop() -> None:
 def test_substitute_abstraction_renaming() -> None:
     tree = derive_type(
         parse_typed_term('(λx:(τ → σ).(xy))'),
-        TypeContext({variables.y: parse_type('τ')}),
+        TypeContext({var.y: parse_type('τ')}),
     )
-    src = variables.y
+    src = var.y
     dest = assume(parse_variable_assertion('x: τ'))
     expected = derive_type(
         parse_typed_term('(λa:(τ → σ).(ax))'),
-        TypeContext({variables.x: parse_type('τ')}),
+        TypeContext({var.x: parse_type('τ')}),
     )
 
     assert substitute_in_tree(tree, variable_mapping={src: dest}) == expected
@@ -110,19 +110,19 @@ def test_substitute_abstraction_renaming_simultaneous() -> None:
     tree = derive_type(
         parse_typed_term('(λa:(τ → σ).(xb))'),
         TypeContext({
-            variables.x: parse_type('(τ → σ)'),
-            variables.b: parse_type('τ'),
+            var.x: parse_type('(τ → σ)'),
+            var.b: parse_type('τ'),
         }),
     )
     mapping = {
-        variables.x: assume(parse_variable_assertion('a: (τ → σ)')),
-        variables.b: assume(parse_variable_assertion('x: τ')),
+        var.x: assume(parse_variable_assertion('a: (τ → σ)')),
+        var.b: assume(parse_variable_assertion('x: τ')),
     }
     expected = derive_type(
         parse_typed_term('(λb:(τ → σ).(ax))'),
         TypeContext({
-            variables.a: parse_type('(τ → σ)'),
-            variables.x: parse_type('τ'),
+            var.a: parse_type('(τ → σ)'),
+            var.x: parse_type('τ'),
         }),
     )
 
@@ -132,14 +132,14 @@ def test_substitute_abstraction_renaming_simultaneous() -> None:
 def test_substitute_abstraction_no_renaming() -> None:
     tree = derive_type(
         parse_typed_term('(λx:(τ → σ).(xy))'),
-        TypeContext({variables.y: parse_type('τ')}),
+        TypeContext({var.y: parse_type('τ')}),
     )
-    src = variables.y
+    src = var.y
     dest = assume(parse_variable_assertion('z: τ'))
 
     expected = derive_type(
         parse_typed_term('(λx:(τ → σ).(xz))'),
-        TypeContext({variables.z: parse_type('τ')}),
+        TypeContext({var.z: parse_type('τ')}),
     )
 
     assert substitute_in_tree(tree, variable_mapping={src: dest}) == expected
@@ -149,7 +149,7 @@ def test_substitute_nested_abstraction_noop() -> None:
     tree = derive_type(
         parse_typed_term('(λx:τ.(λy:τ.x))'),
     )
-    src = variables.y
+    src = var.y
     dest = assume(parse_variable_assertion('x: τ'))
     assert substitute_in_tree(tree, {src: dest}) == tree
 
@@ -158,7 +158,7 @@ def test_substitute_unknown_rule() -> None:
     signature = LambdaSignature(ConstantTermSymbol('𝕔'), BaseTypeSymbol('𝕥'))
     rule = parse_typing_rule('R', f'{ImproperInferenceRuleSymbol.SEQUENT} 𝕔: 𝕥', signature)
     tree = apply(rule)
-    src = variables.x
+    src = var.x
     dest = assume(parse_variable_assertion('y: 𝕥', signature))
 
     with pytest.raises(UnknownDerivationRuleError, match=re.escape("Unrecognized inference rule '(R) ⊩ 𝕔: 𝕥'")):
@@ -170,7 +170,7 @@ def test_substitute_unknown_rule_with_matching_name() -> None:
     signature = LambdaSignature(ConstantTermSymbol('𝕔'), BaseTypeSymbol('𝕥'))
     rule = parse_typing_rule('→₊', f'{ImproperInferenceRuleSymbol.SEQUENT} 𝕔: 𝕥', signature)
     tree = apply(rule)
-    src = variables.x
+    src = var.x
     dest = assume(parse_variable_assertion('y: 𝕥', signature))
 
     with pytest.raises(UnknownDerivationRuleError, match=re.escape("Unrecognized inference rule '(→₊) ⊩ 𝕔: 𝕥'")):
@@ -179,7 +179,7 @@ def test_substitute_unknown_rule_with_matching_name() -> None:
 
 def test_substitute_top_intro_noop() -> None:
     tree = apply(SIMPLE_ALGEBRAIC_TYPE_SYSTEM['𝟙₊'])
-    src = variables.x
+    src = var.x
     dest = assume(parse_variable_assertion('x: 𝟘', SIMPLE_ALGEBRAIC_SIGNATURE))
 
     assert substitute_in_tree(tree, {src: dest}) == tree
@@ -198,7 +198,7 @@ def test_substitute_bot_elim() -> None:
         ),
     )
 
-    src = variables.x
+    src = var.x
     dest = assume(parse_variable_assertion('y: 𝟘', SIMPLE_ALGEBRAIC_SIGNATURE))
 
     expected = apply(
@@ -240,7 +240,7 @@ def test_substitute_sum_elim_without_renaming() -> None:
     )
 
     # "a" gets replaced with "y", and due to renaming "y" gets replaced with "a"
-    src = variables.a
+    src = var.a
     dest = assume(parse_variable_assertion('y: 𝟙', SIMPLE_ALGEBRAIC_SIGNATURE))
 
     expected = apply(

@@ -4,7 +4,7 @@ import pytest
 
 from notebook.support.coderefs import collector
 
-from .common import variables as var
+from .common import variable_factory as var
 from .exceptions import RecursiveFunctionVariableError
 from .recursive import (
     ConstantFunction,

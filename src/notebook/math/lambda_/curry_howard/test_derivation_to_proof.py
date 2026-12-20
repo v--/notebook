@@ -1,13 +1,13 @@
 from textwrap import dedent
 
 from notebook.math.lambda_.algebraic_types import SIMPLE_ALGEBRAIC_SIGNATURE, SIMPLE_ALGEBRAIC_TYPE_SYSTEM
+from notebook.math.lambda_.common import variable_factory as var
+from notebook.math.lambda_.common import variable_placeholder_factory as varp
 from notebook.math.lambda_.instantiation import AtomicLambdaSchemaInstantiation
 from notebook.math.lambda_.parsing import (
     parse_type,
     parse_type_placeholder,
-    parse_variable,
     parse_variable_assertion,
-    parse_variable_placeholder,
 )
 from notebook.math.lambda_.type_derivation import tree as dtree
 from notebook.math.logic.classical_logic import CLASSICAL_NATURAL_DEDUCTION_SYSTEM
@@ -341,7 +341,7 @@ class TestTypeDerivationToProofTree:
             ),
             instantiation=AtomicLambdaSchemaInstantiation(
                 variable_mapping={
-                    parse_variable_placeholder('y'): parse_variable('b'),
+                    varp.y: var.b,
                 },
             ),
         )
