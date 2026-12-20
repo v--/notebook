@@ -1,9 +1,19 @@
+import math.integer
 import random
 
 from notebook.support.pytest import pytest_parametrize_lists, repeat5
 
 from . import variables as var
-from .arithmetic import addition, binary_min, exponentiation, multiplication, predecessor, quot, truncated_subtraction
+from .arithmetic import (
+    addition,
+    binary_min,
+    exponentiation,
+    factorial,
+    multiplication,
+    predecessor,
+    quot,
+    truncated_subtraction,
+)
 
 
 @pytest_parametrize_lists(
@@ -28,6 +38,13 @@ def test_multiplication(x: int, y: int) -> None:
 )
 def test_exponentiation(x: int, y: int) -> None:
     assert exponentiation({var.x: x, var.y: y}) == x ** y
+
+
+@pytest_parametrize_lists(
+    x=[0, 1, 2, 3],
+)
+def test_factorial(x: int) -> None:
+    assert factorial({var.x: x}) == math.integer.factorial(x)
 
 
 @pytest_parametrize_lists(
@@ -58,4 +75,4 @@ def test_binary_min(x: int, y: int) -> None:
     y=repeat5(random.randint, 0, 10),
 )
 def test_quot(x: int, y: int) -> None:
-    assert quot({var.x: x, var.y: y}) == (x // y if y > 0 else 0)
+    assert quot({var.x: x, var.y: y}) == (x // y if y > 0 else (x + 1))

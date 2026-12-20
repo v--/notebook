@@ -4,6 +4,7 @@ from notebook.math.comp.recursive.recursive import (
     ConstantFunction,
     PrimitiveRecursion,
     ProjectionFunction,
+    SuccessorFunction,
     Superposition,
 )
 
@@ -11,25 +12,33 @@ from . import variables as var
 
 addition = PrimitiveRecursion(
     base=ProjectionFunction(var.x),
-    recursive=get_multivariate_successor(var.z),
-    var_recursive_internal=var.z,
+    recursive=get_multivariate_successor(var.r),
+    var_recursive_internal=var.r,
     var_recursive_param=var.y,
 )
 
 
 multiplication = PrimitiveRecursion(
     base=ConstantFunction(0),
-    recursive=Superposition(addition, {var.x: ProjectionFunction(var.z), var.y: ProjectionFunction(var.x)}),
-    var_recursive_internal=var.z,
+    recursive=Superposition(addition, {var.x: ProjectionFunction(var.r), var.y: ProjectionFunction(var.x)}),
+    var_recursive_internal=var.r,
     var_recursive_param=var.y,
 )
 
 
 exponentiation = PrimitiveRecursion(
     base=ConstantFunction(1),
-    recursive=Superposition(multiplication, {var.x: ProjectionFunction(var.z), var.y: ProjectionFunction(var.x)}),
-    var_recursive_internal=var.z,
+    recursive=Superposition(multiplication, {var.x: ProjectionFunction(var.r), var.y: ProjectionFunction(var.x)}),
+    var_recursive_internal=var.r,
     var_recursive_param=var.y,
+)
+
+
+factorial = PrimitiveRecursion(
+    base=ConstantFunction(1),
+    recursive=Superposition(multiplication, {var.x: ProjectionFunction(var.r), var.y: Superposition(SuccessorFunction(var.x), {var.x: ProjectionFunction(var.x)})}),
+    var_recursive_internal=var.r,
+    var_recursive_param=var.x,
 )
 
 
@@ -43,8 +52,8 @@ predecessor = PrimitiveRecursion(
 
 truncated_subtraction = PrimitiveRecursion(
     base=ProjectionFunction(var.x),
-    recursive=Superposition(predecessor, {var.x: ProjectionFunction(var.z)}),
-    var_recursive_internal=var.z,
+    recursive=Superposition(predecessor, {var.x: ProjectionFunction(var.r)}),
+    var_recursive_internal=var.r,
     var_recursive_param=var.y,
 )
 
