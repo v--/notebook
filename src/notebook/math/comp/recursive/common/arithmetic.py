@@ -100,3 +100,11 @@ quot = Superposition(
         var.b: Superposition(addition, {var.x: ProjectionFunction(var.x), var.y: ConstantFunction(1)}),
     },
 )
+
+rem = Superposition(
+    truncated_subtraction,
+    {
+        var.x: Superposition(addition, {var.x: ProjectionFunction(var.x), var.y: ProjectionFunction(var.y)}),
+        var.y: Superposition(binary_min, {var.x: ProjectionFunction(var.x), var.y: ProjectionFunction(var.y)}),
+    },
+)

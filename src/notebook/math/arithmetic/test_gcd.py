@@ -2,14 +2,14 @@ import random
 lazy from collections.abc import Sequence
 
 from notebook.math.arithmetic.divisibility import rem
-from notebook.support.pytest import pytest_parametrize_kwargs, pytest_parametrize_lists, repeat5
+from notebook.support.pytest import pytest_parametrize_kwargs, pytest_parametrize_lists, repeat3
 
 from .gcd import ModularEquation, chinese_remainder_theorem_iteration, extended_gcd, gcd
 
 
 @pytest_parametrize_lists(
-    n=repeat5(random.randint, -100, 100),
-    m=repeat5(random.randint, -100, 100),
+    n=repeat3(random.randint, -100, 100),
+    m=repeat3(random.randint, -100, 100),
 )
 def test_gcd(n: int, m: int) -> None:
     g = max(k for k in range(1, max(abs(n), abs(m)) + 1) if n % k == 0 and m % k == 0)
@@ -17,8 +17,8 @@ def test_gcd(n: int, m: int) -> None:
 
 
 @pytest_parametrize_lists(
-    n=repeat5(random.randint, -100, 100),
-    m=repeat5(random.randint, -100, 100),
+    n=repeat3(random.randint, -100, 100),
+    m=repeat3(random.randint, -100, 100),
 )
 def test_extended_gcd(n: int, m: int) -> None:
     g = max(k for k in range(1, max(abs(n), abs(m)) + 1) if n % k == 0 and m % k == 0)

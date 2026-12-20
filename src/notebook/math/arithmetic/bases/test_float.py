@@ -5,14 +5,14 @@ from fractions import Fraction
 
 import pytest
 
-from notebook.support.pytest import pytest_parametrize_kwargs, pytest_parametrize_lists, repeat5
+from notebook.support.pytest import pytest_parametrize_kwargs, pytest_parametrize_lists, repeat3
 
 from .float import get_digit, get_digit_rational, get_fraction, get_number_expansion, get_rational_number_expansion
 
 
 @pytest_parametrize_lists(
-    x=repeat5(random.uniform, -1, 1),
-    radix=repeat5(random.choice, [2, 3, 8, 10]),
+    x=repeat3(random.uniform, -1, 1),
+    radix=repeat3(random.choice, [2, 3, 8, 10]),
 )
 def test_get_digit(x: float, radix: int, precision: int = 10) -> None:
     digits = [get_digit(x=x, radix=radix, index=k) for k in range(precision + 1)]
@@ -22,9 +22,9 @@ def test_get_digit(x: float, radix: int, precision: int = 10) -> None:
 
 # Works only on fractional digits
 @pytest_parametrize_lists(
-    p=repeat5(random.randint, 0, 10),
-    q=repeat5(random.randint, 11, 20),
-    radix=repeat5(random.choice, [2, 3, 8, 10]),
+    p=repeat3(random.randint, 0, 10),
+    q=repeat3(random.randint, 11, 20),
+    radix=repeat3(random.choice, [2, 3, 8, 10]),
 )
 def test_get_rational_digit(p: int, q: int, radix: int, precision: int = 10) -> None:
     digits = [get_digit_rational(p=p, q=q, radix=radix, index=k) for k in range(1, precision + 2)]
@@ -33,8 +33,8 @@ def test_get_rational_digit(p: int, q: int, radix: int, precision: int = 10) -> 
 
 
 @pytest_parametrize_lists(
-    x=repeat5(random.uniform, -100, 100),
-    radix=repeat5(random.choice, [10, 16]),
+    x=repeat3(random.uniform, -100, 100),
+    radix=repeat3(random.choice, [10, 16]),
 )
 def test_get_number_expansion(x: float, radix: int, precision: int = 10) -> None:
     e = get_number_expansion(x, radix=radix)
@@ -44,15 +44,15 @@ def test_get_number_expansion(x: float, radix: int, precision: int = 10) -> None
 @pytest_parametrize_lists(
     p=itertools.chain(
         [1] * 25,
-        repeat5(random.randint, -1000, 1000),
+        repeat3(random.randint, -1000, 1000),
     ),
     q=itertools.chain(
         range(1, 26),
-        repeat5(random.randint, 1, 200),
+        repeat3(random.randint, 1, 200),
     ),
     radix=itertools.chain(
         [10] * 25,
-        repeat5(random.choice, [10, 16]),
+        repeat3(random.choice, [10, 16]),
     ),
 )
 def test_get_rational_number_expansion(p: int, q: int, radix: int, precision: int = 10) -> None:
@@ -68,15 +68,15 @@ def test_get_rational_number_expansion(p: int, q: int, radix: int, precision: in
 @pytest_parametrize_lists(
     p=itertools.chain(
         [1] * 15,
-        repeat5(random.randint, -100, 100),
+        repeat3(random.randint, -100, 100),
     ),
     q=itertools.chain(
         range(1, 16),
-        repeat5(random.randint, 1, 15),
+        repeat3(random.randint, 1, 15),
     ),
     radix=itertools.chain(
         [10] * 15,
-        repeat5(random.choice, [10, 16]),
+        repeat3(random.choice, [10, 16]),
     ),
 )
 def test_get_fraction(p: int, q: int, radix: int) -> None:

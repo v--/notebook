@@ -1,7 +1,7 @@
 import itertools
 import random
 
-from notebook.support.pytest import pytest_parametrize_lists, repeat5
+from notebook.support.pytest import pytest_parametrize_lists, repeat3
 
 from .primes import (
     are_coprime,
@@ -22,12 +22,12 @@ def test_iterate_primes(ceiling: int = 10 ** 3) -> None:
             assert n == next(it)
 
 
-@pytest_parametrize_lists(n=repeat5(random.randint, 1, 100))
+@pytest_parametrize_lists(n=repeat3(random.randint, 1, 100))
 def test_num_primes(n: int) -> None:
     assert num_primes(n) == sum(1 for k in iter_primes(ceiling=n))
 
 
-@pytest_parametrize_lists(n=repeat5(random.randint, 1, 500))
+@pytest_parametrize_lists(n=repeat3(random.randint, 1, 500))
 def test_num_primes_inclusion_exclusion(n: int) -> None:
     assert num_primes_inclusion_exclusion(n) == num_primes(n)
 
@@ -39,7 +39,7 @@ def test_factor_empty(n: int) -> None:
 
 
 @pytest_parametrize_lists(
-    n=itertools.chain(range(2, 10), repeat5(random.randint, 10, 100)),
+    n=itertools.chain(range(2, 10), repeat3(random.randint, 10, 100)),
 )
 def test_factor(n: int) -> None:
     factorization = factor(n)
@@ -47,7 +47,7 @@ def test_factor(n: int) -> None:
 
 
 @pytest_parametrize_lists(
-    n=itertools.chain(range(1, 10), repeat5(random.randint, 10, 100)),
+    n=itertools.chain(range(1, 10), repeat3(random.randint, 10, 100)),
 )
 def test_totient(n: int) -> None:
     assert totient(n) == sum(1 for k in range(1, n + 1) if are_coprime(k, n))

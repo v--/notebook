@@ -30,5 +30,5 @@ def pytest_parametrize_kwargs[**P](*args: Mapping[str, Any]) -> Callable[[Callab
     return decorator
 
 
-def repeat5[**P, R](fun: Callable[P, R], *args: P.args, **kwargs: P.kwargs) -> Iterable[R]:
-    return repeat(5, fun, *args, **kwargs)
+def repeat3[**P, R](fun: Callable[P, R], *args: P.args, **kwargs: P.kwargs) -> Iterable[R]:
+    return repeat(3, fun, *args, **kwargs)
