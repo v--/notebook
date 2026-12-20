@@ -1,5 +1,5 @@
-from notebook.math.comp.recursive.common.helpers import get_multivariate_successor
-from notebook.math.comp.recursive.recursive import (
+from notebook.math.comp.arithmetic.common.helpers import get_multivariate_successor
+from notebook.math.comp.arithmetic.recursive import (
     BoundedMinimization,
     ConstantFunction,
     PrimitiveRecursion,

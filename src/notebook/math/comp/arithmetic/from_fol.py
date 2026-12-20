@@ -1,6 +1,6 @@
 from typing import override
 
-from notebook.math.comp.recursive.common.arithmetic import addition, multiplication
+from notebook.math.comp.arithmetic.common.arithmetic import addition, multiplication
 from notebook.math.logic.terms import FunctionApplication, Term, TermVisitor
 from notebook.math.logic.terms import Variable as FolVariable
 from notebook.math.logic.theories.exceptions import UnexpectedSymbolError, UnrecognizedSymbolError

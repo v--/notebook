@@ -1,0 +1,186 @@
+\section{Arithmetic encoding}\label{sec:arithmetic_encoding}
+
+\paragraph{Encoding of lists}
+
+\begin{definition}\label{def:arithmetic_encoding_of_lists}\mimprovised
+  \Fullref{thm:fundamental_theorem_of_arithmetic} hints at encoding \hyperref[def:ordered_tuple]{lists} if natural numbers into a product of prime powers.
+
+  Let \( \seq{ p_k }_{k=1}^\infty \) be the (one-based) enumeration of all \hyperref[def:prime_number]{prime numbers}. Consider the \hyperref[def:formal_language/kleene_star]{Kleene star} \( \BbbN^* \) containing all lists of natural numbers. We will encode these as natural numbers. Denote the set of \enquote{well-formed} encodings by
+  \begin{equation*}
+    \BbbE \coloneqq \set*{ \prod_{k=1}^n p_k^{x_k + 1} \given* x_1, \ldots, x_n \in \BbbN }.
+  \end{equation*}
+
+  The well-formed encodings only have positive powers of the first \( n \) consecutive primes in their decomposition. An example of an ill-formed encoding is \( 2^{x+1} 5^{y+1} \), where \( 2 \) and \( 5 \) are not consecutive.
+
+  \begin{thmenum}
+    \thmitem{def:arithmetic_encoding_of_lists/encoding} We can encode any list in \( \BbbN^* \) using
+    \begin{equation*}
+      \begin{aligned}
+        &\sharp: \BbbN^* \to \BbbE, \\
+        &\sharp(x_1, \ldots, x_n) \coloneqq \smash{\prod_{k=1}^n p_k^{x_k + 1}}.
+      \end{aligned}
+    \end{equation*}
+
+    \thmitem{def:arithmetic_encoding_of_lists/projection}\mcite[def. 4.2.23(ii)]{Hinman2005Logic} We can define projection maps even for ill-formed encodings:
+    \begin{equation*}
+      \begin{aligned}
+        &\pi_k: \BbbN \to \BbbN, \\
+        &\pi_k(x) \coloneqq \min\set{ y \in \BbbN \given p_k^{y+1} \T{does not divide} x }.
+      \end{aligned}
+    \end{equation*}
+
+    This is technically the \hyperref[def:padic_valuation]{\( p_k \)-adic valuation} of \( x \).
+
+    \thmitem{def:arithmetic_encoding_of_lists/length}\mcite[def. 4.2.26(i)]{Hinman2005Logic} To determine the length of a list encoded by a natural number, we can use
+    \begin{equation*}
+      \begin{aligned}
+        &\len: \BbbN \to \BbbN, \\
+        &\len(x) \coloneqq \min\set{ k \in \BbbN \given p_{k+1} \T{does not divide} x }.
+      \end{aligned}
+    \end{equation*}
+
+    This function is only concerned with the largest prime divisor, and thus it gives the length even for ill-formed encodings.
+
+    \thmitem{def:arithmetic_encoding_of_lists/characteristic}\mcite[def. 4.2.26(ii)]{Hinman2005Logic} With the help of the length function, we can define a characteristic function for \( \BbbE \):
+    \begin{equation*}
+      \begin{aligned}
+        &\chi_\BbbE: \BbbN \to \set{ 0, 1 }, \\
+        &\chi_\BbbE(x) \coloneqq \prod_{k=1}^{\len(x)} \sgn\parens[\big]{ \underbrace{(1 \dotminus \chi_\mid(p_k, x)) + \chi_\leq(k, \len(x))}_{p_k \mid x \T*{implies} k \leq \len(x)} }.
+      \end{aligned}
+    \end{equation*}
+
+    \thmitem{def:arithmetic_encoding_of_lists/concatenation}\mcite[def. 4.2.26]{Hinman2005Logic} Finally, we define concatenation of encoded lists as
+    \begin{equation*}
+      \begin{aligned}
+        &\ast: \BbbN^2 \to \BbbN, \\
+        &x \ast y \coloneqq x \cdot \prod_{k=1}^{\mathclap{\len(y)}} p_{\len(x) + k}^{\pi_k(y) + 1}.
+      \end{aligned}
+    \end{equation*}
+
+    \thmitem{def:arithmetic_encoding_of_lists/decoding} Using the length and projections, we can implement decoding:
+    \begin{equation*}
+      \begin{aligned}
+        &\flat: \BbbN \to \BbbN^*, \\
+        &\flat(x) \coloneqq \parens[\big]{ \pi_1(x), \ldots, \pi_{\len(x)}(x) }.
+      \end{aligned}
+    \end{equation*}
+  \end{thmenum}
+\end{definition}
+\begin{comments}
+\item This encoding scheme is implemented in \cite{notebook:code} as
+  \begin{CodeRefDisplay}
+    \GetCodeRef{def:arithmetic_encoding_of_lists}
+  \end{CodeRefDisplay}
+\end{comments}
+
+\begin{proposition}\label{thm:arithmetic_encoding_concatenation_associative}
+  Concatenation of lists of natural numbers, encoded as per \cref{def:arithmetic_encoding_of_lists}, is compatible with the concatenation operation for their encodings:
+  \begin{equation*}
+    \sharp(x_1, \ldots, x_n, y_1, \ldots, x_m) = \sharp(x_1, \ldots, x_n) \ast \sharp(y_1, \ldots, y_m).
+  \end{equation*}
+\end{proposition}
+\begin{proof}
+  Straightforward induction on \( m \).
+\end{proof}
+
+\begin{proposition}\label{thm:arithmetic_encoding_primitive_recursive}
+  Most functions in \cref{def:arithmetic_encoding_of_lists} are \hyperref[def:mu_recursive_relation]{primitive recursive}. More precisely:
+  \begin{thmenum}
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/encoding} For every fixed \( n \), the restriction of \( \sharp \) to \( \BbbN^n \) is primitive recursive.
+
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/projection} Every projection \( \pi_k \) is primitive recursive.
+
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/length} The function \( \len \) is also primitive recursive.
+
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/characteristic} The characteristic function \( \chi_\BbbE \) for encoded lists is primitive recursive.
+
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/concatenation} Concatenation of encoded lists is primitive recursive.
+  \end{thmenum}
+\end{proposition}
+\begin{comments}
+  \item The decoding function cannot be primitive recursive because its range does not consist of natural numbers.
+\end{comments}
+\begin{proof}
+  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/encoding} For a fixed \( n \), consider the encoding function
+  \begin{equation*}
+    \sharp(x_1, \ldots, x_n) = \prod_{k=1}^n p_k^{x_k + 1}.
+  \end{equation*}
+
+  For every \( k \), the expression \( p_k^{x_k + 1} \) raises a constant \( p_k \) to the successor of \( x_k \). Both constant functions and the successor function are initial, while exponentiation is primitive recursive by \cref{thm:pa_operations_are_primitive_recursive}, so \( p_k^{x_k + 1} \) is primitive recursive as a function of \( x_k \).
+
+  Then \( \sharp(x_1, \ldots, x_n) \) is also primitive recursive as the composition of \( n - 1 \) binary multiplications of primitive recursive functions.
+
+  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/projection} For a fixed \( k \), consider the projection
+  \begin{equation*}
+    \pi_k(x) = \min\set{ y \in \BbbN \given p_k^{y+1} \T{does not divide} x }.
+  \end{equation*}
+
+  We can rewrite it via \hyperref[def:bounded_minimization]{bounded minimization} as
+  \begin{equation*}
+    \pi_k(x) = \oline{\mu} g(x, x, \anon*),
+  \end{equation*}
+  where
+  \begin{equation*}
+    g(x, b, y) \coloneqq \chi_\mid(p_k^{y + 1}, x).
+  \end{equation*}
+
+  Here \( p_k^{y + 1} \) is, as in the previous proof, primitive recursive as a function of \( y \), while \( \chi_\mid \) is the characteristic function of divisibility, which we have shown in \cref{thm:divisibility_is_primitive_recursive} to be primitive recursive. Minimizing \( g \) on \( y \) gives the least value of \( y < b \) for which \( g(x, b, y) \) is zero, which happens when \( p_k^{y + 1} \) does not divide \( x \).
+
+  Since a divisor of \( x \) cannot exceed \( x \), it is suitable as an upper bound for the minimization.
+
+  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/length} Now consider the length function
+  \begin{equation*}
+    \len(x) = \min\set{ k \in \BbbN \given p_{k+1} \T{does not divide} x }.
+  \end{equation*}
+
+  We can also rewrite \( \len \) via bounded minimization as
+  \begin{equation*}
+    \len(x) = \oline{\mu} g(x, x, \anon*),
+  \end{equation*}
+  where
+  \begin{equation*}
+    g(x, b, k) \coloneqq \chi_\mid(p_{k+1}, x).
+  \end{equation*}
+
+  Unlike in the previous cases, here we regard \( p_{k+1} \) as a function of \( k \). We have shown in \cref{thm:prime_sequence_is_primitive_recursive} that the zero-based prime sequence is primitive recursive, so the one-based prime sequence with a shifted index \( p_{k+1} \) is also primitive recursive as a function of \( k = 0, 1, \ldots \).
+
+  Furthermore, a divisor of \( x \) cannot exceed \( x \), so it is suitable as an upper bound for its prime divisors.
+
+  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/characteristic} Consider the characteristic function
+  \begin{equation*}
+    \chi_\BbbE(x) = f(x, \len(x)),
+  \end{equation*}
+  where
+  \begin{equation*}
+    f(x, n) \coloneqq \prod_{k=1}^n \sgn\parens[\big]{ (1 \dotminus \chi_\mid(p_k, x)) + \chi_\leq(k, \len(x)) }.
+  \end{equation*}
+
+  We can define \( f(x, n) \) via primitive recursion:
+  \begin{equation*}
+    f(x, n) = \begin{cases}
+      1,                                                                      &n = 0, \\
+      f(x, n - 1) \cdot (1 \dotminus \chi_\mid(p_n, x)) + \chi_\leq(n, \len(x)), &n > 0.
+    \end{cases}
+  \end{equation*}
+
+  Both the base function and the inductive functions are primitive recursive; hence, so are \( f \) and \( \chi_\BbbE \).
+
+  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/concatenation} Finally, consider the concatenation operation
+  \begin{equation*}
+    x \ast y = x \cdot f(x, y, n),
+  \end{equation*}
+  where
+  \begin{equation*}
+    f(x, y, n) \coloneqq \prod_{k=1}^n p_{\len(x) + k}^{\pi_k(y) + 1}.
+  \end{equation*}
+
+  We can rewrite \( f \) via primitive recursion as
+  \begin{equation*}
+    f(x, y, n) = \begin{cases}
+      1,                                                   &n = 0, \\
+      f(x, y, n - 1) \cdot p_{\len(x) + n}^{\pi_n(y) + 1}, &n > 0.
+    \end{cases}
+  \end{equation*}
+
+  Based on the previous proofs, we can conclude that \( p_{\len(x) + n}^{\pi_n(y) + 1} \) is primitive recursive as a function of \( x \), \( y \) and \( n \). Therefore, \( f \) and \( {\ast} \) are also primitive recursive.
+\end{proof}

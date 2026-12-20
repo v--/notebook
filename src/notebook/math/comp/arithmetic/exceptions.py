@@ -7,3 +7,11 @@ class RecursiveFunctionError(ComputabilityError):
 
 class RecursiveFunctionVariableError(RecursiveFunctionError, ValueError):
     pass
+
+
+class ArithmeticEncodingError(RecursiveFunctionError):
+    pass
+
+
+class ArithmeticEncodingKeyError(ArithmeticEncodingError, KeyError):
+    pass
