@@ -82,7 +82,7 @@ def int_divmod(n: int, m: int) -> DivMod:
 
 
 def divides(m: int, n: int) -> bool:
-    return rem(n, m) == 0
+    return m == 0 or rem(n, m) == 0
 
 
 def is_even(n: int) -> bool:

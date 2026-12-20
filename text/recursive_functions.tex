@@ -441,7 +441,7 @@
     \quot'(x, y) = \oline{\mu} \quot_4(x, y, x + 1, \anon*).
   \end{equation}
 
-  In the degenerate case \( y = 0 \), this gives the error value \( \quot'(x, 0) = x \). Otherwise,
+  In the degenerate case \( y = 0 \), this gives the error value \( \quot'(x, 0) = x + 1 \). Otherwise,
   \begin{equation*}
     \oline{\mu} \quot_4(x, y, x + 1, \anon*)
     =
@@ -452,13 +452,13 @@
   \begin{equation*}
     \quot'(x, y) = \begin{cases}
       \quot(x, y), &y > 0, \\
-      x,           &y = 0.
+      x + 1,       &y = 0.
     \end{cases}
   \end{equation*}
 
   By construction, the modified quotient \( \quot'(x, y) \) is primitive recursive. Then so is the modified remainder
   \begin{equation*}
-    \rem'(x, y) = x \dotminus \quot'(x, y)
+    \rem'(x, y) = \sgn(y) \cdot x \dotminus y \cdot \quot'(x, y)
   \end{equation*}
   for which
   \begin{equation*}
@@ -696,23 +696,6 @@
   \end{equation*}
 \end{proof}
 
-\begin{corollary}\label{thm:divisibility_is_primitive_recursive}\mcite[prop. 4.2.13]{Hinman2005Logic}
-  \hyperref[def:semiring_divisibility]{Divisibility} on natural numbers is \hyperref[def:mu_recursive_relation]{primitive recursive}.
-\end{corollary}
-\begin{proof}
-  The nonzero natural number \( x \) divides \( y \) if \( \rem(y, x) = 0 \). When \( x > 0 \), the modified remainder \( \rem'(y, x) \) discussed in \eqref{eq:ex:division_is_primitive_recursive/quot_modified} coincides with \( \rem(y, x) \).
-
-  Then the following is a characteristic function of divisibility:
-  \begin{equation*}
-    d(x, y) \coloneqq \begin{cases}
-      0,                             &x = 0, \\
-      1 \dotminus \sgn(\rem'(y, x)), &x > 0.
-    \end{cases}
-  \end{equation*}
-
-  This definition is an instance of primitive recursion on \( x \), although with a recursive case that does not make use of the previous states. Alternatively, \cref{thm:case_by_case_recursive_function} also implies that \( d \) is primitive recursive.
-\end{proof}
-
 \begin{definition}\label{def:mu_recursive_set}\mimprovised
   We say that a set \( A \) of natural numbers is \( \mu \)-\term{recursive} (resp. \term[ru=примитивно рекурсивное множество (\cite[44]{Мальцев1970АлгебраическиеСистемы})]{primitive recursive}) if its \hyperref[def:subset_characteristic_function]{characteristic function} \( \chi_A \) is \hyperref[def:mu_recursive_function]{\( \mu \)-recursive} (resp. \hyperref[def:primitive_recursive_function]{primitive recursive}).
 \end{definition}
@@ -741,6 +724,18 @@
   \end{equation*}
 
   \Cref{thm:case_by_case_recursive_function} implies that \( f \) is recursive, so its image \( f[\BbbN] = A \) is a recursively enumerable set.
+\end{proof}
+
+\begin{proposition}\label{thm:divisibility_is_primitive_recursive}\mcite[prop. 4.2.13]{Hinman2005Logic}
+  \hyperref[def:semiring_divisibility]{Divisibility} on natural numbers is \hyperref[def:mu_recursive_relation]{primitive recursive}.
+\end{proposition}
+\begin{proof}
+  The nonzero natural number \( x \) divides \( y \) if \( \rem(y, x) = 0 \). When \( x > 0 \), the modified remainder \( \rem'(y, x) \) discussed in \eqref{eq:ex:division_is_primitive_recursive/quot_modified} coincides with \( \rem(y, x) \). Furthermore, since every number \( y \) divides \( x = 0 \), for the sake of defining divisibility, \( \rem'(y, 0) \) should be \( 0 \) (which it is).
+
+  Then the following is a characteristic function of divisibility:
+  \begin{equation*}
+    d(x, y) \coloneqq 1 \dotminus \sgn(\rem'(y, x)).
+  \end{equation*}
 \end{proof}
 
 \begin{proposition}\label{thm:prime_numbers_are_primitive_recursive}
@@ -788,7 +783,7 @@
   It remains to define the sequence \( \seq{ p_k }_{k=0}^\infty \) by induction:
   \begin{equation*}
     p_k \coloneqq \begin{cases}
-      2,                                        &k = 0, \\
+      2,                                            &k = 0, \\
       \oline{\mu} g(p_{k-1}, p_{k-1}! + 2, \anon*), &k > 0.
     \end{cases}
   \end{equation*}
