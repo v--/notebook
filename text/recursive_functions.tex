@@ -25,9 +25,9 @@
 
     \thmitem{def:initial_recursive_functions/recursion} Whenever \( h: \BbbN^{n+2} \to \BbbN \) and \( g: \BbbN^n \to \BbbN \) are primitive recursive, so is
     \begin{equation*}
-      f(x_1, \ldots, x_n, x_{n+1}) \coloneqq \begin{cases}
-        g(x_1, \ldots, x_n),                                           &x_{n+1} = 0, \\
-        h\parens[\big]{ x_1, \ldots, x_n, y, f(x_1, \ldots, x_n, y) }, &x_{n+1} = y + 1.
+      f(x_1, \ldots, x_n, y) \coloneqq \begin{cases}
+        g(x_1, \ldots, x_n),                                           &y = 0, \\
+        h\parens[\big]{ x_1, \ldots, x_n, z, f(x_1, \ldots, x_n, z) }, &y = z + 1.
       \end{cases}
     \end{equation*}
 
@@ -46,7 +46,7 @@
 
     \item \Fullref{alg:pa_term_to_primitive_recursive_function} shows that all \hyperref[def:fol_term]{first-order terms} of \hyperref[def:peano_arithmetic]{Peano arithmetic} are primitive recursive.
 
-    \item \Fullref{thm:polynomial_is_primitive_recursive} shows that all \hyperref[def:polynomial_algebra]{polynomials} over the natural numbers are primitive recursive.
+    \item \Cref{thm:polynomial_is_primitive_recursive} shows that all \hyperref[def:polynomial_algebra]{polynomials} over the natural numbers are primitive recursive.
   \end{itemize}
 
   Primitive recursive functions generalize to general recursive functions, which we define in \cref{def:mu_recursive_function}.
@@ -306,28 +306,23 @@
 
   First, for any function \( g: \BbbN^{n+2} \to \BbbN \), let
   \begin{equation*}
-    \oline{\Mu} g(x_1, \ldots, x_{n+1}, \anon*) \coloneqq \set{ y < x_{n+1} \given g(x_1, \ldots, x_{n+1}, y) = 0 }.
+    \oline{\Mu}_g(x_1, \ldots, x_n, b) \coloneqq \set{ y < b \given g(x_1, \ldots, b, y) = 0 }.
   \end{equation*}
 
   This auxiliary operator gives us the set we should minimize over. The minimization operator itself is then straightforward:
   \begin{equation*}
-    \oline{\mu} g(x_1, \ldots, x_{n+1}, \anon*) \coloneqq \begin{cases}
-      \min\oline{\Mu} g(x_1, \ldots, x_{n+1}, \anon*), &\oline{\Mu}(x_1, \ldots, x_{n+1}, \anon*) \neq \varnothing, \\
-      x_{n+1},                                         &\T{otherwise.}
+    \oline{\mu}_g(x_1, \ldots, x_n, b) \coloneqq \begin{cases}
+      \min\oline{\Mu}_g(x_1, \ldots, x_n, b), &\oline{\Mu}_g (x_1, \ldots, x_n, b) \neq \varnothing, \\
+      b,                                      &\T{otherwise.}
     \end{cases}
-  \end{equation*}
-
-  We can regard \( \oline{\mu} \) as an implicit \hyperref[con:variable_binding]{variable binder} for the last variable. The result of applying \( \oline{\mu} \) is a function of \( n + 1 \) variables:
-  \begin{equation*}
-    f(x_1, \ldots, x_{n+1}) \coloneqq \oline{\mu} g(x_1, \ldots, x_{n+1}, \anon*).
   \end{equation*}
 \end{definition}
 \begin{comments}
   \item We show in \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization} that \hyperref[def:primitive_recursive_function]{primitive recursive functions} are closed under bounded minimization.
 
-  Leaving \( \oline{\mu} g(x_1, \ldots, x_{n+1}, \anon*) \) \hyperref[con:undefinedness]{undefined} when the set \( \oline{\Mu} g(x_1, \ldots, x_{n+1}, \anon*) \) is empty precludes this because the result may no longer be a total function.
+  Leaving \( \oline{\mu}_g(x_1, \ldots, x_n, b) \) \hyperref[con:undefinedness]{undefined} when the set \( \oline{\Mu}_g(x_1, \ldots, x_n, b) \) is empty precludes this because the result may no longer be a total function.
 
-  Instead, we have used \( x_{n+1} \) as an \hyperref[con:description_operator/iota/error]{\enquote{error value}} for \( \oline{\mu} \) because \( x_{n+1} \) is outside the expected range of \( \oline{\mu} \), and also because it helps us in the proof of \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization}.
+  Instead, we have used the bound \( b \) as an \hyperref[con:description_operator/iota/error]{\enquote{error value}} for \( \oline{\mu} \) because \( b \) is outside the expected range of \( \oline{\mu} \), and also because it helps us in the proof of \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization}.
 
   This is the approach used in \cite[def. 2.4.14]{Hinman2005Logic} and \cite[135]{ШеньВерещагин2017ВычислимыеФункции}. Another approach is to use \( 0 \) as an error value, as in \cite[75]{Hermes1965Computability}.
 \end{comments}
@@ -338,71 +333,71 @@
 \begin{proof}
   Suppose that \( g: \BbbN^{n+2} \to \BbbN \) is primitive recursive and consider
   \begin{equation*}
-    f(x_1, \ldots, x_{n+1}) \coloneqq \oline{\mu} g(x_1, \ldots, x_{n+1}, \anon*).
+    f(x_1, \ldots, x_n, b) \coloneqq \oline{\mu}_g(x_1, \ldots, x_n, b).
   \end{equation*}
 
   If \( n = 0 \), then \( f \) is simply a constant function and there is nothing to prove. Otherwise, consider the function
   \begin{equation*}
-    h(x_1, \ldots, x_n, m, k) \coloneqq \begin{cases}
-      0,                                                                                                          &k = 0, \\
-      h(x_1, \ldots, m, k - 1) + \sgn\parens[\big]{ g\parens[\big]{ x_1, \ldots, m, h(x_1, \ldots, m, k - 1) } }, &k > 0.
+    h(x_1, \ldots, x_n, b, m) \coloneqq \begin{cases}
+      0,                                                                                                          &m = 0, \\
+      h(x_1, \ldots, b, m - 1) + \sgn\parens[\big]{ g\parens[\big]{ x_1, \ldots, b, h(x_1, \ldots, b, k - 1) } }, &m > 0.
     \end{cases}
   \end{equation*}
 
-  We will use induction on \( m \) to show that
+  We will use induction on \( b \) to show that
   \begin{equation*}
-    g(x_1, \ldots, x_n, m) = h(x_1, \ldots, x_n, m, m).
+    g(x_1, \ldots, x_n, b) = h(x_1, \ldots, x_n, b, b).
   \end{equation*}
 
   \begin{itemize}
-    \item When \( m = 0 \), the set \( \oline{\Mu} g(x_1, \ldots, x_n, 0, \anon*) \) is empty, so
+    \item When \( b = 0 \), the set \( \oline{\Mu}_g(x_1, \ldots, x_n, 0) \) is empty, so
     \begin{equation*}
-      \oline{\mu} g(x_1, \ldots, x_n, 0, \anon*) = 0.
+      \oline{\mu}_g(x_1, \ldots, x_n, 0) = 0.
     \end{equation*}
 
     For \( h \), we fall into the base case:
     \begin{equation*}
-      h(x_1, \ldots, x_{n+1}, 0, 0) = 0.
+      h(x_1, \ldots, x_n, 0, 0) = 0.
     \end{equation*}
 
-    \item Suppose that the inductive hypothesis holds for \( m - 1 \). For fixed arguments \( x_1, \ldots, x_n \), denote
+    \item Suppose that the inductive hypothesis holds for \( m - 1 \). For fixed arguments \( x_1, \ldots, x_n \), let
     \begin{equation*}
-      p \coloneqq \oline{\mu} g(x_1, \ldots, x_n, m, \anon*).
+      p \coloneqq \oline{\mu}_g(x_1, \ldots, x_n, b).
     \end{equation*}
 
-    By induction on \( k \leq p \), we can show that
+    By induction on \( m \leq p \), we can show that
     \begin{equation*}
-      h(x_1, \ldots, m, k) = k.
+      h(x_1, \ldots, b, m) = m.
     \end{equation*}
 
-    Indeed, the base case \( k = 0 \) is obvious and
+    Indeed, the base case \( m = 0 \) is obvious and
     \begin{equation*}
-      h(x_1, \ldots, m, k + 1) = \underbrace{h(x_1, \ldots, m, k)}_k + \sgn\parens[\big]{ \underbrace{g(x_1, \ldots, m, \smash{\overbrace{h(x_1, \ldots, m, k)}^k})}_{>0} } = k + 1.
+      h(x_1, \ldots, b, m + 1) = \underbrace{h(x_1, \ldots, b, m)}_m + \sgn\parens[\big]{ \underbrace{g(x_1, \ldots, b, \smash{\overbrace{h(x_1, \ldots, b, m)}^m})}_{>0} } = m + 1.
     \end{equation*}
 
     Therefore,
     \begin{equation*}
-      h(x_1, \ldots, x_N, m, p) = p = \oline{\mu} g(x_1, \ldots, x_n, m, \anon*).
+      h(x_1, \ldots, x_N, b, p) = p = \oline{\mu}_g(x_1, \ldots, x_n, b).
     \end{equation*}
 
-    If \( p = m \), the proof is complete --- we do not attain a minimum in this case. Otherwise, we have
+    If \( p = b \), the proof is complete --- we do not attain a minimum in this case. Otherwise, we have
     \begin{equation*}
-      g(x_1, \ldots, x_n, m, p) = 0.
+      g(x_1, \ldots, x_n, b, p) = 0.
     \end{equation*}
 
-    By induction on \( k \leq m - p \), we can show
+    By induction on \( k \leq b - p \), we can show
     \begin{equation*}
-      h(x_1, \ldots, m, p + k) = p.
+      h(x_1, \ldots, b, p + m) = p.
     \end{equation*}
 
-    Indeed, the base case \( k = 0 \) has already been shown, and
+    Indeed, the base case \( m = 0 \) has already been shown, and
     \begin{multline*}
-      h(x_1, \ldots, m, p + k + 1) = \\ = \underbrace{h(x_1, \ldots, m, p + k)}_p + \sgn\parens[\big]{ \underbrace{g(x_1, \ldots, m, \smash{\overbrace{h(x_1, \ldots, m, p + k)}^p})}_{=0} } = p.
+      h(x_1, \ldots, b, p + m + 1) = \\ = \underbrace{h(x_1, \ldots, b, p + m)}_p + \sgn\parens[\big]{ \underbrace{g(x_1, \ldots, b, \smash{\overbrace{h(x_1, \ldots, b, p + m)}^p})}_{=0} } = p.
     \end{multline*}
 
-    In particular, for \( k = m - p \), it follows that
+    In particular, for \( m = b - p \), it follows that
     \begin{equation*}
-      h(x_1, \ldots, x_n, m, m) = p = \oline{\mu} g(x_1, \ldots, x_n, m, \anon*).
+      h(x_1, \ldots, x_n, b, b) = p = \oline{\mu}_g(x_1, \ldots, x_n, b).
     \end{equation*}
   \end{itemize}
 \end{proof}
@@ -438,12 +433,12 @@
 
   We claim that the ordinary quotient function can be obtained from \( \quot_4 \) via \hyperref[def:bounded_minimization]{bounded minimization}; namely, let
   \begin{equation}\label{eq:ex:division_is_primitive_recursive/quot_modified}
-    \quot'(x, y) = \oline{\mu} \quot_4(x, y, x + 1, \anon*).
+    \quot'(x, y) = \oline{\mu} \quot_4(x, y, x + 1).
   \end{equation}
 
   In the degenerate case \( y = 0 \), this gives the error value \( \quot'(x, 0) = x + 1 \). Otherwise,
   \begin{equation*}
-    \oline{\mu} \quot_4(x, y, x + 1, \anon*)
+    \oline{\mu} \quot_4(x, y, x + 1)
     =
     \min\set{ z < x + 1 \given \underbrace{(x + 1) \dotminus y(z + 1) = 0}_{x + 1 \leq y(z + 1)} }.
   \end{equation*}
@@ -519,13 +514,13 @@
 
   We will now introduce a new operator \( \mu \) called \term[ru=оператор минимизации (\cite[140]{ШеньВерещагин2017ВычислимыеФункции}), en=bounded minimization (\cite[295]{Andrews2002Logic})]{unbounded minimization} or \term[en=unbounded search (\cite[def. 2.4.2]{Hinman2005Logic})]{unbounded search}. Similarly to how we defined an auxiliary operator \( \Mu_m \) for \( \mu_m \), for every \( g: \BbbN^{n+1} \to \BbbN \), we define
   \begin{equation*}
-    \Mu g(x_1, \ldots, x_n, \anon*) \coloneqq \set{ y \given g(x_1, \ldots, x_n, y) = 0 \T{and} g(x_1, \ldots, x_n, z) > 0 \T{for every} z < y }.
+    \Mu_g(x_1, \ldots, x_n) \coloneqq \set{ y \given g(x_1, \ldots, x_n, y) = 0 \T{and} g(x_1, \ldots, x_n, z) > 0 \T{for every} z < y }.
   \end{equation*}
 
-  The minimization operator differs from the bounded case in that we do not provide \hyperref[con:description_operator/iota/error]{\enquote{error values}} for when \( \Mu g(x_1, \ldots, x_n, \anon*) \) is empty:
+  The minimization operator differs from the bounded case in that we do not provide \hyperref[con:description_operator/iota/error]{\enquote{error values}} for when \( \Mu_g(x_1, \ldots, x_n) \) is empty:
   \begin{equation*}
-    \mu g(x_1, \ldots, x_n, \anon*) \coloneqq \begin{cases}
-      \min\Mu_m g(x_1, \ldots, x_n, \anon*), &\Mu g(x_1, \ldots, x_n, \anon*) \neq \varnothing, \\
+    \mu_g(x_1, \ldots, x_n) \coloneqq \begin{cases}
+      \min\Mu_m g(x_1, \ldots, x_n), &\Mu_g(x_1, \ldots, x_n) \neq \varnothing, \\
       \T{undefined},                         &\T{otherwise.}
     \end{cases}
   \end{equation*}
@@ -535,7 +530,7 @@
   Of special importance is the subset \( \op*{Rec} \) of \( \op*{PRec} \) whose members are \hyperref[def:partial_function]{total functions}. We call the functions in \( \op*{Rec} \) \term[en=\( \mu \)-recursive function (\cite[89]{Hermes1965Computability})]{\( \mu \)-recursive}, \term[ru=общерекурсивная (функция) (\cite[141]{ШеньВерещагин2017ВычислимыеФункции}), en=general recursive (function) (\cite[274]{Kleene1971Metamathematics})]{general recursive} or simply \term[en=recursive function (\cite[def. 4.2.5]{Hinman2005Logic})]{recursive}.
 \end{definition}
 \begin{comments}
-  \item Unlike for bounded minimization, we prefer to leave \( \mu g(x_1, \ldots, x_n, \anon*) \) undefined in case \( \Mu g(x_1, \ldots, x_n, \anon*) \) is empty. This is the approach used in
+  \item Unlike for bounded minimization, we prefer to leave \( \mu_g(x_1, \ldots, x_n) \) undefined in case \( \Mu_g(x_1, \ldots, x_n) \) is empty. This is the approach used in
   \cite[\S 63]{Kleene1971Metamathematics},
   \cite[279]{Andrews2002Logic},
   \cite[232]{Savage2008ModelsOfComputation} and
@@ -662,7 +657,7 @@
   \end{align*}
 \end{proof}
 
-\begin{proposition}\label{thm:mu_recursive_inequalities}\mcite[prop. 4.2.13]{Hinman2005Logic}
+\begin{proposition}\label{thm:inequalities_are_primitive_recursive}\mcite[prop. 4.2.13]{Hinman2005Logic}
   All inequality relations on natural numbers are \hyperref[def:mu_recursive_relation]{primitive recursive}.
 \end{proposition}
 \begin{proof}
@@ -673,11 +668,11 @@
   \end{align*}
 \end{proof}
 
-\begin{corollary}\label{thm:mu_recursive_equality}\mcite[prop. 4.2.13]{Hinman2005Logic}
+\begin{corollary}\label{thm:equality_is_primitive_recursive}\mcite[prop. 4.2.13]{Hinman2005Logic}
   Equality on natural numbers is \hyperref[def:mu_recursive_relation]{primitive recursive}.
 \end{corollary}
 \begin{proof}
-  \Cref{thm:mu_recursive_inequalities} implies that \( {\leq} \) and \( {\geq} \) are primitive recursive. Then \cref{thm:mu_recursive_relation_operations} implies that their intersection \( {=} \) is also primitive recursive.
+  \Cref{thm:inequalities_are_primitive_recursive} implies that \( {\leq} \) and \( {\geq} \) are primitive recursive. Then \cref{thm:mu_recursive_relation_operations} implies that their intersection \( {=} \) is also primitive recursive.
 \end{proof}
 
 \begin{proposition}\label{thm:case_by_case_recursive_function}\mcite[prop. 4.2.17]{Hinman2005Logic}
@@ -697,7 +692,7 @@
 \end{proof}
 
 \begin{definition}\label{def:mu_recursive_set}\mimprovised
-  We say that a set \( A \) of natural numbers is \( \mu \)-\term{recursive} (resp. \term[ru=примитивно рекурсивное множество (\cite[44]{Мальцев1970АлгебраическиеСистемы})]{primitive recursive}) if its \hyperref[def:subset_characteristic_function]{characteristic function} \( \chi_A \) is \hyperref[def:mu_recursive_function]{\( \mu \)-recursive} (resp. \hyperref[def:primitive_recursive_function]{primitive recursive}).
+  We say that a set \( A \) of natural numbers is \term[ru=примитивно рекурсивное множество (\cite[44]{Мальцев1970АлгебраическиеСистемы})]{primitive recursive} (resp. \( \mu \)-\term{recursive}) if its \hyperref[def:subset_characteristic_function]{characteristic function} \( \chi_A \) is \hyperref[def:primitive_recursive_function]{primitive recursive} (resp. \hyperref[def:mu_recursive_function]{\( \mu \)-recursive}).
 \end{definition}
 \begin{comments}
   \item The \( \mu \)-recursive sets are equivalent to \hyperref[def:computable_set]{computable sets} --- see \cref{thm:recursive_set_iff_computable}.
@@ -760,7 +755,7 @@
   \end{equation*}
   so that \( \sigma_0'(n) = s(n, n) \).
 
-  Let \( \chi_= \) is the characteristic function of equality. We have shown that it is primitive recursive in \cref{thm:mu_recursive_equality}. With it, we can construct a primitive recursive characteristic function for prime numbers:
+  Let \( \chi_= \) is the characteristic function of equality. We have shown that it is primitive recursive in \cref{thm:equality_is_primitive_recursive}. With it, we can construct a primitive recursive characteristic function for prime numbers:
   \begin{equation*}
     p(n) \coloneqq \chi_=(\sigma_0'(n), 2).
   \end{equation*}
@@ -777,14 +772,14 @@
 
   We can use \hyperref[def:bounded_minimization]{bounded minimization} on \( n \) to obtain the smallest prime between \( a \) and \( b \), if there is one:
   \begin{equation*}
-    \oline{\mu} g(a, b, \anon*) = \min\set{ n < b \given 1 \dotminus \chi_<(a, n) \cdot q(n) = 0 } = \min\set{ n \given a < n < b \T{and} n \T{is prime} }.
+    \oline{\mu}_g(a, b) = \min\set{ n < b \given 1 \dotminus \chi_<(a, n) \cdot q(n) = 0 } = \min\set{ n \given a < n < b \T{and} n \T{is prime} }.
   \end{equation*}
 
   It remains to define the prime sequence by induction:
   \begin{equation*}
     p(k) \coloneqq \begin{cases}
       2,                                          &k = 0, \\
-      \oline{\mu} g(p(k-1), p(k-1)! + 2, \anon*), &k > 0.
+      \oline{\mu}_g(p(k-1), p(k-1)! + 2), &k > 0.
     \end{cases}
   \end{equation*}
 

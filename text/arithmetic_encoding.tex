@@ -1,6 +1,6 @@
 \section{Arithmetic encoding}\label{sec:arithmetic_encoding}
 
-\paragraph{Encoding of lists}
+\paragraph{Prime-based encoding of lists}
 
 \begin{definition}\label{def:arithmetic_encoding_of_lists}\mimprovised
   \Fullref{thm:fundamental_theorem_of_arithmetic} hints at encoding \hyperref[def:ordered_tuple]{lists} if natural numbers into a product of prime powers.
@@ -25,27 +25,27 @@
     \begin{equation*}
       \begin{aligned}
         &\pi_k: \BbbN \to \BbbN, \\
-        &\pi_k(x) \coloneqq \min\set{ y \in \BbbN \given p_k^{y+1} \T{does not divide} x }.
+        &\pi_k(s) \coloneqq \min\set*{ y \in \BbbN \given* p_k^{y+1} \T{does not divide} s }.
       \end{aligned}
     \end{equation*}
 
-    This is technically the \hyperref[def:padic_valuation]{\( p_k \)-adic valuation} of \( x \).
+    This is technically the \hyperref[def:padic_valuation]{\( p_k \)-adic valuation} of \( s \).
 
     \thmitem{def:arithmetic_encoding_of_lists/length}\mcite[def. 4.2.26(i)]{Hinman2005Logic} To determine the length of a list encoded by a natural number, we can use
     \begin{equation*}
       \begin{aligned}
         &\len: \BbbN \to \BbbN, \\
-        &\len(x) \coloneqq \min\set{ k \in \BbbN \given p_{k+1} \T{does not divide} x }.
+        &\len(s) \coloneqq \min\set*{ i \in \BbbN \given* p_{i+1} \T{does not divide} s }.
       \end{aligned}
     \end{equation*}
 
-    This function is only concerned with the largest prime divisor, and thus it gives the length even for ill-formed encodings.
+    This function is only concerned with the largest prime divisor, and thus it gives the length even for ill-formed encodings. Note that, to reduce confusion, we use \( i \) for zero-based indexing of prime numbers and \( k \) for one-based indexing.
 
     \thmitem{def:arithmetic_encoding_of_lists/characteristic}\mcite[def. 4.2.26(ii)]{Hinman2005Logic} With the help of the length function, we can define a characteristic function for \( \BbbE \):
     \begin{equation*}
       \begin{aligned}
         &\chi_\BbbE: \BbbN \to \set{ 0, 1 }, \\
-        &\chi_\BbbE(x) \coloneqq \prod_{k=1}^{\len(x)} \sgn\parens[\big]{ \underbrace{(1 \dotminus \chi_\mid(p_k, x)) + \chi_\leq(k, \len(x))}_{p_k \mid x \T*{implies} k \leq \len(x)} }.
+        &\chi_\BbbE(s) \coloneqq \prod_{k=1}^{\len(s)} \sgn\parens[\big]{ \underbrace{(1 \dotminus \chi_\mid(p_k, s)) + \chi_\leq(k, \len(s))}_{p_k \mid s \T*{implies} k \leq \len(s)} }.
       \end{aligned}
     \end{equation*}
 
@@ -53,7 +53,7 @@
     \begin{equation*}
       \begin{aligned}
         &\ast: \BbbN^2 \to \BbbN, \\
-        &x \ast y \coloneqq x \cdot \prod_{k=1}^{\mathclap{\len(y)}} p_{\len(x) + k}^{\pi_k(y) + 1}.
+        &s \ast t \coloneqq s \cdot \prod_{k=1}^{\mathclap{\len(t)}} p_{\len(s) + k}^{\pi_k(t) + 1}.
       \end{aligned}
     \end{equation*}
 
@@ -61,7 +61,7 @@
     \begin{equation*}
       \begin{aligned}
         &\flat: \BbbN \to \BbbN^*, \\
-        &\flat(x) \coloneqq \parens[\big]{ \pi_1(x), \ldots, \pi_{\len(x)}(x) }.
+        &\flat(s) \coloneqq \parens[\big]{ \pi_1(s), \ldots, \pi_{\len(s)}(s) }.
       \end{aligned}
     \end{equation*}
   \end{thmenum}
@@ -73,14 +73,40 @@
   \end{CodeRefDisplay}
 \end{comments}
 
-\begin{proposition}\label{thm:arithmetic_encoding_concatenation_associative}
-  Concatenation of lists of natural numbers, encoded as per \cref{def:arithmetic_encoding_of_lists}, is compatible with the concatenation operation for their encodings:
-  \begin{equation*}
-    \sharp(x_1, \ldots, x_n, y_1, \ldots, x_m) = \sharp(x_1, \ldots, x_n) \ast \sharp(y_1, \ldots, y_m).
-  \end{equation*}
+\begin{proposition}\label{thm:def:arithmetic_encoding_of_lists}
+  The prime-based encoding of lists from \cref{def:arithmetic_encoding_of_lists} has the following basic properties:
+  \begin{thmenum}
+    \thmitem{thm:def:arithmetic_encoding_of_lists/compatibility} For any list \( x_1, \ldots, x_n \) of natural numbers and any \( k = 1, \ldots, n \), we have
+    \begin{equation*}
+      \pi_k(\sharp(x_1, \ldots, x_n)) = x_k.
+    \end{equation*}
+
+    \thmitem{thm:def:arithmetic_encoding_of_lists/extensionality} The encoding satisfies a variant of \cref{thm:indexed_family_extensionality}:
+    \begin{equation*}
+      s = t \T{if and only if} \pi_k(s) = \pi_k(t) \T{for every index} k > 0.
+    \end{equation*}
+
+    \thmitem{thm:def:arithmetic_encoding_of_lists/concatenation_associative} Concatenation is associative:
+    \begin{equation*}
+      \sharp(x_1, \ldots, x_n, y_1, \ldots, x_m) = \sharp(x_1, \ldots, x_n) \ast \sharp(y_1, \ldots, y_m).
+    \end{equation*}
+  \end{thmenum}
 \end{proposition}
 \begin{proof}
-  Straightforward induction on \( m \).
+  \SubProofOf{thm:def:arithmetic_encoding_of_lists/compatibility}
+  \begin{equation*}
+    \pi_k(\sharp(x_1, \ldots, x_n)) = \min\set*{ y \in \BbbN \given* p_k^{y+1} \T{does not divide} \prod_{k=1}^n p_k^{x_k + 1} } = x_k.
+  \end{equation*}
+
+  \SubProofOf{thm:def:arithmetic_encoding_of_lists/extensionality} \Fullref{thm:fundamental_theorem_of_arithmetic} implies that
+  \begin{align*}
+    s = \prod_{k=1}^\infty \underbrace{v_{p_k}(s)}_{\pi_k(s)}
+    &&
+    t = \prod_{k=1}^\infty \pi_k(t),
+  \end{align*}
+  where only finitely many multiplicands are different from \( 1 \).
+
+  \SubProofOf{thm:def:arithmetic_encoding_of_lists/concatenation_associative} Straightforward induction on \( m \).
 \end{proof}
 
 \begin{proposition}\label{thm:arithmetic_encoding_primitive_recursive}
@@ -88,7 +114,7 @@
   \begin{thmenum}
     \thmitem{thm:arithmetic_encoding_primitive_recursive/encoding} For every fixed \( n \), the restriction of \( \sharp \) to \( \BbbN^n \) is primitive recursive.
 
-    \thmitem{thm:arithmetic_encoding_primitive_recursive/projection} Every projection \( \pi_k \) is primitive recursive.
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/projection} The binary function \( (i, x) \mapsto \pi_{i+1}(x) \) is primitive recursive.
 
     \thmitem{thm:arithmetic_encoding_primitive_recursive/length} The function \( \len \) is also primitive recursive.
 
@@ -110,56 +136,60 @@
 
   Then \( \sharp(x_1, \ldots, x_n) \) is also primitive recursive as the composition of \( n - 1 \) binary multiplications of primitive recursive functions.
 
-  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/projection} For a fixed \( k \), consider the projection
+  \SubProofOf{thm:arithmetic_encoding_primitive_recursive/projection} Consider the generalized projection function
   \begin{equation*}
-    \pi_k(x) = \min\set{ y \in \BbbN \given p_k^{y+1} \T{does not divide} x }.
+    P(i, s) = \min\set{ y \in \BbbN \given p_{i+1}^{y+1} \T{does not divide} s }.
   \end{equation*}
 
   We can rewrite it via \hyperref[def:bounded_minimization]{bounded minimization} as
   \begin{equation*}
-    \pi_k(x) = \oline{\mu} g(x, x, \anon*),
+    P(i, s) = \oline{\mu}_g(i, s, s),
   \end{equation*}
   where
   \begin{equation*}
-    g(x, b, y) \coloneqq \chi_\mid(p_k^{y + 1}, x).
+    g(i, s, b, y) \coloneqq \chi_\mid(p_{i+1}^{y+1}, s).
   \end{equation*}
 
-  Here \( p_k^{y + 1} \) is, as in the previous proof, primitive recursive as a function of \( y \), while \( \chi_\mid \) is the characteristic function of divisibility, which we have shown in \cref{thm:divisibility_is_primitive_recursive} to be primitive recursive. Minimizing \( g \) on \( y \) gives the least value of \( y < b \) for which \( g(x, b, y) \) is zero, which happens when \( p_k^{y + 1} \) does not divide \( x \).
+  Unlike in the previous cases, here we regard \( p_{i+1} \) as a function of \( i \). We have shown in \cref{thm:prime_sequence_is_primitive_recursive} that the zero-based prime sequence is primitive recursive, and hence so the shifted one-based prime sequence. Then \( p_{i+1}^{y+1} \) is a primitive recursive function of \( i \) and \( y \).
 
-  Since a divisor of \( x \) cannot exceed \( x \), it is suitable as an upper bound for the minimization.
+  Furthermore, \( \chi_\mid \) is the characteristic function of divisibility, which we have shown in \cref{thm:divisibility_is_primitive_recursive} to be primitive recursive. Thus, \( g \) is primitive recursive as a composition of primitive recursive functions.
+
+  Minimizing \( g \) on \( y \) gives the least value of \( y < b \) for which \( g(i, s, b, y) \) is zero, which happens when \( p_{i+1}^{y+1} \) does not divide \( s \).
+
+  Since a divisor of \( s \) cannot exceed \( s \), it is suitable as an upper bound for the minimization.
 
   \SubProofOf{thm:arithmetic_encoding_primitive_recursive/length} Now consider the length function
   \begin{equation*}
-    \len(x) = \min\set{ k \in \BbbN \given p_{k+1} \T{does not divide} x }.
+    \len(s) = \min\set{ i \in \BbbN \given p_{i+1} \T{does not divide} s }.
   \end{equation*}
 
-  We can also rewrite \( \len \) via bounded minimization as
+  Similarly to the previous case, we rewrite \( \len \) via bounded minimization as
   \begin{equation*}
-    \len(x) = \oline{\mu} g(x, x, \anon*),
+    \len(s) = \oline{\mu}_g(s, s),
   \end{equation*}
   where
   \begin{equation*}
-    g(x, b, k) \coloneqq \chi_\mid(p_{k+1}, x).
+    g(s, b, i) \coloneqq \chi_\mid(p_{i+1}, s).
   \end{equation*}
 
-  Unlike in the previous cases, here we regard \( p_{k+1} \) as a function of \( k \). We have shown in \cref{thm:prime_sequence_is_primitive_recursive} that the zero-based prime sequence is primitive recursive, so the one-based prime sequence with a shifted index \( p_{k+1} \) is also primitive recursive as a function of \( k = 0, 1, \ldots \).
+  A divisor of \( s \) cannot exceed \( s \), so it is suitable as an upper bound for its prime divisors.
 
-  Furthermore, a divisor of \( x \) cannot exceed \( x \), so it is suitable as an upper bound for its prime divisors.
+  As in the previous case, \( g \) is primitive recursive, and thus so is \( \len \).
 
   \SubProofOf{thm:arithmetic_encoding_primitive_recursive/characteristic} Consider the characteristic function
   \begin{equation*}
-    \chi_\BbbE(x) = f(x, \len(x)),
+    \chi_\BbbE(s) = f(s, \len(s)),
   \end{equation*}
   where
   \begin{equation*}
-    f(x, n) \coloneqq \prod_{k=1}^n \sgn\parens[\big]{ (1 \dotminus \chi_\mid(p_k, x)) + \chi_\leq(k, \len(x)) }.
+    f(s, n) \coloneqq \prod_{k=1}^n \sgn\parens[\big]{ (1 \dotminus \chi_\mid(p_k, s)) + \chi_\leq(k, \len(s)) }.
   \end{equation*}
 
-  We can define \( f(x, n) \) via primitive recursion:
+  We can define \( f(s, n) \) via primitive recursion:
   \begin{equation*}
-    f(x, n) = \begin{cases}
-      1,                                                                      &n = 0, \\
-      f(x, n - 1) \cdot (1 \dotminus \chi_\mid(p_n, x)) + \chi_\leq(n, \len(x)), &n > 0.
+    f(s, n) = \begin{cases}
+      1,                                                                         &n = 0, \\
+      f(s, n - 1) \cdot (1 \dotminus \chi_\mid(p_n, s)) + \chi_\leq(n, \len(s)), &n > 0.
     \end{cases}
   \end{equation*}
 
@@ -167,20 +197,116 @@
 
   \SubProofOf{thm:arithmetic_encoding_primitive_recursive/concatenation} Finally, consider the concatenation operation
   \begin{equation*}
-    x \ast y = x \cdot f(x, y, n),
+    s \ast t = s \cdot f(s, t, n),
   \end{equation*}
   where
   \begin{equation*}
-    f(x, y, n) \coloneqq \prod_{k=1}^n p_{\len(x) + k}^{\pi_k(y) + 1}.
+    f(s, t, n) \coloneqq \prod_{k=1}^n p_{\len(s) + k}^{\pi_k(t) + 1}.
   \end{equation*}
 
   We can rewrite \( f \) via primitive recursion as
   \begin{equation*}
-    f(x, y, n) = \begin{cases}
+    f(s, t, n) = \begin{cases}
       1,                                                   &n = 0, \\
-      f(x, y, n - 1) \cdot p_{\len(x) + n}^{\pi_n(y) + 1}, &n > 0.
+      f(s, t, n - 1) \cdot p_{\len(s) + n}^{\pi_n(t) + 1}, &n > 0.
     \end{cases}
   \end{equation*}
 
-  Based on the previous proofs, we can conclude that \( p_{\len(x) + n}^{\pi_n(y) + 1} \) is primitive recursive as a function of \( x \), \( y \) and \( n \). Therefore, \( f \) and \( {\ast} \) are also primitive recursive.
+  Based on the previous proofs, we can conclude that \( p_{\len(s) + n}^{\pi_n(t) + 1} \) is primitive recursive as a function of \( s \), \( t \) and \( n \). Therefore, \( f \) and \( {\ast} \) are also primitive recursive.
+\end{proof}
+
+\begin{definition}\label{def:arithmetic_course_of_values}\mimprovised
+  Based on the encoding operator \( \sharp \) from \cref{def:arithmetic_encoding_of_lists/encoding}, for every function \( f: \BbbN^{n+1} \to \BbbN \), we define the function
+  \begin{equation*}
+    \sharp_f(x_1, \ldots, x_n, y) \coloneqq \sharp(f(x_1, \ldots, x_n, 0), \ldots, f(x_1, \ldots, x_n, y - 1)).
+  \end{equation*}
+
+  We call \( \sharp_f \) the \term{course-of-values encoding} of \( f \).
+\end{definition}
+\begin{comments}
+  \item The definition is based on \cite[def. 4.2.29]{Hinman2005Logic}, and the particular term is chosen because of \fullref{thm:course_of_values_recursion}.
+\end{comments}
+
+\begin{proposition}\label{thm:course_of_values_is_primitive_recursive}
+  If \( f: \BbbN^{n+1} \to \BbbN \) is \hyperref[def:primitive_recursive_function]{primitive recursive} (resp. \hyperref[def:mu_recursive_function]{\( \mu \)-recursive}), so is its \hyperref[def:arithmetic_course_of_values]{course-of-value} encoding \( \sharp_f \).
+\end{proposition}
+\begin{proof}
+  We can express \( \sharp_f \) via primitive recursion on the last variable:
+  \begin{equation*}
+    \sharp_f(x_1, \ldots, x_n, y) = \begin{cases}
+      1,                                                                         &y = 0, \\
+      \sharp_f(x_1, \ldots, x_n, y - 1) \ast \sharp(f(x_1, \ldots, x_n, y - 1)), &y > 0.
+    \end{cases}
+  \end{equation*}
+
+  At the first step, we take encoding \( \sharp() = 1 \) of the empty list. At step \( y \), we concatenate the list \( \sharp_f(x_1, \ldots, x_n, y - 1) \) from previous step with the singleton list for \( f(x_1, \ldots, x_n, y - 1) \).
+
+  We have shown in \cref{thm:arithmetic_encoding_primitive_recursive/concatenation} that concatenation is primitive recursive, and in \cref{thm:arithmetic_encoding_primitive_recursive/encoding} that the encoding function of every fixed arity is primitive recursive.
+
+  Therefore, if \( f \) is primitive recursive (resp. \( \mu \)-recursive), so is \( \sharp_f \).
+\end{proof}
+
+\begin{theorem}[Course-of-values recursion]\label{thm:course_of_values_recursion}\mcite[thm. 4.2.30]{Hinman2005Logic}
+  For any function \( g: \BbbN^{n+2} \to \BbbN \), there exists a unique function \( f: \BbbN^{n+1} \to \BbbN \) such that, for every \( y \), we have
+  \begin{equation}\label{eq:thm:course_of_values_recursion}
+    f(x_1, \ldots, x_n, y) = g(x_1, \ldots, x_n, y, \sharp_f(x_1, \ldots, x_n, y)).
+  \end{equation}
+
+  Furthermore, if \( g \) is \hyperref[def:primitive_recursive_function]{primitive recursive} (resp. \hyperref[def:mu_recursive_function]{\( \mu \)-recursive}), so is \( f \).
+\end{theorem}
+\begin{proof}
+  We define an auxiliary function \( h \) by primitive recursion, similarly to the recursion in the proof of \cref{thm:course_of_values_is_primitive_recursive}:
+  \begin{equation*}
+    h(x_1, \ldots, x_n, y) = \begin{cases}
+      1,                                                                                              &y = 0, \\
+      h(x_1, \ldots, x_n, y - 1) \ast \sharp(g(x_1, \ldots, x_n, y - 1, h(x_1, \ldots, x_n, y - 1))), &y > 0.
+    \end{cases}
+  \end{equation*}
+
+  By similar reasoning, if \( g \) is primitive recursive (resp. \( \mu \)-recursive), so is \( h \).
+
+  We can use \( h \) to define
+  \begin{equation*}
+    f(x_1, \ldots, x_n, y) \coloneqq \pi_y(h(x_1, \ldots, x_n, y + 1)).
+  \end{equation*}
+
+  Then \( h = \sharp_f \), and thus \( f \) satisfies \eqref{eq:thm:course_of_values_recursion}. Furthermore, since, by \cref{thm:arithmetic_encoding_primitive_recursive/projection} , \( \pi_y \) is primitive recursive, if \( g \) is primitive recursive (resp. \( \mu \)-recursive), so is \( f \).
+\end{proof}
+
+\begin{corollary}\label{thm:autonomous_recurrence_is_recursive}
+  If the function \( f: \BbbN^k \to \BbbN \) is \hyperref[def:primitive_recursive_function]{primitive recursive} (resp. \hyperref[def:mu_recursive_function]{\( \mu \)-recursive}), then every sequence satisfying the \hyperref[def:recurrence_relation/autonomous]{autonomous recurrence relation}
+  \begin{equation}\label{eq:thm:autonomous_recurrence_is_recursive}
+    X_{N+k} = f(X_{N+k-1}, \ldots, X_N)
+  \end{equation}
+  is also primitive recursive (resp. \( \mu \)-recursive) as a function on natural numbers.
+\end{corollary}
+\begin{proof}
+  Suppose that \( \seq{ x_n }_{n=0}^\infty \) satisfies \eqref{eq:thm:autonomous_recurrence_is_recursive}. Consider the helper function
+  \begin{equation*}
+    g(n, s) \coloneqq \begin{cases}
+      x_0,                           &n = 0, \\
+      \vdots                         &\vdots \\
+      x_{k-1},                       &n = k - 1, \\
+      f(\pi_k(s), \ldots, \pi_1(s)), &n \geq k.
+    \end{cases}
+  \end{equation*}
+
+  \Cref{thm:case_by_case_recursive_function} implies that \( g \) is primitive recursive (resp. \( \mu \)-recursive). \Fullref{thm:course_of_values_recursion} applied to \( g \) gives us a primitive recursive (resp. \( \mu \)-recursive) function \( p: \BbbN \to \BbbN \) such that
+  \begin{equation*}
+    p(n) = g(n, \sharp_p(n)) = \begin{cases}
+      x_0,                       &n = 0, \\
+      \vdots                     &\vdots \\
+      x_{k-1},                   &n = k - 1, \\
+      f(p(n-1), \ldots, p(n-k)), &n \geq k.
+    \end{cases}
+  \end{equation*}
+
+  By induction on \( n \), we can easily show that \( p(n) = x_n \) for every index \( n \). Thus, regarded as a function, the sequence \( \seq{ x_n }_{n=0}^\infty \) is primitive recursive (resp. \( \mu \)-recursive).
+\end{proof}
+
+\begin{corollary}\label{thm:linear_recurrent_sequence_is_primitive_recursive}
+  Every \hyperref[def:linear_recurrence]{linear recurrent sequence} is \hyperref[def:primitive_recursive_function]{primitive recursive}.
+\end{corollary}
+\begin{proof}
+  Follows from \cref{thm:autonomous_recurrence_is_recursive} because, by \cref{thm:polynomial_is_primitive_recursive}, polynomials are primitive recursive.
 \end{proof}
