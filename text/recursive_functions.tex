@@ -20,14 +20,14 @@
   \begin{thmenum}[resume=def:primitive_recursive_function]
     \thmitem{def:initial_recursive_functions/superposition} Whenever \( h: \BbbN^m \to \BbbN \) and \( g_i: \BbbN^m \to \BbbN \) are primitive recursive for \( i = 1, \ldots, m \), so is their \hyperref[def:function_superposition]{superposition}
     \begin{equation*}
-      f(x_1, \ldots, x_n) \coloneqq h\parens[\big]{ g_1(x_1, \ldots, x_n), \ldots, g_m(x_1, \ldots, x_n) }.
+      f(a_1, \ldots, a_n) \coloneqq h\parens[\big]{ g_1(a_1, \ldots, a_n), \ldots, g_m(a_1, \ldots, a_n) }.
     \end{equation*}
 
     \thmitem{def:initial_recursive_functions/recursion} Whenever \( h: \BbbN^{n+2} \to \BbbN \) and \( g: \BbbN^n \to \BbbN \) are primitive recursive, so is
     \begin{equation*}
-      f(x_1, \ldots, x_n, y) \coloneqq \begin{cases}
-        g(x_1, \ldots, x_n),                                           &y = 0, \\
-        h\parens[\big]{ x_1, \ldots, x_n, z, f(x_1, \ldots, x_n, z) }, &y = z + 1.
+      f(a_1, \ldots, a_n, b) \coloneqq \begin{cases}
+        g(a_1, \ldots, a_n),                                           &b = 0, \\
+        h\parens[\big]{ a_1, \ldots, a_n, c, f(a_1, \ldots, a_n, c) }, &b = c + 1.
       \end{cases}
     \end{equation*}
 
@@ -38,20 +38,6 @@
   \item We follow the list of initial primitive recursive functions of \textcite[219]{Kleene1971Metamathematics}. It is possible to use another list of initial functions --- see e.g. \cref{ex:def:primitive_recursive_function/multivariate_successor} and \cref{ex:def:primitive_recursive_function}.
 \end{comments}
 
-\begin{remark}\label{rem:primitive_recursive_functions}
-  \hyperref[def:primitive_recursive_function]{Primitive recursive functions} are a useful characterization of \hyperref[con:computability]{computability}.
-
-  \begin{itemize}
-    \item \Cref{ex:def:primitive_recursive_function} lists many common total functions on natural numbers are primitive recursive.
-
-    \item \Fullref{alg:pa_term_to_primitive_recursive_function} shows that all \hyperref[def:fol_term]{first-order terms} of \hyperref[def:peano_arithmetic]{Peano arithmetic} are primitive recursive.
-
-    \item \Cref{thm:polynomial_is_primitive_recursive} shows that all \hyperref[def:polynomial_algebra]{polynomials} over the natural numbers are primitive recursive.
-  \end{itemize}
-
-  Primitive recursive functions generalize to general recursive functions, which we define in \cref{def:mu_recursive_function}.
-\end{remark}
-
 \begin{example}\label{ex:def:primitive_recursive_function}
   We list examples of \hyperref[def:primitive_recursive_function]{primitive recursive functions}:
   \begin{thmenum}
@@ -59,133 +45,135 @@
     \begin{equation*}
       \begin{aligned}
         &S_k^n: \BbbN^n \to \BbbN, \\
-        &S_k^n(x_1, \ldots, x_{k-1}, x_k, x_{k+1}, \ldots, x_n) \coloneqq x_k + 1.
+        &S_k^n(a_1, \ldots, a_{k-1}, a_k, a_{k+1}, \ldots, a_n) \coloneqq a_k + 1.
       \end{aligned}
     \end{equation*}
 
     Some authors like \textcite[328]{Hinman2005Logic} take multivariate successors to be initial primitive recursive functions. This is only a matter of convenience because they are compositions of projections with the unary successor \( S \):
     \begin{equation*}
-      S_k^n(x_1, \ldots, x_n) = S(\pi_k^n(x_1, \ldots, x_n)).
+      S_k^n(a_1, \ldots, a_n) = S(\pi_k^n(a_1, \ldots, a_n)).
     \end{equation*}
 
     \thmitem{ex:def:primitive_recursive_function/constant} \Textcite[174]{Mendelson2015Logic} and \textcite[278]{Герасимов2014Вычислимость} use the unary zero function \( Z(x) \coloneqq 0 \) as initial instead of the plenitude of constant functions that we use.
 
-    This is again immaterial because we can use metatheoretic \fullref{thm:omega_recursion} to iterate \( S \):
+    This is again immaterial because we can use metatheoretic \fullref{thm:recursion_theorem} to iterate \( S \):
     \begin{equation*}
-      C_m^n(x_1, \ldots, x_n) = S^m(Z(\pi_1^n(x_1, \ldots, x_n))).
+      C_m^n(a_1, \ldots, a_n) = S^m(Z(\pi_1^n(a_1, \ldots, a_n))).
     \end{equation*}
 
     Note that it is the choice of projection function we will use here is inessential.
 
     By regarding \( m \) as a function argument, we can also imitate constant functions using primitive recursion:
     \begin{equation*}
-      c^n(x_1, \ldots, x_n, m) \coloneqq \begin{cases}
-        Z(\pi_1^n(x_1, \ldots, x_n)),                                      &m = 0, \\
-        S(\pi_{n+1}^{n+2}(x_1, \ldots, x_n, k, c^n(x_1, \ldots, x_n, k))), &m = k + 1.
+      C^n(a_1, \ldots, a_n, m) \coloneqq \begin{cases}
+        Z(\pi_1^n(a_1, \ldots, a_n)),                                      &m = 0, \\
+        S(\pi_{n+1}^{n+2}(a_1, \ldots, a_n, k, c^n(a_1, \ldots, a_n, k))), &m = k + 1.
       \end{cases}
     \end{equation*}
 
-    We can show by induction that \( c^n(x_1, \ldots, x_n, m) = m \). Thus, in particular, we could have projected the last rather than the penultimate coordinate in the recursive case.
+    We can show by induction that \( C^n(a_1, \ldots, a_n, m) = m \). Thus, in particular, we could have projected the last rather than the penultimate coordinate in the recursive case.
 
     \thmitem{ex:def:primitive_recursive_function/permutation} We can \hyperref[def:symmetric_group]{permutate} the arguments of any primitive recursive function \( f: \BbbN^n \to \BbbN \) using \( \sigma: \BbbN \to \BbbN \). Indeed,
     \begin{equation*}
-      g(x_1, \ldots, x_n) \coloneqq f\parens[\big]{ \pi_{\sigma(1)}^n(x_1, \ldots, x_n), \pi_{\sigma(n)}^n(x_1, \ldots, x_n) }.
+      g(a_1, \ldots, a_n) \coloneqq f\parens[\big]{ \pi_{\sigma(1)}^n(a_1, \ldots, a_n), \pi_{\sigma(n)}^n(a_1, \ldots, a_n) }.
     \end{equation*}
 
     \thmitem{ex:def:primitive_recursive_function/addition} Addition of natural numbers, as defined via \eqref{eq:def:peano_arithmetic/theory/PA4} and \eqref{eq:def:peano_arithmetic/theory/PA5}, follows the primitive recursion schema:
     \begin{equation*}
-      (x + y) = \begin{cases}
-        \overbrace{\pi_1^1(x)}^x,                        &y = 0, \\
-        \underbrace{S(\pi_3^3(x, z, x + z))}_{S(x + z)}, &y = z + 1.
+      (a + b) = \begin{cases}
+        \overbrace{\pi_1^1(a)}^a,                        &b = 0, \\
+        \underbrace{S(\pi_3^3(a, c, a + c))}_{S(a + c)}, &b = c + 1.
       \end{cases}
     \end{equation*}
 
     \thmitem{ex:def:primitive_recursive_function/multiplication} Now that we know that addition is primitive recursive, we can show the same for multiplication, as defined via \eqref{eq:def:peano_arithmetic/theory/PA6} and \eqref{eq:def:peano_arithmetic/theory/PA7}:
     \begin{equation*}
-      (x \cdot y) = \begin{cases}
-        \overbrace{C_0^1(x)}^0,                                                            &y = 0, \\
-        \underbrace{\pi_3^3(x, z, x \cdot z)) + \pi_1^3(x, z, x \cdot z)}_{x \cdot z + x}, &y = z + 1.
+      (a \cdot b) = \begin{cases}
+        \overbrace{C_0^1(a)}^0,                                                            &b = 0, \\
+        \underbrace{\pi_3^3(a, c, a \cdot c)) + \pi_1^3(a, c, a \cdot c)}_{a \cdot c + a}, &b = c + 1.
       \end{cases}
     \end{equation*}
 
     \thmitem{ex:def:primitive_recursive_function/exponentiation} We can similarly extend multiplication to exponentiation:
     \begin{equation*}
-      x^y = \begin{cases}
-        \overbrace{C_1^1(x)}^1,                                                  &y = 0, \\
-        \underbrace{\pi_3^3(x, z, x^z)) \cdot \pi_1^3(x, z, x^z)}_{x^z \cdot x}, &y = z + 1.
+      a^b = \begin{cases}
+        \overbrace{C_1^1(a)}^1,                                                  &b = 0, \\
+        \underbrace{\pi_3^3(x, z, x^z)) \cdot \pi_1^3(x, z, x^z)}_{x^z \cdot x}, &b = c + 1.
       \end{cases}
     \end{equation*}
 
     \thmitem{ex:def:primitive_recursive_function/factorial} Similarly, we can define the \hyperref[def:factorial]{factorial function}:
     \begin{equation*}
-      x! = \begin{cases}
-        \overbrace{C_1^0}^1,                                               &x = 0, \\
-        \underbrace{\pi_2^2(z, z!)) \cdot S(\pi_1^2(z, z!))}_{z! \cdot x}, &x = z + 1.
+      a! = \begin{cases}
+        \overbrace{C_1^0}^1,                                              &b = 0, \\
+        \underbrace{\pi_2^2(c, c!) \cdot S(\pi_1^2(c, c!))}_{c! \cdot a}, &b = c + 1.
       \end{cases}
     \end{equation*}
 
     \thmitem{ex:def:primitive_recursive_function/predecessor} Dually to the successor operator, we can define the primitive recursive predecessor operator:
     \begin{equation*}
-      P(x) \coloneqq \begin{cases}
-        \overbrace{C_0^0}^0,             &y = 0, \\
-        \underbrace{\pi_1^2(z, P(z))}_z, &y = z + 1.
+      P(a) \coloneqq \begin{cases}
+        \overbrace{C_0^0}^0,             &b = 0, \\
+        \underbrace{\pi_1^2(c, P(c))}_c, &b = c + 1.
       \end{cases}
     \end{equation*}
 
     Even though \( 0 \) has no predecessor by \ref{def:peano_arithmetic/theory/PA1}, we assign \( 0 \) to \( P(0) \) because primitive recursive functions must be total. The definition above follows the application of \ref{def:peano_arithmetic/theory/PA3} found in \cref{thm:peano_arithmetic_predecessor_existence}.
 
-    \thmitem{ex:def:primitive_recursive_function/truncated_subtraction} Although the subtraction \( x - y \) is only well-defined if \( x \geq y \), we can assign \( 0 \) for all values that would otherwise be negative. We will call the function \( \max\set{ x - y, 0 } \) \enquote{truncated subtraction} in \cref{def:truncated_subtraction}.
+    \thmitem{ex:def:primitive_recursive_function/truncated_subtraction} Although the subtraction \( a - b \) is only well-defined if \( a \geq b \), we can assign \( 0 \) for all values that would otherwise be negative. We will call the function \( \max\set{ a - b, 0 } \) \enquote{truncated subtraction} in \cref{def:truncated_subtraction}.
 
     We can use the predecessor function \( P: \BbbN \to \BbbN \) from the previous example to define subtraction via primitive recursion:
     \begin{equation*}
-      x \dotminus y \coloneqq \begin{cases}
-        \overbrace{\pi_0^1(x)}^x,                                        &x = 0, \\
-        \underbrace{P(\pi_3^3(x, z, x \dotminus y))}_{P(x \dotminus z)}, &x = z + 1.
+      a \dotminus b \coloneqq \begin{cases}
+        \overbrace{\pi_0^1(a)}^a,                                        &b = 0, \\
+        \underbrace{P(\pi_3^3(a, c, a \dotminus c))}_{P(a \dotminus c)}, &b = c + 1.
       \end{cases}
     \end{equation*}
 
-    To prove that \( x \dotminus y = \max\set{ x - y, 0 } \), we use induction on \( y \):
+    To prove that \( a \dotminus b = \max\set{ a - b, 0 } \), we use induction on \( b \):
     \begin{itemize}
-      \item In the base case \( y = 0 \), the result \( x - y \) is rightfully assigned \( x \).
+      \item In the base case \( b = 0 \), the result \( a - b \) is rightfully assigned \( a \).
 
-      \item If \( y = z + 1 \) and if \( x \dotminus z = \max\set{ 0, x - z } \), then
+      \item If \( b = c + 1 \) and if \( a \dotminus c = \max\set{ 0, a - c } \), then
       \begin{equation*}
-        x \dotminus y = P(x \dotminus z) = \max\set{ 0, \max\set{ 0, x - z } - 1 } = \begin{cases}
-          x - z - 1, &x - z \geq 1, \\
-          0,         &x - z < 1.
+        a \dotminus b = P(a \dotminus c) = \max\set{ 0, \max\set{ 0, a - c } - 1 } = \begin{cases}
+          a - c - 1, &a - c \geq 1, \\
+          0,         &a - c < 1.
         \end{cases}
       \end{equation*}
 
-      Substituting \( z \) with \( y - 1 \), we obtain
+      Substituting \( c \) with \( b - 1 \), we obtain
       \begin{equation*}
-        x \dotminus y = \begin{cases}
-          x - y, &x - y \geq 0, \\
-          0,     &x - y < 0.
+        a \dotminus b = \begin{cases}
+          a - b, &a - b \geq 0, \\
+          0,     &a - b < 0.
         \end{cases}
       \end{equation*}
+
+      Thus, \( a \dotminus b = \max\set{ 0, a - b } \).
     \end{itemize}
 
     \thmitem{ex:def:primitive_recursive_function/minimum} We can use truncated subtraction to define a binary minimum function:
     \begin{equation*}
-      {\min}_2(x, y) \coloneqq x \dotminus (x \dotminus y).
+      {\min}_2(a, b) \coloneqq a \dotminus (a \dotminus b).
     \end{equation*}
 
-    We can prove that \( {\min}_2(x, y) = \min\set{ x, y } \) by case analysis:
+    We can prove that \( {\min}_2(a, b) = \min\set{ a, b } \) by case analysis:
     \begin{itemize}
-      \item If \( x \geq y \), then \( x \dotminus y = x - y \) and
+      \item If \( a \geq b \), then \( a \dotminus b = a - b \) and
       \begin{equation*}
-        {\min}_2(x, y) = x \dotminus (x - y) = \max\set{ x - (x - y), 0 } = \max\set{ y, 0 } = y.
+        {\min}_2(a, b) = a \dotminus (a - b) = \max\set{ a - (a - b), 0 } = \max\set{ b, 0 } = b.
       \end{equation*}
 
-      \item If \( x < y \), then \( x \dotminus y = 0 \) and
+      \item If \( a < b \), then \( a \dotminus b = 0 \) and
       \begin{equation*}
-        {\min}_2(x, y) = x \dotminus 0 = x.
+        {\min}_2(a, b) = a \dotminus 0 = a.
       \end{equation*}
     \end{itemize}
 
     We can now use \( {\min}_2 \) to define the corresponding maximum as
     \begin{equation*}
-      {\max}_2(x, y) \coloneqq x + y \dotminus {\min}_2(x, y).
+      {\max}_2(a, b) \coloneqq a + b \dotminus {\min}_2(a, b).
     \end{equation*}
   \end{thmenum}
 \end{example}
@@ -216,7 +204,7 @@
 \begin{proof}
   On nonnegative integers, we have
   \begin{equation*}
-    \sgn(x) = \min\set{ x, 1 }.
+    \sgn(a) = \min\set{ a, 1 }.
   \end{equation*}
 
   We show in \cref{ex:def:primitive_recursive_function/minimum} that the minimum of two values is primitive recursive, hence so is \( \sgn \).
@@ -225,7 +213,7 @@
 \begin{definition}\label{def:truncated_subtraction}\mcite[prop. 4.2.10(iii)]{Hinman2005Logic}
   We define the \term{truncated subtraction} or \term[en=monus (\cite[211]{VanDalen2004LogicAndStructure})]{monus} operation on \hyperref[def:natural_numbers]{natural numbers} as
   \begin{equation}\label{eq:def:truncated_subtraction}
-    x \dotminus y \coloneqq \max\set{ 0, x - y }.
+    a \dotminus b \coloneqq \max\set{ 0, a - b }.
   \end{equation}
 \end{definition}
 
@@ -239,9 +227,9 @@
 \begin{algorithm}[\logic{PA} term to primitive recursive function]\label{alg:pa_term_to_primitive_recursive_function}
   Let \( \tau \) be a \hyperref[def:fol_term]{logical term} \( \tau \) over the signature of \hyperref[def:peano_arithmetic]{Peano arithmetic}. Due to \fullref{alg:semiring_fol_term_to_pa_term}, may just as well assume that \( \tau \) is a term in the \hyperref[def:semiring/theory]{first-order theory of semirings}.
 
-  We will construct a \hyperref[def:primitive_recursive_function]{primitive recursive function} \( f_\tau \) such that, assuming that \( \tau \) has \( n \) \hyperref[def:fol_variable_freeness]{free variables},
+  Let \( \mscrN \) be any \hyperref[def:fol_structure]{first-order structure} over the signature of \logic{PA}. We will construct a \hyperref[def:primitive_recursive_function]{primitive recursive function} \( f_\tau \) such that, assuming that \( \tau \) has \( n \) \hyperref[def:fol_variable_freeness]{free variables}, for any \( a_1, \ldots, a_n \) in \( \mscrN \), we have
   \begin{equation*}
-    \Bracks{\tau}(x_1, \ldots, x_n) = f(x_1, \ldots, x_n).
+    \Bracks{\tau}_\mscrN(a_1, \ldots, a_n) = f(a_1, \ldots, a_n).
   \end{equation*}
 
   Let
@@ -272,30 +260,30 @@
 
   The corresponding invariants of the algorithms ensure that
   \begin{equation*}
-    g_{\tau_f'}(x_1, \ldots, x_n) = \Bracks{\tau_f'}(x_1, \ldots, x_n) = \Bracks{\tau_f}(x_1, \ldots, x_n) = \Phi(f)(x_1, \ldots, x_n).
+    g_{\tau_f'}(a_1, \ldots, a_n) = \Bracks{\tau_f'}(a_1, \ldots, a_n) = \Bracks{\tau_f}(a_1, \ldots, a_n) = \Phi(f)(a_1, \ldots, a_n).
   \end{equation*}
 \end{proof}
 
 \begin{remark}\label{rem:minimization_in_peano_arithmetic}
   Suppose that, in \hyperref[def:peano_arithmetic]{Peano arithmetic}, we have a \hyperref[def:fol_formula]{formula} \( \varphi \) for which we can derive
   \begin{equation}\label{eq:rem:minimization_in_peano_arithmetic/assumption}
-    \qforall {x_1} \ldots \qforall {x_n} \qexists y \varphi.
+    \qforall {a_1} \ldots \qforall {a_n} \qexists b \varphi.
   \end{equation}
 
   Thus, \( \varphi \) allows us to define a \hyperref[def:set_valued_function]{set-valued function} \( F: \BbbN^n \to \BbbN \) on any model \( \BbbN \) of \logic{PA}. We often want \( F \) to be \hyperref[def:function]{single-valued}, however, and there is no general procedure for picking a \hyperref[def:set_valued_selection]{single-valued selection} of \( F \). In fact, \fullref{thm:existence_of_single_valued_selections} is equivalent to the \hyperref[def:zfc/choice]{axiom of choice}.
 
-  Hilbert's \enquote{indefinite description} \( \syn\varepsilon \) operator, which we discuss in \cref{con:description_operator/epsilon}, gives us a syntactic tool to make such a choice --- the term \( \quantifier {\syn\varepsilon} y \varphi \) is supposed to be an individual that satisfies \( \varphi \) when substituted for \( y \):
+  Hilbert's \enquote{indefinite description} \( \syn\varepsilon \) operator, which we discuss in \cref{con:description_operator/epsilon}, gives us a syntactic tool to make such a choice --- the term \( \quantifier {\syn\varepsilon} b \varphi \) is supposed to be an individual that satisfies \( \varphi \) when substituted for \( b \):
   \begin{equation*}
-    \qforall {x_1} \ldots \qforall {x_n} \varphi[y \mapsto \quantifier {\syn\varepsilon} y \varphi].
+    \qforall {a_1} \ldots \qforall {a_n} \varphi[b \mapsto \quantifier {\syn\varepsilon} b \varphi].
   \end{equation*}
 
-  Note that \( {\syn\varepsilon} \) acts as a \hyperref[con:variable_binding]{variable binder}, so the variable \( y \) is not free in \( {\syn\varepsilon} y \varphi \).
+  Note that \( {\syn\varepsilon} \) acts as a \hyperref[con:variable_binding]{variable binder}, so the variable \( b \) is not free in \( {\syn\varepsilon} b \varphi \).
 
   Unfortunately, the result of this operator is ambiguous, and using it merely forces us to use the axiom of choice at a metatheoretic level.
 
-  On the other hand, natural numbers are \hyperref[def:well_founded_relation]{well-founded}, which allows us to take the \hyperref[def:extremal_points/maximal_and_minimal_element]{minimum} of a nonempty set. This gives rise to the \( {\syn\mu} \) minimization operator: the term \( \quantifier {\syn\mu} y \varphi \) is the smallest value that satisfies \( \varphi \) when substituted for \( y \):
+  On the other hand, natural numbers are \hyperref[def:well_founded_relation]{well-founded}, which allows us to take the \hyperref[def:extremal_points/maximal_and_minimal_element]{minimum} of a nonempty set. This gives rise to the \( {\syn\mu} \) minimization operator: the term \( \quantifier {\syn\mu} b \varphi \) is the smallest value that satisfies \( \varphi \) when substituted for \( y \):
   \begin{equation*}
-    \qforall {x_1} \ldots \qforall {x_n} (\varphi[y \mapsto \quantifier \syn\mu y \varphi] \synwedge \qforall z (z \synless (\quantifier \syn\mu y \varphi) \synimplies \synneg \varphi[y \mapsto z])).
+    \qforall {a_1} \ldots \qforall {a_n} (\varphi[b \mapsto \quantifier \syn\mu b \varphi] \synwedge \qforall c (c \synless (\quantifier \syn\mu b \varphi) \synimplies \synneg \varphi[b \mapsto c])).
   \end{equation*}
 
   Rather than operating on the level of formal arithmetic, we will consider \( \mu \) as an operator on functions in two variants --- bounded minimization, defined in \cref{def:bounded_minimization} for \hyperref[def:primitive_recursive_function]{primitive recursive functions}, and unbounded minimization, used to define general and partial recursive functions in \cref{def:mu_recursive_function}. The two variants differ not only by the domain of minimization, but also by how they handle undefined values when \eqref{eq:rem:minimization_in_peano_arithmetic/assumption} does not hold.
@@ -306,23 +294,23 @@
 
   First, for any function \( g: \BbbN^{n+2} \to \BbbN \), let
   \begin{equation*}
-    \oline{\Mu}_g(x_1, \ldots, x_n, b) \coloneqq \set{ y < b \given g(x_1, \ldots, b, y) = 0 }.
+    \oline{\Mu}_g(a_1, \ldots, a_n, u) \coloneqq \set{ b < u \given g(a_1, \ldots, u, b) = 0 }.
   \end{equation*}
 
   This auxiliary operator gives us the set we should minimize over. The minimization operator itself is then straightforward:
   \begin{equation*}
-    \oline{\mu}_g(x_1, \ldots, x_n, b) \coloneqq \begin{cases}
-      \min\oline{\Mu}_g(x_1, \ldots, x_n, b), &\oline{\Mu}_g (x_1, \ldots, x_n, b) \neq \varnothing, \\
-      b,                                      &\T{otherwise.}
+    \oline{\mu}_g(a_1, \ldots, a_n, u) \coloneqq \begin{cases}
+      \min\oline{\Mu}_g(a_1, \ldots, a_n, u), &\oline{\Mu}_g (a_1, \ldots, a_n, u) \neq \varnothing, \\
+      u,                                      &\T{otherwise.}
     \end{cases}
   \end{equation*}
 \end{definition}
 \begin{comments}
   \item We show in \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization} that \hyperref[def:primitive_recursive_function]{primitive recursive functions} are closed under bounded minimization.
 
-  Leaving \( \oline{\mu}_g(x_1, \ldots, x_n, b) \) \hyperref[con:undefinedness]{undefined} when the set \( \oline{\Mu}_g(x_1, \ldots, x_n, b) \) is empty precludes this because the result may no longer be a total function.
+  Leaving \( \oline{\mu}_g(a_1, \ldots, a_n, u) \) \hyperref[con:undefinedness]{undefined} when the set \( \oline{\Mu}_g(a_1, \ldots, a_n, u) \) is empty precludes this because the result may no longer be a total function.
 
-  Instead, we have used the bound \( b \) as an \hyperref[con:description_operator/iota/error]{\enquote{error value}} for \( \oline{\mu} \) because \( b \) is outside the expected range of \( \oline{\mu} \), and also because it helps us in the proof of \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization}.
+  Instead, we have used the bound \( u \) as an \hyperref[con:description_operator/iota/error]{\enquote{error value}} for \( \oline{\mu} \) because \( u \) is outside the expected range of \( \oline{\mu} \), and also because it helps us in the proof of \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization}.
 
   This is the approach used in \cite[def. 2.4.14]{Hinman2005Logic} and \cite[135]{ШеньВерещагин2017ВычислимыеФункции}. Another approach is to use \( 0 \) as an error value, as in \cite[75]{Hermes1965Computability}.
 \end{comments}
@@ -333,138 +321,150 @@
 \begin{proof}
   Suppose that \( g: \BbbN^{n+2} \to \BbbN \) is primitive recursive and consider
   \begin{equation*}
-    f(x_1, \ldots, x_n, b) \coloneqq \oline{\mu}_g(x_1, \ldots, x_n, b).
+    f(a_1, \ldots, a_n, u) \coloneqq \oline{\mu}_g(a_1, \ldots, a_n, u).
   \end{equation*}
 
   If \( n = 0 \), then \( f \) is simply a constant function and there is nothing to prove. Otherwise, consider the function
   \begin{equation*}
-    h(x_1, \ldots, x_n, b, m) \coloneqq \begin{cases}
-      0,                                                                                                          &m = 0, \\
-      h(x_1, \ldots, b, m - 1) + \sgn\parens[\big]{ g\parens[\big]{ x_1, \ldots, b, h(x_1, \ldots, b, k - 1) } }, &m > 0.
+    h(a_1, \ldots, a_n, u, b) \coloneqq \begin{cases}
+      0,                                                                                                  &b = 0, \\
+      h(a_1, \ldots, u, c) + \sgn\parens[\big]{ g\parens[\big]{ a_1, \ldots, u, h(a_1, \ldots, u, c) } }, &b = c + 1.
     \end{cases}
   \end{equation*}
 
-  We will use induction on \( b \) to show that
+  We will use induction on \( u \) to show that
   \begin{equation*}
-    g(x_1, \ldots, x_n, b) = h(x_1, \ldots, x_n, b, b).
+    g(a_1, \ldots, a_n, u) = h(a_1, \ldots, a_n, u, u).
   \end{equation*}
 
   \begin{itemize}
-    \item When \( b = 0 \), the set \( \oline{\Mu}_g(x_1, \ldots, x_n, 0) \) is empty, so
+    \item When \( u = 0 \), the set \( \oline{\Mu}_g(a_1, \ldots, a_n, 0) \) is empty, so
     \begin{equation*}
-      \oline{\mu}_g(x_1, \ldots, x_n, 0) = 0.
+      \oline{\mu}_g(a_1, \ldots, a_n, 0) = 0.
     \end{equation*}
 
     For \( h \), we fall into the base case:
     \begin{equation*}
-      h(x_1, \ldots, x_n, 0, 0) = 0.
+      h(a_1, \ldots, a_n, 0, 0) = 0.
     \end{equation*}
 
-    \item Suppose that the inductive hypothesis holds for \( m - 1 \). For fixed arguments \( x_1, \ldots, x_n \), let
+    \item Suppose that the inductive hypothesis holds for \( u - 1 \). For fixed arguments \( a_1, \ldots, a_n \), let
     \begin{equation*}
-      p \coloneqq \oline{\mu}_g(x_1, \ldots, x_n, b).
+      p \coloneqq \oline{\mu}_g(a_1, \ldots, a_n, u).
     \end{equation*}
 
-    By induction on \( m \leq p \), we can show that
+    By induction on \( b \leq p \), we can show that
     \begin{equation*}
-      h(x_1, \ldots, b, m) = m.
+      h(a_1, \ldots, a_n, u, b) = b.
     \end{equation*}
 
-    Indeed, the base case \( m = 0 \) is obvious and
+    Indeed, the base case \( b = 0 \) is obvious and, in the inductive step,
     \begin{equation*}
-      h(x_1, \ldots, b, m + 1) = \underbrace{h(x_1, \ldots, b, m)}_m + \sgn\parens[\big]{ \underbrace{g(x_1, \ldots, b, \smash{\overbrace{h(x_1, \ldots, b, m)}^m})}_{>0} } = m + 1.
+      h(a_1, \ldots, u, b + 1) = \underbrace{h(a_1, \ldots, u, b)}_b + \sgn\parens[\big]{ \underbrace{g(a_1, \ldots, b, \smash{\overbrace{h(a_1, \ldots, u, b)}^b})}_{>0} } = b + 1.
     \end{equation*}
 
     Therefore,
     \begin{equation*}
-      h(x_1, \ldots, x_N, b, p) = p = \oline{\mu}_g(x_1, \ldots, x_n, b).
+      h(a_1, \ldots, a_n, u, p) = p = \oline{\mu}_g(a_1, \ldots, a_n, u).
     \end{equation*}
 
-    If \( p = b \), the proof is complete --- we do not attain a minimum in this case. Otherwise, we have
+    If \( p = u \), the proof is complete --- we do not attain a minimum in this case. Otherwise, we have
     \begin{equation*}
-      g(x_1, \ldots, x_n, b, p) = 0.
+      g(a_1, \ldots, a_n, u, p) = 0.
     \end{equation*}
 
-    By induction on \( k \leq b - p \), we can show
+    By induction on \( k \leq u - p \), we can show
     \begin{equation*}
-      h(x_1, \ldots, b, p + m) = p.
+      h(a_1, \ldots, u, p + k) = p.
     \end{equation*}
 
-    Indeed, the base case \( m = 0 \) has already been shown, and
+    Indeed, the base case \( k = 0 \) has already been shown, and, in the inductive step,
     \begin{multline*}
-      h(x_1, \ldots, b, p + m + 1) = \\ = \underbrace{h(x_1, \ldots, b, p + m)}_p + \sgn\parens[\big]{ \underbrace{g(x_1, \ldots, b, \smash{\overbrace{h(x_1, \ldots, b, p + m)}^p})}_{=0} } = p.
+      h(a_1, \ldots, u, p + k + 1) = \\ = \underbrace{h(a_1, \ldots, u, p + k)}_p + \sgn\parens[\big]{ \underbrace{g(a_1, \ldots, u, \smash{\overbrace{h(a_1, \ldots, u, p + k)}^p})}_{=0} } = p.
     \end{multline*}
 
-    In particular, for \( m = b - p \), it follows that
+    In particular, for \( k = u - p \), it follows that
     \begin{equation*}
-      h(x_1, \ldots, x_n, b, b) = p = \oline{\mu}_g(x_1, \ldots, x_n, b).
+      h(a_1, \ldots, a_n, u, u) = p = \oline{\mu}_g(a_1, \ldots, a_n, u).
     \end{equation*}
   \end{itemize}
 \end{proof}
 
 \begin{example}\label{ex:division_is_primitive_recursive}
-  Fix natural numbers \( x \) and \( y \) and suppose that \( y > 0 \). Consider the division quotient \( \quot(x, y) \) and remainder \( \rem(x, y) \) on natural numbers given by \fullref{alg:integer_division}. We have
+  Fix natural numbers \( a \) and \( b \) and suppose that \( b > 0 \). Consider the division quotient \( \quot(a, b) \) and remainder \( \rem(a, b) \) on natural numbers given by \fullref{alg:integer_division}. We have
   \begin{equation*}
-    x = y \cdot \quot(x, y) + \rem(x, y),
+    a = b \cdot \quot(a, b) + \rem(a, b),
   \end{equation*}
   where
   \begin{equation}\label{eq:ex:division_is_primitive_recursive/base_inequality}
-    0 \leq \rem(x, y) < y.
+    0 \leq \rem(a, b) < b.
   \end{equation}
 
-  \Cref{thm:alg:integer_division/quot_positivity} implies \( \quot(x, y) \geq 0 \), so \( y \cdot \quot(x, y) \geq 0 \). Adding this to the inequality \eqref{eq:ex:division_is_primitive_recursive/base_inequality}, we obtain
+  \Cref{thm:alg:integer_division/quot_positivity} implies \( \quot(a, b) \geq 0 \), so \( b \cdot \quot(a, b) \geq 0 \). Adding this to the inequality \eqref{eq:ex:division_is_primitive_recursive/base_inequality}, we obtain
   \begin{equation*}
-    y \cdot \quot(x, y) \leq \underbrace{y \cdot \quot(x, y) + \rem(x, y)}_x < y \cdot (\quot(x, y) + 1).
+    b \cdot \quot(a, b) \leq \underbrace{b \cdot \quot(a, b) + \rem(a, b)}_a < b \cdot (\quot(a, b) + 1).
   \end{equation*}
 
-  Thus, \( z = \quot(x, y) \) minimizes
+  Thus, \( c = \quot(a, b) \) minimizes
   \begin{equation}\label{eq:ex:division_is_primitive_recursive/refined_inequality}
-    x < y(z + 1).
+    a < b(c + 1).
   \end{equation}
 
-  Furthermore, since \( y \geq 1 \), we have \( z \leq x \) because otherwise \( yz > x \) would lead to a contradiction with minimality.
+  Furthermore, since \( b \geq 1 \), we have \( c \leq a \) because otherwise \( bc > a \) would lead to a contradiction with minimality.
 
   Via \hyperref[def:truncated_subtraction]{truncated subtraction}, we can rewrite \eqref{eq:ex:division_is_primitive_recursive/refined_inequality} as
   \begin{equation*}
-    \quot_4(x, y, b, z) \coloneqq (x + 1) \dotminus y(z + 1).
+    \quot_4(a, b, u, c) \coloneqq (a + 1) \dotminus b(c + 1).
   \end{equation*}
 
-  Although we have initially excluded the value \( y = 0 \), the function above is well-defined at \( y = 0 \). It is primitive recursive because, by \cref{thm:pa_operations_are_primitive_recursive}, addition and multiplication are primitive recursive, and, by \cref{thm:truncated_substitution_is_primitive_recursive}, so is truncated substitution.
+  Although we have initially excluded the value \( b = 0 \), the function above is well-defined at \( b = 0 \). It is primitive recursive because, by \cref{thm:pa_operations_are_primitive_recursive}, addition and multiplication are primitive recursive, and, by \cref{thm:truncated_substitution_is_primitive_recursive}, so is truncated substitution.
 
   We claim that the ordinary quotient function can be obtained from \( \quot_4 \) via \hyperref[def:bounded_minimization]{bounded minimization}; namely, let
   \begin{equation}\label{eq:ex:division_is_primitive_recursive/quot_modified}
-    \quot'(x, y) = \oline{\mu} \quot_4(x, y, x + 1).
+    \quot'(a, b) = \oline{\mu} \quot_4(a, b, a + 1).
   \end{equation}
 
-  In the degenerate case \( y = 0 \), this gives the error value \( \quot'(x, 0) = x + 1 \). Otherwise,
+  In the degenerate case \( b = 0 \), this gives the error value \( \quot'(a, 0) = a + 1 \). Otherwise,
   \begin{equation*}
-    \oline{\mu} \quot_4(x, y, x + 1)
+    \oline{\mu} \quot_4(a, b, a + 1)
     =
-    \min\set{ z < x + 1 \given \underbrace{(x + 1) \dotminus y(z + 1) = 0}_{x + 1 \leq y(z + 1)} }.
+    \min\set{ c < a + 1 \given \underbrace{(a + 1) \dotminus b(c + 1) = 0}_{a + 1 \leq b(c + 1)} }.
   \end{equation*}
 
-  We have already shown in \eqref{eq:ex:division_is_primitive_recursive/refined_inequality} that this minimum is attained by \( z = \quot(x, y) \). Thus,
+  We have already shown in \eqref{eq:ex:division_is_primitive_recursive/refined_inequality} that this minimum is attained by \( c = \quot(a, b) \). Thus,
   \begin{equation*}
-    \quot'(x, y) = \begin{cases}
-      \quot(x, y), &y > 0, \\
-      x + 1,       &y = 0.
+    \quot'(a, b) = \begin{cases}
+      \quot(a, b), &b > 0, \\
+      a + 1,       &b = 0.
     \end{cases}
   \end{equation*}
 
-  By construction, the modified quotient \( \quot'(x, y) \) is primitive recursive. Then so is the modified remainder
+  By construction, the modified quotient \( \quot'(a, b) \) is primitive recursive. Then so is the modified remainder
   \begin{equation*}
-    \rem'(x, y) = \sgn(y) \cdot x \dotminus y \cdot \quot'(x, y)
+    \rem'(a, b) = \sgn(b) \cdot a \dotminus b \cdot \quot'(a, b)
   \end{equation*}
   for which
   \begin{equation*}
-    \rem'(x, y) = \begin{cases}
-      \rem(x, y), &y > 0, \\
-      0,          &y = 0.
+    \rem'(a, b) = \begin{cases}
+      \rem(a, b), &b > 0, \\
+      0,          &b = 0.
     \end{cases}
   \end{equation*}
 
   We will use this in \cref{thm:divisibility_is_primitive_recursive} to show that \hyperref[def:semiring_divisibility]{divisibility} is primitive recursive.
 \end{example}
+\begin{comments}
+  \item Different conventions exist for extending \( \quot(a, b) \) and \( \rem(a, b) \) to the case where \( b = 0 \).
+  \begin{itemize}
+    \item \Textcite[prop. 3.16]{Mendelson2015Logic} defines \( \quot'(a, 0) = \rem'(a, 0) = 0 \).
+    \item \Textcite[202]{Kleene1971Metamathematics} defines \( \quot'(a, 0) = 0 \) and \( \rem'(a, 0) = a \) so that
+    \begin{equation*}
+      a = \quot'(a, 0) \cdot 0 + \rem'(a, 0).
+    \end{equation*}
+  \end{itemize}
+
+  Our convention \( \rem'(a, 0) = 0 \) will help us with \hyperref[def:godels_beta_function]{G\"odel's \( \beta \)-function} in \fullref{sec:arithmetic_encoding}.
+\end{comments}
 
 \paragraph{General recursion}
 
@@ -512,16 +512,16 @@
 \begin{definition}\label{def:mu_recursive_function}\mcite[325]{Mendelson2015Logic}
   We show in \cref{thm:primitive_recursive_functions_closed_under_bounded_minimization} that \hyperref[def:primitive_recursive_function]{primitive recursive functions} are closed under \hyperref[def:bounded_minimization]{bounded minimization}.
 
-  We will now introduce a new operator \( \mu \) called \term[ru=оператор минимизации (\cite[140]{ШеньВерещагин2017ВычислимыеФункции}), en=bounded minimization (\cite[295]{Andrews2002Logic})]{unbounded minimization} or \term[en=unbounded search (\cite[def. 2.4.2]{Hinman2005Logic})]{unbounded search}. Similarly to how we defined an auxiliary operator \( \Mu_m \) for \( \mu_m \), for every \( g: \BbbN^{n+1} \to \BbbN \), we define
+  We will now introduce a new operator \( \mu \) called \term[ru=оператор минимизации (\cite[140]{ШеньВерещагин2017ВычислимыеФункции}), en=bounded minimization (\cite[295]{Andrews2002Logic})]{unbounded minimization} or \term[en=unbounded search (\cite[def. 2.4.2]{Hinman2005Logic})]{unbounded search}. Similarly to how we defined an auxiliary operator \( \oline{\Mu} \) for bounded minimization, for every \( g: \BbbN^{n+1} \to \BbbN \), we define
   \begin{equation*}
-    \Mu_g(x_1, \ldots, x_n) \coloneqq \set{ y \given g(x_1, \ldots, x_n, y) = 0 \T{and} g(x_1, \ldots, x_n, z) > 0 \T{for every} z < y }.
+    \Mu_g(a_1, \ldots, a_n) \coloneqq \set{ b \given g(a_1, \ldots, a_n, b) = 0 \T{and} g(a_1, \ldots, a_n, c) {\downarrow} \T{for every} c < b }.
   \end{equation*}
 
-  The minimization operator differs from the bounded case in that we do not provide \hyperref[con:description_operator/iota/error]{\enquote{error values}} for when \( \Mu_g(x_1, \ldots, x_n) \) is empty:
+  The minimization operator differs from the bounded case in that we do not provide \hyperref[con:description_operator/iota/error]{\enquote{error values}} for when \( \Mu_g(a_1, \ldots, a_n) \) is empty:
   \begin{equation*}
-    \mu_g(x_1, \ldots, x_n) \coloneqq \begin{cases}
-      \min\Mu_m g(x_1, \ldots, x_n), &\Mu_g(x_1, \ldots, x_n) \neq \varnothing, \\
-      \T{undefined},                         &\T{otherwise.}
+    \mu_g(a_1, \ldots, a_n) \coloneqq \begin{cases}
+      \min\Mu_g(a_1, \ldots, a_n), &\Mu_g(a_1, \ldots, a_n) \neq \varnothing, \\
+      \T{undefined},               &\T{otherwise.}
     \end{cases}
   \end{equation*}
 
@@ -530,7 +530,7 @@
   Of special importance is the subset \( \op*{Rec} \) of \( \op*{PRec} \) whose members are \hyperref[def:partial_function]{total functions}. We call the functions in \( \op*{Rec} \) \term[en=\( \mu \)-recursive function (\cite[89]{Hermes1965Computability})]{\( \mu \)-recursive}, \term[ru=общерекурсивная (функция) (\cite[141]{ШеньВерещагин2017ВычислимыеФункции}), en=general recursive (function) (\cite[274]{Kleene1971Metamathematics})]{general recursive} or simply \term[en=recursive function (\cite[def. 4.2.5]{Hinman2005Logic})]{recursive}.
 \end{definition}
 \begin{comments}
-  \item Unlike for bounded minimization, we prefer to leave \( \mu_g(x_1, \ldots, x_n) \) undefined in case \( \Mu_g(x_1, \ldots, x_n) \) is empty. This is the approach used in
+  \item Unlike for bounded minimization, we prefer to leave \( \mu_g(a_1, \ldots, a_n) \) undefined in case \( \Mu_g(a_1, \ldots, a_n) \) is empty. This is the approach used in
   \cite[\S 63]{Kleene1971Metamathematics},
   \cite[279]{Andrews2002Logic},
   \cite[232]{Savage2008ModelsOfComputation} and
@@ -548,7 +548,7 @@
   \end{align}
 \end{definition}
 \begin{defproof}
-  Using \fullref{thm:omega_recursion}, we will define an indexed family \( \seq{ A_n }_{n \in \BbbN} \) of endofunctions on \( \BbbN \) such that \( A(n, m) = A_n(m) \) satisfies the equations.
+  Using \fullref{thm:recursion_theorem}, we will define an indexed family \( \seq{ A_n }_{n \in \BbbN} \) of endofunctions on \( \BbbN \) such that \( A(n, m) = A_n(m) \) satisfies the equations.
 
   In the base case \( n = 0 \), in order to satisfy \eqref{eq:def:ackermanns_function/base}, we must define
   \begin{equation*}
@@ -639,7 +639,7 @@
 \begin{proof}
   For any relation \( R \subseteq \BbbN^n \), we have
   \begin{equation*}
-    \chi_{R^\complement}(x_1, \ldots, x_n) \coloneqq 1 \dotminus \chi_R(x_1, \ldots, x_n).
+    \chi_{R^\complement}(a_1, \ldots, a_n) \coloneqq 1 \dotminus \chi_R(a_1, \ldots, a_n).
   \end{equation*}
 
   \Cref{thm:truncated_substitution_is_primitive_recursive} implies that truncated substitution is primitive recursive. Thus, if \( R \) is primitive recursive, so is \( R^\complement \).
@@ -651,9 +651,9 @@
 \begin{proof}
   We use addition, multiplication, \hyperref[def:truncated_subtraction]{truncated subtraction} and \hyperref[def:integer_signum]{signum}, which we have shown to be primitive recursive:
   \begin{align*}
-    \chi_{R \cup Q}(x_1, \ldots, x_n)      &= \sgn(\chi_R(x_1, \ldots, x_n) + \chi_Q(x_1, \ldots, x_n)), \\
-    \chi_{R \cap Q}(x_1, \ldots, x_n)      &= \chi_R(x_1, \ldots, x_n) \cdot \chi_Q(x_1, \ldots, x_n), \\
-    \chi_{R \setminus Q}(x_1, \ldots, x_n) &= \chi_R(x_1, \ldots, x_n) \dotminus \chi_Q(x_1, \ldots, x_n).
+    \chi_{R \cup Q}(a_1, \ldots, a_n)      &= \sgn(\chi_R(a_1, \ldots, a_n) + \chi_Q(a_1, \ldots, a_n)), \\
+    \chi_{R \cap Q}(a_1, \ldots, a_n)      &= \chi_R(a_1, \ldots, a_n) \cdot \chi_Q(a_1, \ldots, a_n), \\
+    \chi_{R \setminus Q}(a_1, \ldots, a_n) &= \chi_R(a_1, \ldots, a_n) \dotminus \chi_Q(a_1, \ldots, a_n).
   \end{align*}
 \end{proof}
 
@@ -663,8 +663,8 @@
 \begin{proof}
   We use the \hyperref[def:integer_signum]{signum} and \hyperref[def:truncated_subtraction]{truncated subtraction} operations:
   \begin{align*}
-    \chi_<(x, y)    &= \sgn(x \dotminus y) & \chi_>(x, y)    &= \sgn(y \dotminus x), \\
-    \chi_\leq(x, y) &= \chi_(x, S(y))      & \chi_\geq(x, y) &= \chi_>(S(x), y), \\
+    \chi_<(x, y)    &= \sgn(x \dotminus y),    & \chi_>(x, y)    &= \sgn(y \dotminus x), \\
+    \chi_\leq(x, y) &= \sgn(x \dotminus S(y)), & \chi_\geq(x, y) &= \sgn(y \dotminus S(x)).
   \end{align*}
 \end{proof}
 
@@ -678,16 +678,16 @@
 \begin{proposition}\label{thm:case_by_case_recursive_function}\mcite[prop. 4.2.17]{Hinman2005Logic}
   If \( f_1, \ldots, f_m: \BbbN^n \to \BbbN \) are \hyperref[def:primitive_recursive_function]{primitive recursive} (resp. \hyperref[def:mu_recursive_function]{\( \mu \)-recursive}) functions and \( R_1, \ldots, R_m \subseteq \BbbN^n \) are \emph{disjoint} \hyperref[def:mu_recursive_relation]{primitive recursive} (resp. \( \mu \)-recursive) relations, then so is the following case-by-case-defined function:
   \begin{equation*}
-    g(x_1, \ldots, x_n) \coloneqq \begin{cases}
-      f_1(x_1, \ldots, x_n), &(x_1, \ldots, x_n) \in R_1, \\
+    g(a_1, \ldots, a_n) \coloneqq \begin{cases}
+      f_1(a_1, \ldots, a_n), &(a_1, \ldots, a_n) \in R_1, \\
                              &\vdots \\
-      f_m(x_1, \ldots, x_n), &(x_1, \ldots, x_n) \in R_m.
+      f_m(a_1, \ldots, a_n), &(a_1, \ldots, a_n) \in R_m.
     \end{cases}
   \end{equation*}
 \end{proposition}
 \begin{proof}
   \begin{equation*}
-    g(x_1, \ldots, x_n) = \sum_{k=1}^m \chi_{R_k}(x_1, \ldots, x_n) \cdot f_k(x_1, \ldots, x_n).
+    g(a_1, \ldots, a_n) = \sum_{k=1}^m \chi_{R_k}(a_1, \ldots, a_n) \cdot f_k(a_1, \ldots, a_n).
   \end{equation*}
 \end{proof}
 
@@ -725,11 +725,11 @@
   \hyperref[def:semiring_divisibility]{Divisibility} on natural numbers is \hyperref[def:mu_recursive_relation]{primitive recursive}.
 \end{proposition}
 \begin{proof}
-  The nonzero natural number \( x \) divides \( y \) if \( \rem(y, x) = 0 \). When \( x > 0 \), the modified remainder \( \rem'(y, x) \) discussed in \eqref{eq:ex:division_is_primitive_recursive/quot_modified} coincides with \( \rem(y, x) \). Furthermore, since every number \( y \) divides \( x = 0 \), for the sake of defining divisibility, \( \rem'(y, 0) \) should be \( 0 \) (which it is).
+  The nonzero natural number \( a \) divides \( b \) if \( \rem(b, a) = 0 \). When \( a > 0 \), the modified remainder \( \rem'(b, a) \) discussed in \eqref{ex:division_is_primitive_recursive} coincides with \( \rem(b, a) \). Furthermore, since every number \( b \) divides \( a = 0 \), for the sake of defining divisibility, \( \rem'(b, 0) \) should be \( 0 \) (which it is).
 
   Then the following is a characteristic function of divisibility:
   \begin{equation*}
-    d(x, y) \coloneqq 1 \dotminus \sgn(\rem'(y, x)).
+    \chi_\mid(a, b) = 1 \dotminus \sgn(\rem'(b, a)).
   \end{equation*}
 \end{proof}
 
@@ -741,16 +741,16 @@
 
   Denote by \( \sigma_0' \) the modified number of divisors function, extended with \( \sigma_0'(0) = 0 \). We will show that it is primitive recursive.
 
-  Indeed, as in our proof of \cref{thm:divisibility_is_primitive_recursive}, let \( d(x, y) \) be the (primitive recursive) characteristic function of the divisibility relation. Then
+  We have show in \cref{thm:divisibility_is_primitive_recursive} that the characteristic function \( \chi_\mid \) of the divisibility relation is primitive recursive. We have
   \begin{equation*}
-    \sigma_0'(n) = \sum_{k=0}^n d(k, n).
+    \sigma_0'(n) = \sum_{k=0}^n \chi_\mid(k, n).
   \end{equation*}
 
   More formally, we can use primitive recursion to define the helper
   \begin{equation*}
     s(n, k) \coloneqq \begin{cases}
-      0,                     &k = 0, \\
-      s(n, k - 1) + d(k, n), &k > 0,
+      0,                             &k = 0, \\
+      s(n, k - 1) + \chi_\mid(k, n), &k > 0,
     \end{cases}
   \end{equation*}
   so that \( \sigma_0'(n) = s(n, n) \).
@@ -767,23 +767,23 @@
 \begin{proof}
   Denote by \( q \) be the characteristic function for prime numbers from \cref{thm:prime_numbers_are_primitive_recursive}. We use it to define an auxiliary function
   \begin{equation*}
-    g(a, b, n) \coloneqq 1 \dotminus (\underbrace{\chi_<(a, n) \cdot q(n)}_{n > a \T*{and} n \T*{is prime}}).
+    g(l, u, n) \coloneqq 1 \dotminus (\underbrace{\chi_<(;, n) \cdot q(n)}_{n > l \T*{and} n \T*{is prime}}).
   \end{equation*}
 
-  We can use \hyperref[def:bounded_minimization]{bounded minimization} on \( n \) to obtain the smallest prime between \( a \) and \( b \), if there is one:
+  We can use \hyperref[def:bounded_minimization]{bounded minimization} on \( n \) to obtain the smallest prime between the lower bound \( l \) and upper bound \( u \), if there is one:
   \begin{equation*}
-    \oline{\mu}_g(a, b) = \min\set{ n < b \given 1 \dotminus \chi_<(a, n) \cdot q(n) = 0 } = \min\set{ n \given a < n < b \T{and} n \T{is prime} }.
+    \oline{\mu}_g(l, u) = \min\set{ n < u \given 1 \dotminus \chi_<(l, n) \cdot q(n) = 0 } = \min\set{ n \given l < n < u \T{and} n \T{is prime} }.
   \end{equation*}
 
   It remains to define the prime sequence by induction:
   \begin{equation*}
     p(k) \coloneqq \begin{cases}
-      2,                                          &k = 0, \\
+      2,                                  &k = 0, \\
       \oline{\mu}_g(p(k-1), p(k-1)! + 2), &k > 0.
     \end{cases}
   \end{equation*}
 
-  We have used \( b = p(k-1)! + 2 \) as an upper bound because, per \cref{thm:prime_product_plus_one_divisibility}, the following number is prime:
+  We have used \( u = p(k-1)! + 2 \) as an upper bound because, per \cref{thm:prime_product_plus_one_divisibility}, the following number is prime:
   \begin{equation*}
     \underbrace{p(0) \cdots p(k-1)}_{\leq p(k-1)!} + 1.
   \end{equation*}

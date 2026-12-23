@@ -28,96 +28,96 @@ from .variables import variable_factory as var
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_addition(x: int, y: int) -> None:
-    assert addition({var.x: x, var.y: y}) == x + y
+def test_addition(a: int, b: int) -> None:
+    assert addition({var.a: a, var.b: b}) == a + b
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 5),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 5),
 )
-def test_multiplication(x: int, y: int) -> None:
-    assert multiplication({var.x: x, var.y: y}) == x * y
+def test_multiplication(a: int, b: int) -> None:
+    assert multiplication({var.a: a, var.b: b}) == a * b
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 3),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 3),
 )
-def test_exponentiation(x: int, y: int) -> None:
-    assert exponentiation({var.x: x, var.y: y}) == x ** y
+def test_exponentiation(a: int, b: int) -> None:
+    assert exponentiation({var.a: a, var.b: b}) == a ** b
 
 
 @pytest_parametrize_lists(
-    x=[0, 1, 2, 3],
+    a=[0, 1, 2, 3],
 )
-def test_factorial(x: int) -> None:
-    assert factorial({var.x: x}) == math.integer.factorial(x)
+def test_factorial(a: int) -> None:
+    assert factorial({var.a: a}) == math.integer.factorial(a)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
 )
-def test_predecessor(x: int) -> None:
-    assert predecessor(x=x) == max(x - 1, 0)
+def test_predecessor(a: int) -> None:
+    assert predecessor(a=a) == max(a - 1, 0)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_truncated_subtraction(x: int, y: int) -> None:
-    assert truncated_subtraction({var.x: x, var.y: y}) == max(x - y, 0)
+def test_truncated_subtraction(a: int, b: int) -> None:
+    assert truncated_subtraction({var.a: a, var.b: b}) == max(a - b, 0)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_binary_min(x: int, y: int) -> None:
-    assert binary_min({var.x: x, var.y: y}) == min(x, y)
+def test_binary_min(a: int, b: int) -> None:
+    assert binary_min({var.a: a, var.b: b}) == min(a, b)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_binary_max(x: int, y: int) -> None:
-    assert binary_max({var.x: x, var.y: y}) == max(x, y)
+def test_binary_max(a: int, b: int) -> None:
+    assert binary_max({var.a: a, var.b: b}) == max(a, b)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
 )
-def test_signum(x: int) -> None:
-    assert signum({var.x: x}) == min(x, 1)
+def test_signum(a: int) -> None:
+    assert signum({var.a: a}) == min(a, 1)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_quot(x: int, y: int) -> None:
-    assert quot({var.x: x, var.y: y}) == (x // y if y > 0 else (x + 1))
+def test_quot(a: int, b: int) -> None:
+    assert quot({var.a: a, var.b: b}) == (a // b if b > 0 else (a + 1))
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_rem(x: int, y: int) -> None:
-    assert rem({var.x: x, var.y: y}) == (x % y if y > 0 else 0)
+def test_rem(a: int, b: int) -> None:
+    assert rem({var.a: a, var.b: b}) == (a % b if b > 0 else 0)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_is_divisible(x: int, y: int) -> None:
-    assert is_divisible({var.x: x, var.y: y}) == int(divides(x, y))
+def test_is_divisible(a: int, b: int) -> None:
+    assert is_divisible({var.a: a, var.b: b}) == int(divides(a, b))
 
 
 @pytest_parametrize_kwargs(
@@ -132,30 +132,30 @@ def test_is_divisible(x: int, y: int) -> None:
     dict(divisor=8, count=4),
 )
 def test_divisor_count(divisor: int, count: int) -> None:
-    assert divisor_count({var.x: divisor}) == count
+    assert divisor_count({var.a: divisor}) == count
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_is_leq(x: int, y: int) -> None:
-    assert is_leq({var.x: x, var.y: y}) == int(x <= y)
+def test_is_leq(a: int, b: int) -> None:
+    assert is_leq({var.a: a, var.b: b}) == int(a <= b)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 10),
-    y=repeat3(random.randint, 0, 10),
+    a=repeat3(random.randint, 0, 10),
+    b=repeat3(random.randint, 0, 10),
 )
-def test_is_equal(x: int, y: int) -> None:
-    assert is_equal({var.x: x, var.y: y}) == int(x == y)
+def test_is_equal(a: int, b: int) -> None:
+    assert is_equal({var.a: a, var.b: b}) == int(a == b)
 
 
 @pytest_parametrize_lists(
-    x=repeat3(random.randint, 0, 8),
+    a=repeat3(random.randint, 0, 8),
 )
-def test_is_prime(x: int) -> None:
-    assert is_prime({var.x: x}) == int(x > 0 and is_prime_naive(x))
+def test_is_prime(a: int) -> None:
+    assert is_prime({var.a: a}) == int(a > 0 and is_prime_naive(a))
 
 
 def test_prime_sequence() -> None:

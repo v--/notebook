@@ -39,11 +39,11 @@ class TermVariableVisitor(TermVisitor[PrimitiveRecursiveFunction]):
 
             case '+':
                 left, right = (self.visit(arg) for arg in term.arguments)
-                return Superposition(addition, {var.x: left, var.y: right})
+                return Superposition(addition, {var.a: left, var.b: right})
 
             case '⋅':
                 left, right = (self.visit(arg) for arg in term.arguments)
-                return Superposition(multiplication, {var.x: left, var.y: right})
+                return Superposition(multiplication, {var.a: left, var.b: right})
 
             case _:
                 raise UnrecognizedSymbolError(f'Unknown {term.symbol.get_kind_string()} symbol {term.symbol}')
