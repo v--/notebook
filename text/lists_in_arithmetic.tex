@@ -1,122 +1,140 @@
-\section{Arithmetic encoding}\label{sec:arithmetic_encoding}
+\section{Lists in arithmetic}\label{sec:lists_in_arithmetic}
+
+\begin{remark}\label{rem:arithmetic_encoding_of_lists}
+  We will present two ways that allow encoding a list of numbers as a number.
+
+  The first one, introduced in \cref{def:prime_list_encoding}, uses powers of consecutive prime numbers to encode lists. For example, \( (a, b, c) \) can be encoded as \( 2^a 3^b 5^c \). We will show in \cref{thm:arithmetic_encoding_primitive_recursive} that the functions involved is \hyperref[def:primitive_recursive_function]{primitive recursive}.
+
+  On the other hand, in order to prove \fullref{thm:primitive_recursion_via_minimization}, we will need to define list encoding without primitive recursion. This is more difficult because we cannot rely on either exponentiation or prime numbers.
+
+  G\"odel's ternary \( \beta \)-function, introduced in \cref{def:godels_beta_function}, is used as an ad-hoc encoding of lists in \hyperref[def:peano_arithmetic]{Peano arithmetic}, in order to prove that \hyperref[def:primitive_recursive_function]{primitive recursion} can be simulated via \hyperref[def:mu_recursive_function]{unbounded minimization}. One way to do this is to show that \( \beta \) is \hyperref[def:pa_representability/function_via_formula]{representable} in \logic{PA}. This, however, requires us to prove \fullref{alg:integer_division} in formal \logic{PA}, which is tedious. Such a proof can be found in \textcite[prop. 3.11]{Mendelson2015Logic}.
+
+  Our purpose is to prove \fullref{thm:primitive_recursion_via_minimization} within the metatheory, so we will reduce the ternary \( \beta \)-function to a binary function using the pairing discussed in \cref{ex:mu_arithmetical_pairing}, and then use this to define list encoding in \cref{def:beta_function_list_encoding}. This approach is based on that of \textcite[\S 4.2]{Hinman2005Logic}, but uses the \( \beta \)-function instead of his ad-hoc coding.
+
+  As a downside of the latter approach, even though the decoding using the \( \beta \) function is primitive recursive, the encoding relies on \fullref{thm:modular_chinese_remainder_theorem}, and is much more difficult to handle formally than the first prime-based encoding. Furthermore, the method does not allow to meaningfully determine the length of an encoded list --- see \cref{ex:length_of_beta_function_list_encoding}.
+\end{remark}
 
 \paragraph{Prime-based encoding of lists}
 
-\begin{definition}\label{def:arithmetic_encoding_of_lists}\mimprovised
-  \Fullref{thm:fundamental_theorem_of_arithmetic} hints at encoding \hyperref[def:ordered_tuple]{lists} if natural numbers into a product of prime powers.
+As an exception to the general rule of considering function argument lists to be one-based, as per \cref{rem:peano_arithmetic/zero}, here we treat them as zero-based because their index is to be treated as a natural number.
 
-  Let \( \seq{ p_k }_{k=1}^\infty \) be the (one-based) enumeration of all \hyperref[def:prime_number]{prime numbers}. Consider the \hyperref[def:formal_language/kleene_star]{Kleene star} \( \BbbN^* \) containing all lists of natural numbers. We will encode these as natural numbers. Denote the set of \enquote{well-formed} encodings by
+\begin{definition}\label{def:prime_list_encoding}\mimprovised
+  \Fullref{thm:fundamental_theorem_of_arithmetic} hints at encoding \emph{zero-based} \hyperref[def:ordered_tuple]{lists} if natural numbers into a product of prime powers.
+
+  Let \( \seq{ p_i }_{i=0}^\infty \) be the enumeration of all \hyperref[def:prime_number]{prime numbers}. Consider the \hyperref[def:formal_language/kleene_star]{Kleene star} \( \BbbN^* \) containing all lists of natural numbers. We will encode these as natural numbers. Denote the set of \enquote{well-formed} encodings by
   \begin{equation*}
-    \BbbE \coloneqq \set*{ \prod_{k=1}^n p_k^{a_k + 1} \given* a_1, \ldots, a_n \in \BbbN }.
+    \BbbE \coloneqq \set*{ \prod_{i=0}^n p_i^{a_i + 1} \given* a_0, \ldots, a_n \in \BbbN }.
   \end{equation*}
 
   The well-formed encodings only have positive powers of the first \( n \) consecutive primes in their decomposition. An example of an ill-formed encoding is \( 2^{x+1} 5^{y+1} \), where \( 2 \) and \( 5 \) are not consecutive.
 
   \begin{thmenum}
-    \thmitem{def:arithmetic_encoding_of_lists/encoding} We can encode any list in \( \BbbN^* \) using
+    \thmitem{def:prime_list_encoding/encoding} We can encode any list in \( \BbbN^* \) using
     \begin{equation*}
       \begin{aligned}
         &\sharp: \BbbN^* \to \BbbE, \\
-        &\sharp(a_1, \ldots, a_n) \coloneqq \smash{\prod_{k=1}^n p_k^{a_k + 1}}.
+        &\sharp(a_0, \ldots, a_{n-1}) \coloneqq \smash{\prod_{i<n} p_i^{a_i + 1}}.
       \end{aligned}
     \end{equation*}
 
-    \thmitem{def:arithmetic_encoding_of_lists/projection}\mcite[def. 4.2.23(ii)]{Hinman2005Logic} We can define projection maps even for ill-formed encodings:
+    We suppose that the empty product \( \sharp() \) is \( 1 \).
+
+    \thmitem{def:prime_list_encoding/projection}\mcite[def. 4.2.23(ii)]{Hinman2005Logic} We can define projection maps even for ill-formed encodings:
     \begin{equation*}
       \begin{aligned}
-        &\pi_k: \BbbN \to \BbbN, \\
-        &\pi_k(s) \coloneqq \min\set*{ b \in \BbbN \given* p_k^{b+2} \T{does not divide} s }.
+        &\pi_i: \BbbN \to \BbbN, \\
+        &\pi_i(s) \coloneqq \min\set*{ b \in \BbbN \given* p_i^{b+2} \T{does not divide} s }.
       \end{aligned}
     \end{equation*}
 
     This is technically the predecessor of the \hyperref[def:padic_valuation]{\( p_k \)-adic valuation} \( v_{p_k}(s) \) of \( s \). If such a predecessor does not exist, then \( \pi_k(s) \) is zero, although it may be more appropriate to leave \( \pi_k(s) \) undefined.
 
-    \thmitem{def:arithmetic_encoding_of_lists/length}\mcite[def. 4.2.26(i)]{Hinman2005Logic} To determine the length of a list encoded by a natural number, we can use
+    \thmitem{def:prime_list_encoding/length}\mcite[def. 4.2.26(i)]{Hinman2005Logic} To determine the length of a list encoded by a natural number, we can use
     \begin{equation*}
       \begin{aligned}
         &\len: \BbbN \to \BbbN, \\
-        &\len(s) \coloneqq \min\set*{ i \in \BbbN \given* p_{i+1} \T{does not divide} s }.
+        &\len(s) \coloneqq \min\set*{ i \in \BbbN \given* p_i \T{does not divide} s }.
       \end{aligned}
     \end{equation*}
 
-    This function is only concerned with the largest prime divisor, and thus it gives the length even for ill-formed encodings. However, it is safe to use the projection function \( \pi_k \) when \( k \leq \len(s) \).
+    This function is only concerned with the largest prime divisor, and thus it gives the length even for ill-formed encodings. However, it is safe to use the projection function \( \pi_i \) when \( i < \len(s) \).
 
     Note that, to reduce confusion, we use \( i \) for zero-based indexing of prime numbers and \( k \) for one-based indexing.
 
-    \thmitem{def:arithmetic_encoding_of_lists/characteristic}\mcite[def. 4.2.26(ii)]{Hinman2005Logic} With the help of the length function, we can define a characteristic function for \( \BbbE \):
+    \thmitem{def:prime_list_encoding/characteristic}\mcite[def. 4.2.26(ii)]{Hinman2005Logic} With the help of the length function, we can define a characteristic function for \( \BbbE \):
     \begin{equation*}
       \begin{aligned}
         &\chi_\BbbE: \BbbN \to \set{ 0, 1 }, \\
-        &\chi_\BbbE(s) \coloneqq \prod_{k=1}^{\len(s)} \sgn\parens[\big]{ \underbrace{(1 \dotminus \chi_\mid(p_k, s)) + \chi_\leq(k, \len(s))}_{p_k \mid s \T*{implies} k \leq \len(s)} }.
+        &\chi_\BbbE(s) \coloneqq \prod_{i=0}^{\mathclap{\len(s) - 1}} \sgn\parens[\big]{ \underbrace{(1 \dotminus \chi_\mid(p_i, s)) + \chi_<(i, \len(s))}_{p_i \mid s \T*{implies} i < \len(s)} }.
       \end{aligned}
     \end{equation*}
 
-    \thmitem{def:arithmetic_encoding_of_lists/concatenation}\mcite[def. 4.2.26]{Hinman2005Logic} Finally, we define concatenation of encoded lists as
+    \thmitem{def:prime_list_encoding/concatenation}\mcite[def. 4.2.26]{Hinman2005Logic} Finally, we define concatenation of encoded lists as
     \begin{equation*}
       \begin{aligned}
         &\ast: \BbbN^2 \to \BbbN, \\
-        &s \ast t \coloneqq s \cdot \prod_{k=1}^{\mathclap{\len(t)}} p_{\len(s) + k}^{\pi_k(t) + 1}.
+        &s \ast t \coloneqq s \cdot \prod_{i=0}^{\mathclap{\len(t) - 1}} p_{\len(s) + i}^{\pi_i(t) + 1}.
       \end{aligned}
     \end{equation*}
 
-    \thmitem{def:arithmetic_encoding_of_lists/decoding} Using the length and projections, we can implement decoding:
+    \thmitem{def:prime_list_encoding/decoding} Using the length and projections, we can implement decoding:
     \begin{equation*}
       \begin{aligned}
         &\flat: \BbbN \to \BbbN^*, \\
-        &\flat(s) \coloneqq \parens[\big]{ \pi_1(s), \ldots, \pi_{\len(s)}(s) }.
+        &\flat(s) \coloneqq \parens[\big]{ \pi_0(s), \ldots, \pi_{\len(s) - 1}(s) }.
       \end{aligned}
     \end{equation*}
   \end{thmenum}
 \end{definition}
 \begin{comments}
-\item This encoding scheme is implemented in \cite{notebook:code} as
+  \item This encoding is implemented in \cite{notebook:code} as
   \begin{CodeRefDisplay}
-    \GetCodeRef{def:arithmetic_encoding_of_lists}
+    \GetCodeRef{def:prime_list_encoding}
   \end{CodeRefDisplay}
 \end{comments}
 
-\begin{proposition}\label{thm:def:arithmetic_encoding_of_lists}
-  The prime-based encoding of lists from \cref{def:arithmetic_encoding_of_lists} has the following basic properties:
+\begin{proposition}\label{thm:def:prime_list_encoding}
+  The prime-based encoding of lists from \cref{def:prime_list_encoding} has the following basic properties:
   \begin{thmenum}
-    \thmitem{thm:def:arithmetic_encoding_of_lists/compatibility} For any list \( a_1, \ldots, a_n \) of natural numbers and any \( k = 1, \ldots, n \), we have
+    \thmitem{thm:def:prime_list_encoding/compatibility} For any list \( a_0, \ldots, a_{n-1} \) of natural numbers and any \( i < n \), we have
     \begin{equation*}
-      \pi_k(\sharp(a_1, \ldots, a_n)) = a_k.
+      \pi_i(\sharp(a_0, \ldots, a_{n-1})) = a_i.
     \end{equation*}
 
-    \thmitem{thm:def:arithmetic_encoding_of_lists/extensionality} The encoding satisfies a variant of \cref{thm:indexed_family_extensionality}:
+    \thmitem{thm:def:prime_list_encoding/extensionality} The encoding satisfies a variant of \cref{thm:indexed_family_extensionality}:
     \begin{equation*}
-      s = t \T{if and only if} \pi_k(s) = \pi_k(t) \T{for every index} k > 0.
+      s = t \T{if and only if} \pi_k(s) = \pi_k(t) \T{for every index} i.
     \end{equation*}
 
-    \thmitem{thm:def:arithmetic_encoding_of_lists/concatenation_associative} Concatenation is associative:
+    \thmitem{thm:def:prime_list_encoding/concatenation_associative} Concatenation is associative:
     \begin{equation*}
-      \sharp(a_1, \ldots, a_n, b_1, \ldots, b_m) = \sharp(a_1, \ldots, a_n) \ast \sharp(b_1, \ldots, b_m).
+      \sharp(a_0, \ldots, a_{n-1}, b_0, \ldots, b_{m-1}) = \sharp(a_0, \ldots, a_{n-1}) \ast \sharp(b_0, \ldots, b_{m-1}).
     \end{equation*}
   \end{thmenum}
 \end{proposition}
 \begin{proof}
-  \SubProofOf{thm:def:arithmetic_encoding_of_lists/compatibility}
+  \SubProofOf{thm:def:prime_list_encoding/compatibility}
   \begin{equation*}
-    \pi_k(\sharp(a_1, \ldots, a_n)) = \min\set*{ b \in \BbbN \given* p_k^{b+2} \T{does not divide} \prod_{k=1}^n p_k^{a_k+1} } = a_k.
+    \pi_i(\sharp(a_0, \ldots, a_{n-1})) = \min\set*{ b \in \BbbN \given* p_k^{b+2} \T{does not divide} \prod_{i<n} p_i^{a_i+1} } = a_i.
   \end{equation*}
 
-  \SubProofOf{thm:def:arithmetic_encoding_of_lists/extensionality} \Fullref{thm:fundamental_theorem_of_arithmetic} implies that
+  \SubProofOf{thm:def:prime_list_encoding/extensionality} \Fullref{thm:fundamental_theorem_of_arithmetic} implies that
   \begin{align*}
-    s = \prod_{k=1}^\infty \underbrace{v_{p_k}(s)}_{\pi_k(s)}
+    s = \prod_{i=0}^\infty \underbrace{v_{p_i}(s)}_{\pi_i(s)}
     &&
-    t = \prod_{k=1}^\infty \pi_k(t),
+    t = \prod_{i=0}^\infty \pi_i(t),
   \end{align*}
   where only finitely many multiplicands are different from \( 1 \).
 
-  \SubProofOf{thm:def:arithmetic_encoding_of_lists/concatenation_associative} Straightforward induction on \( m \).
+  \SubProofOf{thm:def:prime_list_encoding/concatenation_associative} Straightforward induction on \( m \).
 \end{proof}
 
 \begin{proposition}\label{thm:arithmetic_encoding_primitive_recursive}
-  Most functions in \cref{def:arithmetic_encoding_of_lists} are \hyperref[def:mu_recursive_relation]{primitive recursive}. More precisely:
+  The functions in \cref{def:prime_list_encoding} are \hyperref[def:mu_recursive_relation]{primitive recursive}. More precisely:
   \begin{thmenum}
     \thmitem{thm:arithmetic_encoding_primitive_recursive/encoding} For every fixed \( n \), the restriction of \( \sharp \) to \( \BbbN^n \) is primitive recursive.
 
-    \thmitem{thm:arithmetic_encoding_primitive_recursive/projection} If we pack the projections into a single binary function \( P(i, s) \coloneqq \pi_{i+1}(s) \), this function will be primitive recursive.
+    \thmitem{thm:arithmetic_encoding_primitive_recursive/projection} If we pack the projections into a single binary function \( P(i, s) \coloneqq \pi_i(s) \), this function will be primitive recursive.
 
     \thmitem{thm:arithmetic_encoding_primitive_recursive/length} The function \( \len \) is also primitive recursive.
 
@@ -131,16 +149,16 @@
 \begin{proof}
   \SubProofOf{thm:arithmetic_encoding_primitive_recursive/encoding} For a fixed \( n \), consider the encoding function
   \begin{equation*}
-    \sharp(a_1, \ldots, a_n) = \prod_{k=1}^n p_k^{a_k + 1}.
+    \sharp(a_0, \ldots, a_{n-1}) = \prod_{i=0}^n p_i^{a_i+1}.
   \end{equation*}
 
-  For every \( k \), the expression \( p_k^{a_k + 1} \) raises a constant \( p_k \) to the successor of \( a_k \). Both constant functions and the successor function are initial, while exponentiation is primitive recursive by \cref{thm:pa_operations_are_primitive_recursive}, so \( p_k^{a_k + 1} \) is primitive recursive as a function of \( a_k \).
+  For every \( i \), the expression \( p_i^{a_i+1} \) raises a constant \( p_i \) to the successor of \( a_i \). Both constant functions and the successor function are initial, while exponentiation is primitive recursive by \cref{thm:pa_operations_are_primitive_recursive}, so \( p_i^{a_i+1} \) is primitive recursive as a function of \( a_i \).
 
-  Then \( \sharp(a_1, \ldots, a_n) \) is also primitive recursive as the composition of \( n - 1 \) binary multiplications of primitive recursive functions.
+  Then \( \sharp(a_0, \ldots, a_{n-1}) \) is also primitive recursive as the composition of \( n - 1 \) binary multiplications of primitive recursive functions.
 
   \SubProofOf{thm:arithmetic_encoding_primitive_recursive/projection} Whenever \( s \) is an encoded \( n \)-tuple and \( i < n \), we can rewrite \( P(i, s) \) as
   \begin{equation*}
-    P(i, s) = \min\set{ b \in \BbbN \given p_{i+1}^{b+2} \T{does not divide} s }.
+    P(i, s) = \min\set{ b \in \BbbN \given p_i^{b+2} \T{does not divide} s }.
   \end{equation*}
 
   We can further rewrite it via \hyperref[def:bounded_minimization]{bounded minimization} as
@@ -149,20 +167,20 @@
   \end{equation*}
   where
   \begin{equation*}
-    g(i, s, u, b) \coloneqq \chi_\mid(p_{i+1}^{b+2}, s).
+    g(i, s, u, b) \coloneqq \chi_\mid(p_i^{b+2}, s).
   \end{equation*}
 
-  Unlike in the previous cases, here we regard \( p_{i+1} \) as a function of \( i \). We have shown in \cref{thm:prime_sequence_is_primitive_recursive} that the zero-based prime sequence is primitive recursive, and hence so the shifted one-based prime sequence. Then \( p_{i+1}^{b+2} \) is a primitive recursive function of \( i \) and \( b \).
+  Unlike in the previous case, here we regard \( p_i \) as a function of \( i \). We have shown in \cref{thm:prime_sequence_is_primitive_recursive} that the zero-based prime sequence is primitive recursive. Then \( p_i^{b+2} \) is a primitive recursive function of \( i \) and \( b \).
 
   Furthermore, \( \chi_\mid \) is the characteristic function of divisibility, which we have shown in \cref{thm:divisibility_is_primitive_recursive} to be primitive recursive. Thus, \( g \) is primitive recursive as a composition of primitive recursive functions.
 
-  Minimizing \( g \) on \( b \) gives the least value of \( b < u \) for which \( g(i, s, u, b) \) is zero, which happens when \( p_{i+1}^{b+2} \) does not divide \( s \).
+  Minimizing \( g \) on \( b \) gives the least value of \( b < u \) for which \( g(i, s, u, b) \) is zero, which happens when \( p_i^{b+2} \) does not divide \( s \).
 
-  If \( p_{i+1}^{b+1} \) divides \( s \), then \( b \) is strictly bounded by \( s \), so \( s \) is suitable as an upper bound for the minimization.
+  If \( p_i^{b+1} \) divides \( s \), then \( b \) is strictly bounded by \( s \), so \( s \) is suitable as an upper bound for the minimization.
 
   \SubProofOf{thm:arithmetic_encoding_primitive_recursive/length} Now consider the length function
   \begin{equation*}
-    \len(s) = \min\set{ i \in \BbbN \given p_{i+1} \T{does not divide} s }.
+    \len(s) = \min\set{ i \in \BbbN \given p_i \T{does not divide} s }.
   \end{equation*}
 
   Similarly to the previous case, we rewrite \( \len \) via bounded minimization as
@@ -171,7 +189,7 @@
   \end{equation*}
   where
   \begin{equation*}
-    g(s, u, i) \coloneqq \chi_\mid(p_{i+1}, s).
+    g(s, u, i) \coloneqq \chi_\mid(p_i, s).
   \end{equation*}
 
   A divisor of \( s \) cannot exceed \( s \), so it is suitable as an upper bound for its prime divisors.
@@ -184,14 +202,14 @@
   \end{equation*}
   where
   \begin{equation*}
-    f(s, n) \coloneqq \prod_{k=1}^n \sgn\parens[\big]{ (1 \dotminus \chi_\mid(p_k, s)) + \chi_\leq(k, \len(s)) }.
+    f(s, n) \coloneqq \prod_{i<n} \sgn\parens[\big]{ (1 \dotminus \chi_\mid(p_i, s)) + \chi_<(i, \len(s)) }.
   \end{equation*}
 
   We can define \( f(s, n) \) via primitive recursion:
   \begin{equation*}
     f(s, n) = \begin{cases}
-      1,                                                                         &n = 0, \\
-      f(s, n - 1) \cdot (1 \dotminus \chi_\mid(p_n, s)) + \chi_\leq(n, \len(s)), &n > 0.
+      1,                                                                                                   &n = 0, \\
+      f(s, n - 1) \cdot \sgn\parens[\big]{ (1 \dotminus \chi_\mid(p_{n-1}, s)) + \chi_<(n - 1, \len(s)) }, &n > 0.
     \end{cases}
   \end{equation*}
 
@@ -203,22 +221,22 @@
   \end{equation*}
   where
   \begin{equation*}
-    f(s, t, n) \coloneqq \prod_{k=1}^n p_{\len(s) + k}^{\pi_k(t) + 1}.
+    f(s, t, n) \coloneqq \prod_{i<n} p_{\len(s) + i}^{\pi_i(t) + 1}.
   \end{equation*}
 
   We can rewrite \( f \) via primitive recursion as
   \begin{equation*}
     f(s, t, n) = \begin{cases}
-      1,                                                   &n = 0, \\
-      f(s, t, n - 1) \cdot p_{\len(s) + n}^{\pi_n(t) + 1}, &n > 0.
+      1,                                                             &n = 0, \\
+      f(s, t, n - 1) \cdot p_{\len(s) + (n - 1)}^{\pi_{n-1}(t) + 1}, &n > 0.
     \end{cases}
   \end{equation*}
 
-  Based on the previous proofs, we can conclude that \( p_{\len(s) + n}^{\pi_n(t) + 1} \) is primitive recursive as a function of \( s \), \( t \) and \( n \). Therefore, \( f \) and \( {\ast} \) are also primitive recursive.
+  Based on the previous proofs, we can conclude that \( p_{\len(s) + i}^{\pi_n(t) + 1} \) is primitive recursive as a function of \( s \), \( t \) and \( i \). Therefore, \( f \) and \( {\ast} \) are also primitive recursive.
 \end{proof}
 
 \begin{definition}\label{def:arithmetic_course_of_values}\mimprovised
-  Based on the encoding operator \( \sharp \) from \cref{def:arithmetic_encoding_of_lists/encoding}, for every function \( f: \BbbN^{n+1} \to \BbbN \), we define the function
+  Based on the encoding operator \( \sharp \) from \cref{def:prime_list_encoding/encoding}, for every function \( f: \BbbN^{n+1} \to \BbbN \), we define the function
   \begin{equation*}
     \sharp_f(a_1, \ldots, a_n, b) \coloneqq \sharp(f(a_1, \ldots, a_n, 0), \ldots, f(a_1, \ldots, a_n, b - 1)).
   \end{equation*}
@@ -248,6 +266,10 @@
   Therefore, if \( f \) is primitive recursive (resp. \( \mu \)-recursive), so is \( \sharp_f \).
 \end{proof}
 
+\paragraph{Course-of-values recursion}
+
+Here the function arguments lists are one-based, as per \cref{rem:peano_arithmetic/zero}.
+
 \begin{theorem}[Course-of-values recursion]\label{thm:course_of_values_recursion}\mcite[thm. 4.2.30]{Hinman2005Logic}
   For any function \( g: \BbbN^{n+2} \to \BbbN \), there exists a unique function \( f: \BbbN^{n+1} \to \BbbN \) such that, for every \( y \), we have
   \begin{equation}\label{eq:thm:course_of_values_recursion}
@@ -260,8 +282,8 @@
   We define an auxiliary function \( h \) by primitive recursion, similarly to the recursion in the proof of \cref{thm:course_of_values_is_primitive_recursive}:
   \begin{equation*}
     h(a_1, \ldots, a_n, b) = \begin{cases}
-      1,                                                                                              &y = 0, \\
-      h(a_1, \ldots, a_n, b - 1) \ast \sharp(g(a_1, \ldots, a_n, b - 1, h(a_1, \ldots, a_n, b - 1))), &y > 0.
+      1,                                                                                              &b = 0, \\
+      h(a_1, \ldots, a_n, b - 1) \ast \sharp(g(a_1, \ldots, a_n, b - 1, h(a_1, \ldots, a_n, b - 1))), &b > 0.
     \end{cases}
   \end{equation*}
 
@@ -286,10 +308,10 @@
   Suppose that \( \seq{ a_n }_{n=0}^\infty \) satisfies \eqref{eq:thm:autonomous_recurrence_is_recursive}. Consider the helper function
   \begin{equation*}
     g(n, s) \coloneqq \begin{cases}
-      a_0,                           &n = 0, \\
-      \vdots                         &\vdots \\
-      a_{k-1},                       &n = k - 1, \\
-      f(\pi_k(s), \ldots, \pi_1(s)), &n \geq k.
+      a_0,                               &n = 0, \\
+      \vdots                             &\vdots \\
+      a_{k-1},                           &n = k - 1, \\
+      f(\pi_{k-1}(s), \ldots, \pi_0(s)), &n \geq k.
     \end{cases}
   \end{equation*}
 
@@ -315,14 +337,6 @@
 
 \paragraph{G\"odel's \( \beta \)-function}
 
-\begin{remark}\label{rem:godels_beta_function}
-  G\"odel's \( \beta \)-function, as defined in \cref{def:godels_beta_function}, is used as an ad-hoc encoding of lists in \hyperref[def:peano_arithmetic]{Peano arithmetic}, in order to prove that \hyperref[def:primitive_recursive_function]{primitive recursion} can be simulated via \hyperref[def:mu_recursive_function]{unbounded minimization}.
-
-  One way to do this is to show that \( \beta \) is \hyperref[def:pa_representability/function_via_formula]{representable} in \logic{PA}. This, however, requires us to prove \fullref{alg:integer_division} in formal \logic{PA}, which is tedious. Such a proof can be found in \textcite[prop. 3.11]{Mendelson2015Logic}.
-
-  Our purpose is to prove \fullref{thm:primitive_recursion_via_minimization} within the metatheory, so we will reduce the arguments to the \( \beta \)-function to a single number via the pairing discussed in \cref{ex:mu_arithmetical_pairing}, and then use this to define list encoding in \cref{def:mu_arithmetical_encoding_of_lists}. This approach is based on that of \textcite[\S 4.2]{Hinman2005Logic}, but uses the \( \beta \)-function instead of ad-hoc coding.
-\end{remark}
-
 \begin{definition}\label{def:godels_beta_function}\mcite[240]{Kleene1971Metamathematics}
   We define \term{G\"odel's \( \beta \)-function} on natural numbers as
   \begin{equation*}
@@ -343,7 +357,7 @@
 \end{proof}
 
 \begin{lemma}\label{thm:godels_beta_function_lemma}\mcite[lemma. 3.23]{Mendelson2015Logic}
-  For any zero-based tuple \( a_0, \ldots, a_n \) of natural numbers, there exist \( c \) and \( d \) such that, for \( i = 0, \ldots, {n - 1} \), we have
+  For any zero-based tuple \( a_0, \ldots, a_{n-1} \) of natural numbers, there exist \( c \) and \( d \) such that, for \( i < n \), we have
   \begin{equation*}\label{eq:thm:godels_beta_function_lemma}
     \beta(c, d, i) = a_i.
   \end{equation*}
@@ -354,16 +368,16 @@
     \beta(a_0, a_0 + 1, 0) = \rem(a_0, 1 \cdot a_0 + 1) = a_0.
   \end{equation*}
 
-  Otherwise, suppose that \( n \geq 2 \). Let \( k \coloneqq \max\set{ n, a_0, \ldots, a_n } \) and \( d \coloneqq k! \). The equation \eqref{eq:thm:godels_beta_function_lemma} expands to
+  Otherwise, suppose that \( n \geq 2 \). Let \( k \coloneqq \max\set{ n, a_0, \ldots, a_{n-1} } \) and \( d \coloneqq k! \). For every \( i < n \), the equation \eqref{eq:thm:godels_beta_function_lemma} expands to
   \begin{equation*}
     \rem(c, (i + 1) \cdot d + 1) = a_i.
   \end{equation*}
 
-  It can be solved by \fullref{thm:modular_chinese_remainder_theorem}, as long as we can prove that, whenever \( i < j \), the numbers \( (i + 1) \cdot d + 1 \) and \( (j + 1) \cdot d + 1 \) are coprime.
+  Since \( d \geq k \geq a_i \) for every \( i < n \), this system of equations can be solved by \fullref{thm:modular_chinese_remainder_theorem}, as long as we can prove that, whenever \( i < j \), the numbers \( (i + 1) \cdot d + 1 \) and \( (j + 1) \cdot d + 1 \) are coprime.
 
   Aiming at a contradiction, suppose that \( p \) is a prime divisor of \( (i + 1) \cdot d + 1 \) and \( (j + 1) \cdot d + 1 \). Then \( p \) divides their difference \( (j - i) \cdot d \) and, by \fullref{thm:euclids_lemma}, \( p \) divides \( j - i \) or \( d \) (or both).
 
-  However, \( i \leq n \) and \( j \leq n \) together imply that \( j - i \leq n \leq k \), so \( j - i \) divides \( d = k! \). It follows that, if \( j - i \) divides \( p \), it divides \( d \). So, in both cases above, \( p \) divides \( d \).
+  However, \( i < j < n \) implies that \( j - i < n \leq k \), so \( j - i \) divides \( d = k! \). It follows that, if \( j - i \) divides \( p \), it divides \( d \). So, in both cases above, \( p \) divides \( d \).
 
   Since \( n \geq 2 \), we have \( k = d \geq 2 \), and \( (i + 1) \cdot d \geq 2 \) for any \( i \). Then \cref{thm:n_plus_1_coprime} implies that \( p \) cannot divide both \( (i + 1) \cdot d \) and \( (i + 1) \cdot d + 1 \), so \( p \) cannot divide \( d \).
 
@@ -373,7 +387,7 @@
 \paragraph{Recursion in Peano arithmetic}
 
 \begin{definition}\label{def:mu_arithmetical_function}
-  Based on how we defined the set \( \op*{Rec} \) of \( \mu \)-recursive functions in \cref{def:mu_recursive_function}, we will define another set \( \op*{Rec}_{\logic{PA}} \).
+  Based on how we defined the set \( \op*{Rec} \) of \( \mu \)-recursive functions in \cref{def:mu_recursive_function}, we will define another set \( \op*{Rec}_{\logic{PA}} \)
 
   Compared to \( \op*{Rec} \), in \( \op*{Rec}_{\logic{PA}} \) we avoid primitive recursion, but extend initial functions with the primitives of \hyperref[def:peano_arithmetic]{Peano arithmetic} --- addition and multiplication, as well as the characteristic functions \( \chi_< \) and \( \chi_\leq \) from \cref{def:peano_arithmetic_ordering}.
 
@@ -393,12 +407,12 @@
 \end{proof}
 
 \begin{example}\label{ex:mu_arithmetical_pairing}
-  As in \cite[def. 4.2.35]{Hinman2005Logic}, we can encode pairs of natural numbers via the function
+  We will now study a \hyperref[def:mu_arithmetical_function]{\( \mu \)-arithmetical} encoding of pairs of natural numbers, based on \cite[def. 4.2.35]{Hinman2005Logic}. We start with the function
   \begin{equation*}
     P_+(a, b) \coloneqq (a + b)^2 + b.
   \end{equation*}
 
-  This function is obviously \hyperref[def:mu_arithmetical_function]{\( \mu \)-arithmetical}. We claim that
+  We claim that
   \begin{equation*}
     P_+(a, b) = P_+(c, d) \T{if and only if} a = c \T{and} b = d.
   \end{equation*}
@@ -482,22 +496,22 @@
   is (total) \( \mu \)-arithmetical for every \( c \), \( d \) and \( i \).
 \end{proof}
 
-\begin{definition}\label{def:mu_arithmetical_encoding_of_lists}
-  For the purpose of proving \fullref{thm:primitive_recursion_via_minimization}, without using \hyperref[def:primitive_recursive_function]{primitive recursion}, we can provide an encoding of lists similar to \cref{def:arithmetic_encoding_of_lists} via \hyperref[def:godels_beta_function]{G\"odel's \( \beta \)-function}.
+\begin{definition}\label{def:beta_function_list_encoding}
+  For the purpose of proving \fullref{thm:primitive_recursion_via_minimization}, without using \hyperref[def:primitive_recursive_function]{primitive recursion}, we can provide an encoding of lists similar to \cref{def:prime_list_encoding}, via \hyperref[def:godels_beta_function]{G\"odel's \( \beta \)-function}.
 
   \begin{thmenum}
-    \thmitem{def:mu_arithmetical_encoding_of_lists/encoding} We can encode any list in \( \BbbN^* \) using
+    \thmitem{def:beta_function_list_encoding/encoding} We can encode any list in \( \BbbN^* \) using
     \begin{equation*}
       \begin{aligned}
         &\sharp^\beta: \BbbN^* \to \BbbN, \\
-        &\sharp^\beta(a_1, \ldots, a_n) \coloneqq P_+(c, d),
+        &\sharp^\beta(a_0, \ldots, a_{n-1}) \coloneqq P_+(c, d),
       \end{aligned}
     \end{equation*}
     where \( P_+ \) is the pairing function from \cref{ex:mu_arithmetical_pairing}, while \( c \) and \( d \) are the arguments to the \( \beta \)-function constructed as in \cref{thm:godels_beta_function_lemma}.
 
     Note that it is irrelevant for \fullref{thm:primitive_recursion_via_minimization} whether \( \sharp_\beta \) is \( \mu \)-arithmetical.
 
-    \thmitem{def:mu_arithmetical_encoding_of_lists/projection} The projections are more subtle:
+    \thmitem{def:beta_function_list_encoding/projection} The projections are more subtle:
     \begin{equation*}
       \begin{aligned}
         &\pi_i^\beta: \BbbN \to \BbbN, \\
@@ -509,11 +523,14 @@
   \end{thmenum}
 \end{definition}
 \begin{comments}
-  \item Unlike in \cref{def:arithmetic_encoding_of_lists}, here we consider zero-based lists of length \( n + 1 \) because that is what we will find convenient in \fullref{thm:primitive_recursion_via_minimization}.
+  \item This encoding is implemented in \cite{notebook:code} as
+  \begin{CodeRefDisplay}
+    \GetCodeRef{def:beta_function_list_encoding}
+  \end{CodeRefDisplay}
 \end{comments}
 
 \begin{proposition}\label{thm:mu_arithmetical_projections}
-  If, as in \cref{def:arithmetic_encoding_of_lists/projection}, we pack the \hyperref[def:mu_arithmetical_encoding_of_lists/projection]{\( \beta \)-based projections} \( \pi_i^\beta \) into a single binary function \( P(i, s) \coloneqq \pi_i^\beta(s) \), this function will be (partial) \( \mu \)-arithmetical.
+  If, as in \cref{def:prime_list_encoding/projection}, we pack the \hyperref[def:beta_function_list_encoding/projection]{\( \beta \)-based projections} \( \pi_i^\beta \) into a single binary function \( P(i, s) \coloneqq \pi_i^\beta(s) \), this function will be (partial) \( \mu \)-arithmetical.
 \end{proposition}
 \begin{proof}
   By \cref{thm:godels_beta_function_is_mu_arithmetical}, \( \beta \) is a total \( \mu \)-arithmetical function. By our discussion in \cref{ex:mu_arithmetical_pairing}, \( P_{-l} \) and \( P_{-r} \) are partial \( \mu \)-arithmetical. Then their composition
@@ -524,18 +541,30 @@
 \end{proof}
 
 \begin{proposition}\label{thm:mu_arithmetical_list_encoding_compatibility}
-  The \hyperref[def:mu_arithmetical_encoding_of_lists]{\( \beta \)-based encoding of lists} is compatible with its projections in the sense that, for every \( i = 0, \ldots, n \), we have
+  The \hyperref[def:beta_function_list_encoding]{\( \beta \)-based encoding of lists} is compatible with its projections in the sense that, for every \( i < n \), we have
   \begin{equation*}
-    \pi_i^\beta(\sharp^\beta(a_0, a_1, \ldots, a_n)) = a_i.
+    \pi_i^\beta(\sharp^\beta(a_0, a_1, \ldots, a_{n-1})) = a_i.
   \end{equation*}
 \end{proposition}
 \begin{proof}
-  By definition, \( \sharp^\beta(a_0, a_1, \ldots, a_n) = P^+(c, d) \), where \( c \) and \( d \) are obtained via \cref{thm:godels_beta_function_lemma}. Then
+  By definition, \( \sharp^\beta(a_0, a_1, \ldots, a_{n-1}) = P^+(c, d) \), where \( c \) and \( d \) are obtained via \cref{thm:godels_beta_function_lemma}. Then
   \begin{equation*}
-    \sharp^\beta(a_0, a_1, \ldots, a_n) = P^+(c, d) = \beta(c, d, i),
+    \sharp^\beta(a_0, a_1, \ldots, a_{n-1}) = P^+(c, d) = \beta(c, d, i),
   \end{equation*}
   which, by the lemma, equals \( a_i \).
 \end{proof}
+
+\begin{example}\label{ex:length_of_beta_function_list_encoding}
+  Unlike for the prime based list encoding, the \( \beta \)-function based encoding from \cref{def:beta_function_list_encoding} does not allow us to meaningfully determine the length of an encoded list.
+
+  For example, the singleton \( (3) \), pair \( (3, 3) \) and triple \( (3, 3, 3) \) all produce \( k = 3 \), hence \( d = 6 \) and \( c = 3 \). Indeed, \( c = 3 \) satisfies
+  \begin{equation*}
+    3 \equiv (i + 1) \cdot d + 1 \pmod c
+  \end{equation*}
+  for any \( i \), and \( k = 3 \) when there are at most \( 3 \) list members.
+
+  In this case we have \( P_+(c, d) = (3 + 6)^2 + 6 = 87 \). We can decode \( c = 3 \) and \( d = 6 \) from \( 87 \), but we cannot determine which of the lists \( (3) \), \( (3, 3) \) or \( (3, 3, 3) \) produced it.
+\end{example}
 
 \begin{theorem}[Primitive recursion via minimization]\label{thm:primitive_recursion_via_minimization}\mcite[thm. 4.2.43]{Hinman2005Logic}
   The \hyperref[def:mu_arithmetical_function]{\( \mu \)-arithmetical} functions, definable from arithmetic operations with unbounded minimization, is closed under \hyperref[def:initial_recursive_functions/recursion]{primitive recursion}.
@@ -554,7 +583,7 @@
     \qexists* {q_1} \ldots \qexists* {q_b} \parens[\big]{ q_0 = g(a_1, \ldots, a_n) \T{and} \qforall* {c < b} q_{c+1} = h(a_1, \ldots, a_n, c, q_c) \T{and} p = q_b }.
   \end{equation*}
 
-  With the \hyperref[def:godels_beta_function]{\( \beta \)-function}-based projection maps from \cref{def:mu_arithmetical_encoding_of_lists/projection}, we can rewrite this as
+  With the \hyperref[def:godels_beta_function]{\( \beta \)-function}-based projection maps from \cref{def:beta_function_list_encoding/projection}, we can rewrite this as
   \begin{equation*}
     \qexists* s \parens[\big]{ \pi^\sharp_0(s) = g(a_1, \ldots, a_n) \T{and} \qforall* {c < b} \pi^\sharp_{c+1}(s) = h(a_1, \ldots, a_n, z, \pi^\sharp_c(s)) \T{and} p = \pi^\sharp_b(s) }.
   \end{equation*}

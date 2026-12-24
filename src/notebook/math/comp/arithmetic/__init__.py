@@ -18,12 +18,14 @@ from .common import (
     truncated_subtraction,
     variable_factory,
 )
-from .list import ListEncoding
+from .list import BaseListEncoding, BetaFunctionListEncoding, PrimePowerListEncoding, godels_beta_function
 from .recursive import ConstantFunction, PrimitiveRecursion, ProjectionFunction, Superposition
 
 __all__ = [
+    'BaseListEncoding',
+    'BetaFunctionListEncoding',
     'ConstantFunction',
-    'ListEncoding',
+    'PrimePowerListEncoding',
     'PrimitiveRecursion',
     'ProjectionFunction',
     'Superposition',
@@ -33,6 +35,7 @@ __all__ = [
     'divisor_count',
     'exponentiation',
     'factorial',
+    'godels_beta_function',
     'is_divisible',
     'is_equal',
     'is_leq',
