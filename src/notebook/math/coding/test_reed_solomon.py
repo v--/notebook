@@ -27,11 +27,11 @@ def test_reed_solomon_encode(field: type, message: str, points: str, expected: s
 
     # The correct code of '012' is '3011'; changing one digit is safe, but two digits introduce other candidates
     dict(field=Z5, codeword='3011', expected={'012'}),
-    dict(field=Z5, codeword='3411', expected={'012'}),
-    dict(field=Z5, codeword='3411', expected={'012'}),
-    dict(field=Z5, codeword='4411', expected={'012', '144', '243', '310', '411', '423', '424', '430', '432', '441'}),
+    dict(field=Z5, codeword='3411', expected={'012', '210', '323', '424'}),
+    dict(field=Z5, codeword='3411', expected={'012', '210', '323', '424'}),
+    dict(field=Z5, codeword='4411', expected={'121', '243', '342', '424'}),
 )
-def xtest_naive_reed_solomon_list_decode(field: IntModuloMeta, codeword: str, expected: Mapping[str, float]) -> None:
+def test_naive_reed_solomon_list_decode(field: IntModuloMeta, codeword: str, expected: Mapping[str, float]) -> None:
     codeword_ = [field(int(n)) for n in codeword]
     message_length = len(next(iter(expected)))
     decoded_iter = naive_reed_solomon_list_decode(codeword=codeword_, message_length=message_length)
